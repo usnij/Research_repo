@@ -1,0 +1,1433 @@
+표집 gradient densification 교정 실험 계획
+DIGLab · 실험 계획 · rev.2 · 2026-12-13
+표집 gradient densification 교정 실험 계획
+표집된 gradient 로 학습할 때 densification 통계가 부풀려지는지 측정하고, 실측 분산에서 계산한 교정으로 바로잡는다. 기본 렌더러 3DGRT, 두 번째 검증 렌더러 3DGUT. 공개 코드 XuPaya/Stoch3DGS 사용. rev.2 (12/13) 에서 추가: 측정 H (dead 판정 4조건) · 측정 B 의 추가 계산 2항목 (분산 비율 · 편향) · 1일 차 항목 · 구현 단계와 수정 초안 (11~12절).
+6 근무일측정 계획 전체 (학습 약 60회)
+약 49 GPU 시간5절 표의 합 (rev.1 의 항목 48.1 + 측정 H 1 이하). Xu 외 장비 기준 추정 — 각자 장비에서 다시 계산
+3일 차진행 · 중단 판정 — 고정 모델 측정 결과로 결정. 같은 보고로 구현 단계의 착수도 판정
+Python 9건 · C++ 1줄1일 차 코드 수정 범위 — rev.1 (Python 7건 · kernel 0건) 에 한 줄짜리 수정 3건 추가: cache 폭 · 폭 확인 · 재시작 경로. 측정 H 의 dead 인덱스 저장 코드는 5일 차 전에 따로 추가
+1/29 (금)구현 단계의 보고일 — 3일 차 판정을 통과한 경우 (11절 · 12/14 시작 가정)
+0약어 · 개념
+| 용어 | 의미
+| 3DGRT / 3DGUT | ray tracing 방식 Gaussian Splatting / 같은 저장소의 rasterizer 방식
+| 기준 방법 | 3DGRT 의 정렬 forward + 정확한 backward (apps/colmap_3dgrt.yaml)
+| stochastic backward | Xu 외 (CVPR 2026, arXiv 2603.23637) 의 기본 방법. forward 는 기준 방법과 같고 backward 에서 ray 당 Gaussian 8개만 미분 (apps/colmap_3dgrt_quasistoch.yaml)
+| ADC | Adaptive Density Control. Gaussian 별 gradient 크기 평균이 임계값 0.0002 를 넘으면 clone · split
+| ADC 통계 | gs.py 의 누적값 ÷ 분모. 누적값 += ‖3차원 위치 gradient × 카메라 거리‖ / 2
+| 부풀림 | 잡음이 있는 gradient 의 크기 평균이 참 gradient 의 크기보다 커지는 현상 (옌센 부등식)
+| shrinkage | 신호 대 잡음 비율에 따라 추정값을 줄이는 통계 추정 방식
+| 무작위 부호 탐침 | loss 항마다 ±1 을 무작위로 곱해 backward 를 한 번 더 실행해 2차 통계량을 얻는 방법 (Hutchinson 추정 계열)
+| 고정 모델 측정 | checkpoint 를 불러 optimizer · densification 을 끄고 forward · backward 만 반복하는 측정
+| MCMC | 3DGS-MCMC. gradient 통계를 읽지 않는 densification
+| dead 판정 | MCMC 가 100 step 마다 opacity 0.005 이하인 Gaussian 을 재배치 대상으로 정하는 것
+| dense backward | 기준 방법의 정확한 backward. ray 가 지난 모든 Gaussian 을 미분하므로 표집 분산이 0
+| slot | ray 하나에서 반복하는 표집 1회. 코드 고정값 8
+| 원 방법 · 원 코드 | XuPaya/Stoch3DGS (commit 01dfeba) 의 stochastic backward 와 그 코드
+| 합성된 hit | forward 가 radiance 에 실제로 더한 hit (최소 응답 · 최소 α 검사를 통과한 것)
+| 생존 slot | 그 hit 전까지 첫 번째 표본을 뽑지 않은 slot
+| 정확 gradient 재생 | forward 가 합성한 hit 의 순서를 저장하고 backward 가 그 hit 를 다시 계산하는 방식 (12절). 가중치 1 로 모두 재생하면 정확한 gradient 다 (W0, 시험 전용). 학습에 쓰는 W1 · W2 는 hit 의 일부만 재생하고 가중치로 보정하는 비편향 추정이라 표집 분산이 남는다
+| W0 · W1 · W2 | 재생 backward 의 가중 방식: 가중치 1 / 생존 slot 수 ÷ (8 × 투과율) / 1 ÷ (생존 slot 이 하나라도 있을 확률)
+| dense+ | 단위 시험의 비교 기준. 마지막 hit 까지 포함하도록 호출한 dense backward (12절)
+| 저장 한도 | ray 당 기록할 수 있는 합성된 hit 수. 47
+| SH | Spherical Harmonics. Gaussian 의 시점별 색 계수
+| 정확 gradient 재생 | forward 가 합성한 hit 의 순서를 ray 별 cache 에 저장하고, backward 가 그 순서대로 dense backward 와 같은 계산을 다시 하는 방식 (11~12절)
+| 4조건 비교 | dense backward / 정확 gradient 재생 / stochastic backward + 교정 / 정확 gradient 재생 + 교정 을 같은 씬 · seed 로 학습해 비교
+| G / M360 | Gaussian 개수 / Mip-NeRF 360 데이터셋
+1무엇을 보이려는가
+한 문장: 씬마다 맞추는 상수 없이, 실측 분산에서 계산한 교정만으로 표집 학습의 densification 이 dense 학습과 같은 Gaussian 을 고르게 한다.
+| 질문 | 답하는 측정 | 결과가 정하는 것
+| 표집된 gradient 가 같은 모델에서 ADC 통계를 부풀리는가 | 측정 A | 실험 전체의 진행 · 중단
+| 부풀림이 분산으로 설명되는가 (표본을 k 배 평균하면 1/k 로 감소) | 측정 B | 교정식의 근거
+| 분산을 학습 중에 싸게 잴 수 있는가 | 측정 C | 주 방법의 성립
+| 교정하면 dense 와 같은 Gaussian 을 고르는가 | 측정 D | 교정식 두 후보 중 선택
+| 학습에 넣으면 기존 대응 (densify 간격 400) 보다 나은가 | 측정 E | 방법의 가치
+| MCMC 를 쓰면 문제가 남는가 | 측정 F | 적용 범위
+| rasterizer 에서 stochastic backward 의 속도 상한은 얼마인가 | 측정 G | 속도 주장 유지 여부
+| 표집이 MCMC 의 dead 판정을 바꾸는가 rev.2 | 측정 H | MCMC 조합에서 표집의 영향 범위
+2주 방법 — 실측 분산 기반 shrinkage
+한 문장: gradient 를 한 번 더 추정해 분산을 재고, 그 분산만큼 ADC 통계를 줄인다. 임계값 0.0002 는 그대로 둔다.
+| 단계 | 계산 | 비고
+| ① 분산 추정 — 픽셀 · ray 표집 | 표집한 loss 항 R 개 (전체 N 개, f = R/N) 에 ±1 부호 s 를 곱해 backward 1회 추가 → p.V = (1 − f) · R/(R − 1) · (‖p‖² − ‖g‖²/R) | g 는 원래 backward 의 gradient. 부호는 픽셀 색이 아니라 loss 항 (L1 은 픽셀 항, SSIM 은 SSIM map 의 원소) 에 곱함. dense 학습 (f = 1) 에서는 V = 0
+| ② 분산 추정 — ray 안의 Gaussian 표집 (stochastic backward) | seed 만 바꿔 forward · backward 를 한 번 더 실행 → g₂.V = ‖g₁ − g₂‖² / 2 | 표본 번호가 forward 에서 뽑히므로 forward 도 다시 실행. kernel 에서 제곱합을 누적하면 재실행이 필요 없으나 이번 범위 밖
+| ③ 수직 성분만 (후보 2) | u = g/‖g‖.①: V⊥ = (1 − f) · R/(R − 1) · (‖p‖² − (p·u)²)②: V⊥ = ‖(g₁ − g₂) 의 u 수직 성분‖² / 2 | 크기를 부풀리는 것은 gradient 방향에 수직인 잡음. 방향이 같은 잡음까지 빼면 과하게 줄어들 수 있음
+| ④ 누적 (보인 step 마다) | n += 1, S₁ += w‖g‖분산을 잰 step 에서만: A += w²‖g‖², B += w²V | w = 카메라 거리 / 2. 분모는 gradient 가 0 인 step 도 포함해 보인 step 전체
+| ⑤ densify 시점 | ρ = clip(1 − (1 − 2/(n·3)) · B/A, 0, 1)교정 통계 = √ρ · S₁/n | (1 − 2/(n·3)) 은 James–Stein 추정의 상수 (n = 분산을 잰 step 수, 3 = gradient 차원). 조정하는 값 없음
+| ⑥ 분산 측정 주기 | 매 step 이 아니라 무작위로 고른 1/8 step | 고정 주기는 뷰 순서와 겹칠 수 있어 무작위 선택. 주기 8은 비용 기준 (약 +6~13%) 이고 측정 C 에서 1/4 · 1/16 과 비교
+| 교정식 후보 | B 에 넣는 분산 | 예상되는 약점 | 선택 방법
+| 후보 1 — 전체 분산 | V | 드물게 뽑히는 Gaussian 을 과하게 줄일 수 있음 | 측정 D 의 선택 일치도 (2씬에서 고르고 나머지 1씬에서 확인)
+| 후보 2 — 수직 성분 | V⊥ | 방향 추정이 잡음에 약함
+식은 유도한 것이고 실험으로 확인되지 않았다. 측정 B · C · D 가 이 식을 검증한다. 과거 실험에서 분산을 빼서 편향을 없애는 방식은 분산이 6.9~26배로 커져 실패했고 shrinkage 만 순위를 회복했다. 그래서 빼지 않고 줄인다.
+3진행 순서
+한 문장: 3일 차의 측정 A 가 통과해야 4일 차 이후의 학습을 실행하고, 같은 날의 측정 A · B · D 로 구현 단계의 착수를 판정한다.
+flowchart TD
+P["1일 차: 코드 수정 10건 · 1분 실행 확인 9건"] --> T["1~2일 차: 학습 3종기준 방법 · stochastic backward (간격 400 / 300)"]
+T --> A["3일 차: 측정 A고정 모델에서 ADC 통계 비교"]
+A --> D1{"임계값 초과율 비95% 신뢰구간 하한 > 1.10"}
+D1 -- "상한 < 1.05" --> X["중단 · 결과 보고"]
+D1 -- "그 사이" --> M["씬 1개 추가 후 재판정"]
+D1 -- "통과" --> BCD["3일 차: 측정 B · C · D분산 설명 · 분산 추정 · 선택 일치도"]
+BCD --> E["4~5일 차: 측정 E교정 후 학습"]
+BCD --> F["4~5일 차: 측정 FMCMC 조합"]
+BCD --> I{"3일 차: 구현 착수 판정부풀림이 있고 원인이 분산이며교정 없는 선택 일치도 F1 이 0.9 미만인가"}
+I -- "착수" --> IM["12/17~1/29: 구현 단계 (11절)정확 gradient 재생 · 4조건 비교"]
+F --> H["5~6일 차: 측정 Hdead 판정 4조건"]
+H --> R
+T --> G["3일 차: 측정 G같은 G 에서 단계별 시간"]
+E --> R["6일 차: 판정 · 보고"]
+F --> R
+G --> R
+4측정 8종
+한 문장: 측정 A~D 는 학습 없이 고정 모델에서 끝나고, 학습이 필요한 것은 E · F 와 100 step 짜리 H 다.
+| 측정 | 방법 | 보고할 값 | 판정 기준
+| A. 부풀림진행 · 중단 | 학습 뷰 200장 고정. 모델 2종 (기준 방법으로 학습 / stochastic backward 로 학습) × backward 2종 (정확 / stochastic). checkpoint 3,000 · 7,000 · 12,000, 3씬. 3DGUT 는 loss 를 무작위 픽셀 1/4 · 1/16 에만 건 경우와 전체 픽셀 비교 | 임계값 초과율의 비 (표집 ÷ 정확, 같은 모델) 와 뷰 단위 bootstrap 95% 신뢰구간. 분모 두 정의. 손실 2종 (기본 / L1 단독) | 3씬 중 2씬 · checkpoint 3개 중 2개에서 하한 > 1.10 → 통과. 상한 < 1.05 → 중단
+| B. 분산으로 설명되는가 | 같은 모델에서 뷰마다 seed 만 바꿔 16회 실행 (frame_id 변경). k = 1, 2, 4, 8, 16 회 평균한 뒤의 크기 계산. 50뷰는 64회 | (k 회 평균 크기)² − (정확한 크기)² 대 1/k 그래프. 64회 평균과 정확한 gradient 의 상대 오차 · cosine | 기울기 > 0, 절편이 정확한 값의 ±5% 이내 → 분산으로 설명됨. 절편 초과 → 추정의 편향으로 보고
+| C. 분산 추정 | 기준값 = seed 16회에서 구한 Gaussian 별 분산 (앞 8회로 기준, 뒤 8회로 추정). 비교 대상: 무작위 부호 탐침 · 두 번째 추출 · Adam 의 내부 통계 (v − m²) | 추정 분산 대 기준 분산의 기울기 (참 gradient 크기 구간별). 측정 주기 1/4 · 1/8 · 1/16 에서의 ρ 변동 | 기울기 0.8~1.25 → 사용 가능. Adam 통계는 비교 대상 (선행 CAdam 이 쓰는 방식)
+| D. 선택 일치도 | densify 구간 1개 분량 (300 뷰) 의 통계를 고정 모델에서 계산. 정답 = 정확한 backward 의 통계가 임계값을 넘는 Gaussian 집합 | 교정 없음 · 후보 1 · 후보 2 · 임계값 배율 조정 (씬 중앙값) 의 precision · recall · F1, 순위 상관 | F1 이 교정 없음보다 높고 0.9 이상 → 통과. 두 후보 중 F1 높은 쪽 채택
+| E. 교정 후 학습 | stochastic backward: 간격 400 (Xu 외 설정) / 간격 300 / 간격 300 + 교정. 기준 방법: 간격 300. 3DGUT: 픽셀 표집 loss (L1 단독) 교정 유무 · 전체 픽셀. 3씬 | densify 시점별 clone · split 개수, G 추이, PSNR · SSIM · LPIPS, 학습 시간, 분산 측정에 든 시간 | 세 조건 모두: 개수가 기준의 ±10% · PSNR 이 0.15 dB 이상 나빠지지 않음 · 시간 ≤ 간격 400
+| F. MCMC 조합 | apps/colmap_3dgrt_mcmc.yaml 과 여기에 render=3dgrt_quasistoch 를 더한 조합. G 상한은 기준 방법의 최종 G. 3씬 × seed 2 | 같은 G 에서 품질 차이 | 방향만 확인 (차이 0.1 dB 수준 예상)
+| G. 속도 상한 | 같은 checkpoint 에서 densification 을 끄고 200 iteration (앞 50 제외). 기준 방법 · stochastic backward · 3DGUT | 단계별 시간 (forward · backward · BVH 갱신 · 손실 · optimizer). 3DGUT 의 backward 비중 f | 1 / (1 − f + f/8) < 1.25 → rasterizer 속도 주장 접음
+| H. dead 판정 4조건rev.2 추가 | 측정 F 의 기준 방법 MCMC 학습 (seed 1개) 에 checkpoint.iterations 로 7001 을 추가해 재배치 직후 상태를 저장하고, resume=<checkpoint> n_iterations=7101 로 7001~7100 step 을 실행 (7100 step 의 재배치까지). ① stochastic backward · 뷰 순서 고정 · 표집 난수만 바꿈 (2회) ② dense backward · 뷰 순서 고정 · 같은 실행 반복 (2회) ③ ① 의 1회 대 ② 의 1회 ④ dense backward · 뷰 순서 바꿈 (1회). 7100 step 의 재배치 함수 (mcmc.py relocate_gaussians) 가 계산하는 dead 인덱스를 파일로 저장 (저장 코드 몇 줄을 5일 차 전에 추가 — 1일 차 수정 목록과 별개). 3씬 | 다음 재배치 시점의 dead 집합 (opacity ≤ 0.005) 불일치율 — checkpoint 시점의 opacity 와 0.005 사이 거리 구간별. opacity 의 Adam 2차 모멘트 | ③ 의 불일치율을 기준선 ② (GPU 덧셈 순서) · ④ (학습 자체의 변동) 와 비교. ① 은 표집만의 영향. 방향만 확인
+| 측정 B 의 자료에서 추가로 계산 rev.2 추가 | 계산 | 쓰임
+| 분산 비율 | Gaussian 별 표집 분산 ÷ (정확한 gradient 의 뷰 간 분산 + 표집 분산). opacity 구간별 | 비율이 작으면 표집 분산을 줄여도 한 step 의 gradient 잡음은 거의 그대로다 — 착수 판정에 함께 보고하는 참고값 (7절)
+| 편향 | 64회 평균 − 정확한 gradient. opacity 구간별 | 표집이 합성되지 않는 hit 에서도 일어나는 문제 (10절) 가 실제 장면에서 편향을 만드는지. 기준 방법의 backward 가 마지막 hit 를 빠뜨리면 그 몫이 이 차이에 함께 들어가므로, 시험 0 (12절: 기준 방법 backward 가 마지막 hit 를 처리하는지 확인) 의 결과에 따라 마지막 hit 를 포함한 gradient 와도 비교
+5일정
+한 문장: 일정은 GPU 시간보다 1일 차 코드 수정과 3일 차 고정 모델 측정 스크립트 작성에 달려 있다.
+| 일 | 항목 | 실행 수 | GPU 시간 (추정)
+| 1 | 코드 수정 10건 (C++ 1줄 포함) · 1분 실행 확인 9건 | 학습 없음 | 1
+| 1~2 | 기준 방법, 간격 300 (checkpoint 4개 저장) | 3씬 × seed 3 = 9 | 10.5
+| 1~2 | stochastic backward, 간격 400 | 9 | 5.3
+| 1~2 | stochastic backward, 간격 300 | 3씬 × seed 2 = 6 | 3.5
+| 3 | 3DGUT 기본 학습 (checkpoint 용) | 3 | 0.8
+| 3 | 측정 A · B · C · D (고정 모델) | 3씬 × checkpoint 3 | 약 5
+| 3 | 측정 G | 3씬 × checkpoint 2 × 3방법 | 약 1
+| 4~5 | 측정 E — stochastic backward 간격 300 + 교정 | 9 | 약 6
+| 4~5 | 측정 E — 3DGUT 픽셀 표집 (교정 유무 · 전체 픽셀) | 3씬 × 5 = 15 | 약 4.5
+| 4~5 | 측정 F — MCMC 2종 (재배치 직후 checkpoint 1개 추가 저장) | 12 | 10.5
+| 5~6 | 측정 H — dead 판정 4조건 (checkpoint 에서 100 step) | 3씬 × 5 = 15 (stochastic 2 · dense 3) | 1 이하 (추정)
+| 6 | 분석 · 판정 · 보고 | — | —
+일정이 밀리면 줄이는 순서: 측정 F 를 2씬으로 → 3DGUT 학습 → 간격 300 의 seed 를 1개로. 측정 A~D 와 stochastic backward 의 교정 학습은 줄이지 않는다. 씬: bicycle · garden (downsample 4), room (downsample 2).
+61일 차 점검 목록
+한 문장: 아래 위치와 예상 오류는 저장소 텍스트를 읽은 결과이고 실행으로 확인되지 않았다 — 1분 실행으로 먼저 확인한다.
+코드 수정 10건 (Python 9 · C++ 1)
+train.py main() 첫머리에 seed 고정 (저장소에 seed 키 없음). 실행 시 +seed=0
+trainer.py 의 frame_id=global_step 을 global_step + seed × 10,000,000 으로 — 수정하지 않으면 seed 를 바꿔도 같은 Gaussian 이 뽑힘. 측정 H 의 ① 은 뷰 순서를 고정하고 표집만 바꾸므로, 이 오프셋을 별도 키 (예: +sample_seed=1, 기본값은 seed) 로 받게 한다 rev.2
+gs.py update_gradient_buffer: 보인 step 수 (mog_visibility), gradient 벡터 합, S₁ · A · B 누적 추가. densify 직전에 파일 저장
+trainer.py 타이머 목록에 손실 · 통계 누적 · optimizer · densification 추가
+trainer.py 의 update_rolling_weight_contrib 호출을 "mog_weight" in outputs 일 때만 (3DGUT · MCMC 실행 오류 방지)
+무작위 부호 탐침: get_losses 에서 loss 항에 ±1 을 곱한 loss 로 backward 1회 추가, gradient 를 따로 보관
+두 번째 추출: 같은 뷰를 다른 frame_id 로 forward · backward 1회 추가, gradient 를 따로 보관
+threedgrt_tracer/src/optixTracer.cpp 864행: raySampleCache 를 할당하는 줄의 마지막 차원 16 → 64 (C++ 한 줄). 기준 방법의 forward 는 ray 당 64개 값을 쓰는데 할당은 16 이다. 학습 3종을 시작하기 전에 고쳐 모든 조건이 같은 빌드를 쓰게 한다 rev.2
+threedgrt_tracer/tracer.py 79행 뒤 (forward 의 tracer_wrapper.trace(...) 호출 다음): cache 폭이 64 이상인지 확인하는 한 줄 (12절 A. python -O 에서도 남도록 if … raise 로 쓴다). 재빌드가 안 된 채 실행되는 것을 막는다 rev.2
+trainer.py setup_training 의 resume 분기 (205~210행) 에 model.build_acc() 한 줄 추가. 다른 초기화 분기에는 이 호출이 있고 (220 · 231 · 264행) resume 분기에만 없어, 재시작 뒤 첫 step 이 가속 구조 없이 실행된다 (코드 열람 · 실행 미확인). 측정 H 가 resume 을 쓴다 rev.2
+1분 실행 확인 9건
+이 저장소에서 apps/colmap_3dgut.yaml 이 실행되는가 — 안 되면 3DGUT 는 원 저장소 nv-tlabs/3dgrut 로
+apps/colmap_3dgrt_mcmc.yaml 이 Gaussian 추가 (약 600 step) 뒤에도 실행되는가
+TensorBoard 에 time/inference · time/backward · time/build_as 가 모두 나오는가
+같은 checkpoint 에서 기준 방법과 stochastic backward 의 렌더 영상 차이가 1e-4 미만인가
+G 300만 상한 (gs.py prune_gaussians_opacity) 이 발동하는가 — 발동 시점을 로그로
+mog_visibility 가 "ray 가 닿음" 인지 "기여함" 인지
+C++ 수정이 빌드에 반영됐는가 — 수정 뒤 새 프로세스의 첫 실행에서 tracer.py 의 폭 확인이 통과하는지. 통과하지 못하면 실행 로그의 "PyTorch extensions root" 줄에 나오는 폴더에서 lib3dgrt_cc 를 지우고 다시 실행 rev.2
+기준 방법의 backward 가 ray 의 마지막 hit 를 처리하는가 — replay_unit_test.py --tests 0 (12절 G, 수정 전 코드로 실행 가능). 위치 gradient 의 상대 차이가 1% 를 넘으면 측정 A · B · D 의 정확한 gradient 를 마지막 hit 포함 방식으로도 계산한다 (12절 A 의 4번). 같은 실행이 SH 방향 미분 ÷ forward 차분, stochastic backward 의 forward 에서 잰 slot 생존 통계도 출력한다. checkpoint 는 학습이 끝난 것을 쓴다 (없으면 1~2일 차의 첫 기준 방법 학습이 끝난 뒤에 실행) rev.2
+checkpoint 에서 재시작할 때는 resume=<checkpoint 경로> 를 쓴다. checkpoint 에 optimizer 상태가 저장되고 이 경로만 복원한다 (코드 열람). initialization=checkpoint 는 optimizer 를 새로 만든다. 확인할 것: 재시작 뒤 step 번호가 이어지는지, 위의 build_acc 추가 뒤 첫 step 의 렌더가 checkpoint 직전과 같은지 rev.2
+7판정 기준 — 실행 전에 고정
+한 문장: 기준은 결과를 보기 전에 정하고, 경계에 걸리면 기준을 바꾸지 않고 씬을 추가한다.
+| 판정 | 기준 | 통과 시 | 미달 시
+| 부풀림 (A) | 초과율 비 하한 > 1.10 (2/3 씬 · 2/3 checkpoint) | B~F 진행 | 상한 < 1.05 면 중단
+| 분산 설명 (B) | 1/k 기울기 > 0 · 절편 ±5% | 교정식 근거 확보 | 편향으로 보고 · 교정 학습 보류
+| 분산 추정 (C) | 기울기 0.8~1.25 | 학습 중 측정 방법 확정 | kernel 에서 제곱합 누적 방식으로 전환 검토
+| 선택 일치도 (D) | F1 ≥ 0.9 이고 교정 없음보다 높음 | 후보 확정 후 E 실행 | 교정식 재검토 · E 보류
+| 교정의 가치 (E) | 개수 ±10% · PSNR −0.15 dB 이내 · 시간 ≤ 간격 400 | 방법 후보로 확정 | 간격 400 과 같은 수준이면 가치 없음으로 보고
+| 속도 상한 (G) | 1 / (1 − f + f/8) ≥ 1.25 | "상한, 미시연" 으로만 서술 | rasterizer 속도 주장 접음
+| dead 판정 (H) rev.2 | ③ 의 불일치율이 ② · ④ 보다 큼 (구간별) | 표집이 dead 판정을 바꾼다고 보고 | 표집의 영향이 학습 자체의 변동 수준이라고 보고
+| 구현 착수 (A · B · D) rev.2 | 부풀림 통과 · 분산 설명 통과 (절편 ±5% 이내) · 교정 없는 선택 일치도 F1 < 0.9. 분산 비율은 참고값으로 보고 | 구현 단계 착수 (11절) | 절편 초과 → 표집을 합성된 hit 로 한정한 뒤 재측정. F1 ≥ 0.9 → 간격 조정으로 충분, 구현하지 않음
+품질 (PSNR · SSIM · LPIPS) 은 주 판정에 쓰지 않는다. 방법 간 차이가 0.1 dB 수준이고 seed 편차가 비슷한 크기로 추정되기 때문이다.
+8보고
+한 문장: 모든 수치에 실행 로그 경로를 단다.
+실행 전: 1쪽 계획 — 측정별 가설 · 기대값 · 중단 기준 · seed
+1일 차 끝: 1분 실행 확인 9건의 결과 (시험 0 의 수치 포함), 수정한 코드의 diff
+3일 차 끝: 측정 A 의 초과율 비 표 (씬 × checkpoint × 손실 2종 × 분모 2정의), 측정 B 의 1/k 그래프, 측정 C 의 기울기 표, 측정 D 의 F1 표 — 이 시점에 진행 · 중단을 정함. rev.2 추가: 분산 비율과 편향 (opacity 구간별), ray 당 합성된 hit 수의 분포 (hits_count 의 중앙값 · 상위 10% · 상위 1% · 최대 — 구현 단계의 cache 폭을 정하는 자료)
+6일 차: 7절 표의 판정별 결과, 측정 H 의 구간별 불일치율, 장비와 실제 GPU 시간
+9선행 연구와의 차이
+한 문장: 표집 잡음을 직접 재서 densification 통계를 교정한 선행은 찾지 못했고, 가장 가까운 것은 CAdam 이다 (검색 18건 · 일부만 본문 확인).
+| 선행 | 하는 일 | 이 계획과 다른 점
+| Xu 외, CVPR 2026 (arXiv 2603.23637) | stochastic backward. Gaussian 이 더 많이 생겨 densify 간격을 300 에서 400 으로 늘림 | 원인 분석과 통계 교정은 future work 로 남김
+| CAdam, SIGGRAPH 2026 (arXiv 2605.20872) | Adam 의 이동 통계로 신호 대 잡음 비율을 구해 densification 을 제한 | 시간축 변동과 표집 잡음을 구분하지 않음. 측정 C 의 비교 대상
+| TurboGS, ICML 2026 (arXiv 2606.15924) | sparse 픽셀 학습. 통계를 가시성으로 정규화 | 표집에 따른 분산 교정 없음
+| SSF-GS (arXiv 2611.35382) | densification 신호를 시간축으로 걸러 냄 | 잡음을 표집과 연결하지 않음 (초록만 확인)
+| Metamon-GS · LiteGS (arXiv 2504.14460 · 2503.01199) | 한 뷰 안의 픽셀 gradient 분산을 densification 신호로 사용 | 분산을 잡음이 아니라 신호로 씀
+10확인되지 않은 것
+한 문장: 이 계획의 식 · 코드 위치 · 비용은 읽기와 유도의 결과이고, 실행한 것은 없다.
+| 항목 | 상태 | 확인 시점
+| 2절의 분산식과 shrinkage 식 | 유도 · 검토만 함 | 3일 차 (측정 B · C · D)
+| 수직 성분만 쓰는 후보가 더 나은지 | 이론상 예상 | 3일 차 (측정 D)
+| 코드 줄 위치 · 설정 키 · 예상 실행 오류 | 저장소 텍스트를 읽은 결과 | 1일 차
+| GPU 시간 약 49 | Xu 외 장비 (RTX 5880 Ada) 의 학습 시간으로 계산 | 1~2일 차
+| 3DGUT 의 backward 비중 | 미측정 | 3일 차 (측정 G)
+| 선행 조사 범위 | 검색 18건. CAdam · SSF-GS · TurboGS 의 related work 는 끝까지 읽지 않음 | 논문화 전에 재조사
+| 학습 중 분산 측정의 실제 비용 | +6~13% 로 계산 (주기 1/8) | 4~5일 차 (측정 E)
+| 12절의 수정 초안 (GPU kernel · 단위 시험) rev.2 | 저장소 텍스트와 줄 단위로 대조해 검토. 컴파일 · 실행하지 않음 | 구현 1단계 (12/17~). 단위 시험 1 · 2
+| 기준 방법의 backward 가 ray 의 마지막 hit 를 처리하는지 rev.2 | 코드 열람으로는 빠뜨리는 것으로 읽힌다 (실행 미확인): backward 의 추적 구간 끝이 forward 가 기록한 마지막 hit 거리와 같고, 교차 판정은 그 거리 미만만 받는다 (referenceBwdOptix.cu 125행 · gaussianParticles.cuh 454행, primitive_type: instances). 실행으로 확인하지 않음 | 1일 차 (12절 시험 0, 수정 전 코드로 실행 가능)
+| stochastic backward 의 표집이 만드는 편향의 크기 rev.2 | 코드로 확인한 것은 원인 두 가지다: 합성되지 않는 hit 에서도 표집한다 · seed 에 Gaussian id 를 그대로 넣어 hit 사이의 난수가 독립이 아니다. 위치 gradient 에 미치는 영향의 부호와 크기는 모른다 (모델 계산만 있음) | 1일 차 (12절 시험 0 의 slot 생존 통계) · 3일 차 (측정 B 의 편향) · 구현 2단계 (12절 시험 3)
+| resume 으로 재시작한 뒤의 첫 step rev.2 | 코드 열람으로는 가속 구조 없이 실행된다 (trainer.py 205~210행). 실행으로 확인하지 않음 | 1일 차
+| 구현 단계의 일수와 4조건 비교의 실행 수 rev.2 | 계획값. 12/14 (월) 시작 가정 | 12/16 판정 · 12/24 중간 점검
+11구현 단계 — 3일 차 판정을 통과한 경우 rev.2 추가
+한 문장: 3일 차 보고에서 부풀림이 확인되고 원인이 분산이며 교정 없는 선택 일치도 F1 이 0.9 미만이면 12/17 부터 정확 gradient 재생을 구현하고, 1/29 (금) 에 4조건 비교 결과를 보고한다.
+flowchart TD
+S["12/14 (월) 측정 계획 1일 차기존 파일 3줄 수정 · 재빌드 확인 · 시험 0 포함"] --> R3{"12/16 (수) 3일 차 보고부풀림 · 분산 설명 · 선택 일치도"}
+R3 -- "부풀림 없음" --> X["구현하지 않음 · 결과 보고"]
+R3 -- "절편 초과 (편향)" --> F["표집을 합성된 hit 로 한정한 뒤 재측정"]
+R3 -- "교정 없이 F1 0.9 이상" --> X2["구현하지 않음densification 간격 조정으로 충분"]
+R3 -- "분산이 원인 · F1 0.9 미만" --> M1["12/17~12/31 구현 1단계초안 적용 · 빌드 · 가중치 1 재생이 정확한 gradient 와 일치"]
+M1 --> M2["1/4~1/8 구현 2단계가중 방식 결정 · 편향 확인 · backward 시간"]
+M2 --> C4["1/11~1/15 4조건 비교새 학습 12회"]
+C4 --> B["1/18~1/29 예비재실행 · MCMC 조합"]
+B --> P["1/29 (금) 보고"]
+| 기간 | 근무일 | 내용 | 완료 조건
+| 12/14~12/16 | 3 | 측정 계획 1~3일 차 (5절). 1일 차에 기존 파일 3줄 수정 · 재빌드 확인 · 시험 0 | 3일 차 보고
+| 12/16 | — | 구현 착수 판정 | 7절의 "구현 착수" 행
+| 12/17~12/31 | 10 | 구현 1단계: 12절의 초안 파일 적용 → 빌드 → 단위 시험 1 · 2. 측정 계획의 4~6일 차와 병행. 12/24 중간 점검 | 가중치 1 로 재생한 gradient 가 정확한 gradient 와 일치 (12절의 시험 2)
+| 1/4~1/8 | 5 | 구현 2단계: 가중 방식 2종의 편향 · 분산 비교로 기본값 결정, densification 통계의 부풀림, backward 시간 | 편향 미검출 (12절의 시험 3) · 학습 속도가 dense backward 대비 1.5배 이상
+| 1/11~1/15 | 5 | 4조건 비교: 새 학습 12회 (3씬 × seed 2 × 2조건) | G 추이 · 선택 일치도 · 같은 학습 시간에서의 화질 표
+| 1/18~1/29 | 10 | 예비: 재실행 · MCMC 조합 | 1/29 (금) 보고
+| 4조건 | 학습의 출처 | 실행 수
+| dense backward (간격 300) | 측정 계획 1~2일 차의 기준 방법 학습을 그대로 사용 | 새 학습 없음
+| stochastic backward + 교정 | 측정 E 의 학습을 그대로 사용. 원 코드의 표집 · seed 를 쓴 결과이므로, 3일 차의 편향 계산 (측정 B) 에서 편향이 확인되면 12절의 forward 로 바꿔 다시 학습 | 새 학습 없음 (편향 확인 시 6)
+| 정확 gradient 재생 (학습은 W1 또는 W2) | apps/colmap_3dgrt_replaystoch.yaml (12절) | 3씬 × seed 2 = 6
+| 정확 gradient 재생 + 교정 | 위 설정 + 측정 E 의 교정 | 6
+| 비교표에 함께 적을 것 | 이유
+| densification 시점별 Gaussian 수 (네 조건) | gradient 의 평균이 정확해도 densification 통계는 달라질 수 있다. 통계의 분모가 gradient 가 0 이 아닌 step 만 세기 때문이다 (gs.py 107~114행)
+| 조건별 densification 간격 | stochastic backward 의 기본 설정 (base_gs_quasistoch) 은 400, 기준 방법과 12절의 설정은 300
+| 시험 0 의 수치 | 코드 열람대로라면 기준 방법은 ray 의 마지막 hit 를 뺀 gradient 로 학습했고 (10절, 실행 미확인) 재생은 포함한다. 시험 0 의 수치로 차이의 크기를 적는다
+| cache 폭 | 폭을 64 로 바꾸면 모든 조건의 ray 당 cache 가 64바이트 → 256바이트가 된다 (1.6 메가픽셀 이미지에서 약 98 MiB → 391 MiB). 시간 · 메모리 수치는 같은 폭에서 잰 것끼리 비교. 학습 해상도에 비례하므로 dataset.downsample_factor 를 benchmark 와 같게 준다 (기본값 1 은 원본 해상도)
+| 화질 수치를 낸 평가 경로 | checkpoint 로 평가하는 경로 (Renderer.from_checkpoint) 는 pipeline_type 을 reference 로, min_transmittance 를 0.03 으로 덮어쓴다 (학습 기본값 0.001). 학습 끝의 평가는 덮어쓰지 않는다 (threedgrut/render.py 80~84행, 코드 열람). 네 조건을 한 경로로 통일
+| 위험 | 조기 확인 | 시점
+| C++ 수정이 빌드에 반영되지 않음 | 1일 차에 넣는 cache 폭 확인 한 줄 (tracer.py) 이 첫 실행에서 통과하는지 | 12/14
+| 재생한 gradient 가 정확한 gradient 와 맞지 않음 | 단위 시험 2. 12/24 에 중간 점검 | 12/24
+| 학습에 쓰는 가중 방식 (W1 · W2) 의 계산이 틀림 | 단위 시험 2 의 hit 1개 ray 비교 (가중치가 정확히 1 이라 결과가 표집과 무관) 와 시험 3 의 통계 판정. 가중치 식 자체는 시험 3 만 본다 | 12/24 · 1/8
+| ray 의 합성 hit 수가 저장 한도 (47) 를 넘음 | 3일 차 보고의 hits_count 분포. 넘는 ray 는 앞 47개 hit 를 재생하고 그 뒤의 hit 는 stochastic backward 의 추정량으로 처리한다 (이 부분은 radiance 경로만 정확). 비율이 크면 cache 폭을 128 로 | 12/16
+| backward 시간이 dense backward 수준으로 늘어남 | 단위 시험 4 와 구현 2단계의 시간 측정. 학습 속도가 dense backward 대비 1.5배 미만이면 중단. 모델 계산으로는 재생이 처리하는 hit 수가 dense backward 쪽에 가깝다 (α 가 0.05 인 hit 로 된 ray 에서 저장된 47개 중 41개, α 0.4 에서 14개 중 6개). 시간 이득은 주로 backward 의 재추적을 없앤 데서 나온다 | 1/8
+| 시작이 12/14 보다 늦음 | 예비 10 근무일을 쓴다. 5 근무일 넘게 늦으면 4조건 비교를 2씬으로 | —
+날짜는 12/14 (월) 에 1일 차를 시작한다는 가정이고, 근무일은 12/25 · 1/1 을 뺀 계획값이다.
+12수정 초안과 단위 시험 컴파일 · 실행 전 rev.2 추가
+한 문장: 초안은 컴파일도 실행도 하지 않은 상태이므로, 구현 1단계의 첫 작업은 빌드와 단위 시험 1 · 2 다.
+| 파일 | 저장소 안 위치 | 성격 | 분량
+| optixTracer.cpp · tracer.py · trainer.py | threedgrt_tracer/src/ 864행 · threedgrt_tracer/ 79행 뒤 · threedgrut/ 209행 뒤 | 기존 파일 3곳에 한 줄씩 (1일 차 항목과 같은 것): cache 폭 16 → 64 · 폭 확인 · resume 분기의 build_acc | 3줄
+| replayCache.cuh | threedgrt_tracer/include/3dgrt/kernels/cuda/ | 새 파일. cache 배치 · seed 혼합 함수 | 35줄
+| replayStochasticFwd.cuh | 위와 같은 폴더 | quasiStochasticOptix.cu 의 복사본 + 7곳에 줄 삽입 (삭제 · 치환 없음). 합성된 hit 의 id 를 순서대로 기록하고, 표집을 합성된 hit 로 한정 | 새 줄 28
+| replayStochasticBwd.cuh | 위와 같은 폴더 | quasiStochasticBwdOptix.cu 의 복사본 + include 부분 7줄 + raygen 함수 교체. ray 를 다시 추적하지 않고 기록된 순서대로 dense backward 의 함수 (processHitBwd) 를 호출 | raygen 156줄
+| kernel 파일 5개 | threedgrt_tracer/src/kernels/cuda/ | 새 파일. 각 3줄: 스위치 값 하나를 정하고 위의 본문을 include. 파일 이름에서 Optix.cu 를 뺀 것이 pipeline 이름 | 15줄
+| 3dgrt_replaystoch.yaml · colmap_3dgrt_replaystoch.yaml | configs/render/ · configs/apps/ | 기존 설정 (3dgrt_quasistoch.yaml · colmap_3dgrt.yaml) 의 복사본에서 pipeline 이름과 render 항목만 바꿈. densification 설정은 기준 방법과 같음. 선택 1개: MCMC 조합용 colmap_3dgrt_mcmc_replaystoch.yaml (Gaussian 수를 고정한 비교가 필요할 때만) | 새 줄 4
+| replay_unit_test.py | 저장소 루트 | 새 파일. 단위 시험 5종 (0~4) | 929줄
+| 원본 코드와의 관계 | 내용
+| 바꾸지 않는 파일 | gaussianParticles.cuh · pipelineParameters.h
+| 가중치를 넣는 자리 | processHitBwd 의 출력이 들어오는 gradient 3개에 선형이므로, hit 별 가중치는 그 3개에 곱해 넘긴다 (코드 대조로 확인)
+| 출처 · license | 공개 저장소 XuPaya/Stoch3DGS (commit 01dfeba, nv-tlabs/3dgrut 의 fork, Apache-2.0) 를 고쳐 쓰는 파생 코드. 복사해 만드는 파일에는 원본의 license 머리말을 그대로 둔다
+| 아래 코드 블록의 범위 | 새로 쓴 줄만 싣고 원본은 파일 이름과 줄 번호로 가리킨다. backward 의 raygen 함수는 통째로 바꾸므로 원본과 같은 호출 인자 줄이 들어 있다
+cache 배치 (ray 당 float 64개, 정수의 bit 를 그대로 저장)
+| index | 내용
+| 0~15 | slot h 의 첫 번째 표본 [2h] · 그 다음 표본 [2h+1] (stochastic backward 와 같음)
+| 16 | 합성된 hit 의 총 개수. 저장 한도를 넘어도 계속 센다
+| 17~63 | 합성된 hit 의 id, forward 순서, 최대 47개
+pipeline 이름 (yaml 의 pipeline_type · backward_pipeline_type)
+| 이름 | 내용
+| replayStochastic | forward. 표집을 합성된 hit 로 한정 + seed 에 해시 함수를 한 번 적용 (seed 혼합)
+| replayStochasticRawSeed | forward, 진단용. 표집 한정만 하고 seed 는 원 코드 그대로. W1 · W2 backward 와 짝짓지 않는다
+| replayStochasticW0Bwd | backward, 시험 전용. 가중치 1 로 전부 재생 (정확한 gradient)
+| replayStochasticW1Bwd | backward. 가중치 = 생존 slot 수 ÷ (8 × 그 hit 직전의 투과율). 생존 slot 은 그 hit 전까지 첫 번째 표본을 뽑지 않은 slot. yaml 의 기본값
+| replayStochasticW2Bwd | backward. 가중치 = 1 ÷ (1 − (1 − 투과율)⁸). W1 과 함께 비편향 추정이고 표집 분산이 남는다
+가중 방식은 yaml 의 backward_pipeline_type 으로 고르므로 실행 기록 (parsed.yaml) 에 남는다.
+적용 순서 (구현 1단계)
+(1일 차에 이미 함) 기존 파일 3곳 수정 뒤 새 프로세스로 실행 — tracer.py 의 폭 확인이 통과하면 재빌드된 것이다. 통과하지 못하면 실행 로그의 "PyTorch extensions root" 줄에 나오는 폴더에서 lib3dgrt_cc 를 지우고 다시 실행. 그 줄이 없으면 환경 변수 TORCH_EXTENSIONS_DIR 의 폴더 또는 PyTorch 의 기본 extension 폴더 (Linux 는 ~/.cache/torch_extensions) 아래에서 그 폴더를 찾는다
+(1일 차에 이미 함) python replay_unit_test.py --checkpoint <ckpt 경로> --tests 0 — 시험 0 은 수정 전 코드에서도 실행된다. checkpoint 는 학습이 끝난 것을 쓴다
+header 1개와 본문 2개를 include 폴더에, kernel 파일 5개를 kernel 폴더에, yaml 2개를 configs 에 추가 (아래 B~F)
+--tests 0,1,2 로 실행 — 시험 1 · 2 통과 확인. 통과하지 않으면 다음으로 가지 않는다
+--tests 3,4 --estimators w1,w2,x,xfix 로 실행 — 가중 방식의 기본값을 정한다 (구현 2단계). w1 · w2 = 가중 방식 2종, x = stochastic backward, xfix = 새 forward + 기존 backward
+apps/colmap_3dgrt_replaystoch.yaml 로 1분 학습 — 오류 없이 진행하고 loss 가 줄어드는지, parsed.yaml 에 backward_pipeline_type 이 남는지
+단위 시험 5종
+| 시험 | 쓰는 pipeline | 무엇을 보는가 | 통과 기준
+| 0. 기준 방법 backward 의 마지막 hit | 기준 방법만 | 원래 backward 와, 마지막 hit 까지 포함하도록 호출한 backward (dense+) 의 위치 gradient 상대 차이. ray 를 두 부류 (장면 범위를 벗어나 끝남 / 투과율 하한으로 끝남) 로 나눠 출력. 같은 입력을 두 번 실행한 차이도 함께 출력. 추가 2종: SH 방향 미분을 forward 차분과 비교 (backward 를 거치지 않는 기준) · stochastic backward 의 forward 에서 slot 생존 통계 (표집이 합성과 일치하는지) | 통과 · 실패 판정 없음. 스크립트는 전체 차이가 반복 실행 차이의 10배를 넘으면 마지막 hit 누락으로 분류해 출력한다. 출력의 전체 상대 차이가 1% 를 넘으면 측정 A · B · D 의 정확한 gradient 를 dense+ 로도 계산
+| 1. forward 와 cache | replayStochastic | radiance · density · hit 거리 · 합성된 hit 수가 기준 방법 forward 와 같은가. cache 의 개수 칸, 같은 id 의 중복 기록, 저장 한도 (47) 를 넘는 ray 의 비율, hit 수의 분포, 새 forward 의 slot 생존 통계 (참고) | radiance · density 최대 차이 1e-5 이하 · 개수 불일치 0 · 중복 0
+| 2. 가중치 1 재생 = 정확한 gradient | W0. hit 1개 ray 에서는 W1 · W2 도 | 위치 · 전체 파라미터 · SH · ray 별 gradVis 를 dense+ 와 비교. 저장 한도 초과 ray 는 양쪽에서 제외. SH 방향 미분 ÷ forward 차분 (두 부류, 참고). 합성된 hit 가 1개인 ray 에서 W1 · W2 의 결과도 dense+ 와 비교 (그 hit 의 가중치는 정확히 1) | 장면 범위를 벗어나 끝난 ray 에서 위치 · 전체 파라미터 · SH gradient 의 상대 오차가 허용 한계 이하 (1e-4 와 반복 실행 차이의 10배 가운데 큰 값. gradVis 와 투과율 하한으로 끝난 ray 는 출력만) · hit 1개 ray 에서 W1 · W2 의 전체 파라미터 gradient 도 같은 한계 이하
+| 3. 편향 · 분산 · densification 통계 | W1 · W2 · stochastic backward · 새 forward + 기존 backward | 뷰마다 표집을 64회 반복 (frame 번호는 무작위). 평균을 dense+ 와 비교: 기울기, 편향 제곱 추정, 분산 비, 통계 부풀림 (분모 두 정의) — opacity 구간별. 판정은 뷰 단위 99% 구간 (뷰별 값의 평균 ± t 임계값 × 표준오차). 참고 수치: density · 회전 · scale gradient 의 기울기, SH 방향 미분 ÷ forward 차분 | W1 · W2 에서 기울기의 99% 구간이 1 ± 허용오차 안이고 편향의 99% 상한이 허용오차 이하 (허용오차 기본 0.05). 통과하지 못했고 편향이 유의하면 실패, 유의하지 않으면 판정 불가 (뷰 · 표집 수를 늘림)
+| 4. 시간 | 위와 같음 | forward · backward 시간의 중앙값 (재생 · stochastic backward · dense backward) | 판정은 구현 2단계 (학습 속도가 dense backward 대비 1.5배 이상)
+검토에서 나온 것 — 코드 대조와 모델 계산, 실행 아님
+첫 판은 4관점 검토와 완결성 점검을, 고친 둘째 판은 대조 3건을 거쳤고, 마지막 대조의 지적을 반영해 단위 시험에서 고친 약 90줄은 다시 대조하지 않았다.
+| 구분 | 내용 | 초안에 반영
+| 확인 (코드 대조) | 새 pipeline 은 따로 등록하지 않아도 kernel 파일 이름으로 찾는다 (optixTracer.cpp 274 · 280 · 348행). kernel 은 tracer 를 만들 때마다 새로 컴파일된다 | 그대로
+| 확인 (유도 · 전수 계산) | W1 은 slot 의 생존 확률이 그 hit 직전의 투과율과 같다는 조건만으로 편향이 없다. W2 의 기댓값 오차는 2.6e-4 이하이고 ray 합의 분산은 W1 이 W2 의 1.5~6.2배 (모델) | 시험 3 이 둘을 한 번에 비교해 기본값을 정한다
+| 수정 | 가중 방식 · seed 방식을 header 수정으로 바꾸면 실행 기록에 남지 않는다 | 방식별 kernel 파일 5개로 분리
+| 수정 | cache 폭이 16 인 빌드에서 새 kernel 을 쓰면 할당 범위 밖에 쓴다 | kernel 의 폭 확인 + tracer.py 의 확인 한 줄
+| 수정 | 비교 기준 dense+ 가 마지막 hit 거리만 키우면 그 뒤에서 시작하는 hit 를 놓칠 수 있다 | 장면 범위를 벗어나 끝난 ray 는 backward 의 추적 구간을 forward 와 같게 (끝 거리 3.0e38)
+| 수정 | 편향 판정에 표준오차와 검출 한계가 빠져 있었다. frame 번호를 연속으로 주면 원 코드의 seed 식에서는 8번째 slot 의 난수가 반복 사이에 독립이 아니다 | 뷰 단위 검정 (판정 규칙은 둘째 판 대조에서 다시 고침), frame 번호를 고정 seed 의 무작위 값으로
+| 새로 확인 (코드) | 코드 열람으로는 기준 방법의 dense backward 가 ray 의 마지막 hit 를 빠뜨리는 것으로 읽힌다 (10절 · 실행 미확인) | 시험 0 추가
+| 새로 확인 (코드) | 기준 방법의 forward 가 ray 당 64개 값을 폭 16 인 cache 에 쓴다 (referenceOptix.cu 192~193행) — 지금까지의 pipeline_type: reference 실행 전부에 해당하고, 할당 끝에서 최대 192바이트를 넘어 쓴다 | cache 폭 64 수정으로 없어진다. 수정 전의 수치는 그렇게 표기
+| 추가 (완결성 점검) | 학습에 쓰는 W1 · W2 backward 는 표집과 무관한 비교를 한 번도 거치지 않았다 (시험 2 는 W0 만 봤다) | 시험 2 에 hit 1개 ray 비교 추가: 그 hit 의 가중치는 두 방식 모두 정확히 1 이므로 결과가 dense+ 와 같아야 한다. 뒤쪽 hit 의 가중치 식은 시험 3 의 통계 판정이 본다
+| 추가 (완결성 점검) | 비교 기준 dense+ 도 같은 backward 함수를 쓰므로, backward 를 거치지 않는 기준이 없었다 | SH 방향 미분을 forward 차분과 비교 (시험 0 · 2 · 3). SH 경로만 해당
+| 추가 (완결성 점검) | 실제 장면에서 slot 생존 확률이 투과율과 같은지를 직접 재는 수치가 없었다 | forward 만으로 계산하는 slot 생존 통계 (시험 0 은 stochastic backward 의 forward, 시험 1 은 새 forward)
+| 정정 (이름) | "정확 gradient 재생" 이라는 이름은 W0 에만 맞다. 학습 기본값 W1 과 W2 는 비편향 추정이고 표집 분산이 남는다 | 용어표 · 11절 · pipeline 표에 명시
+| 확인 (둘째 판 대조) | forward 본문은 원본에 줄을 삽입만 한 것이고 표집은 합성된 hit 에서만 실행된다. 가중치 1 재생은 저장된 hit 에 대한 dense backward 와 같다. 저장 한도 초과 처리 · 폭 검사 · id 의 bit 저장에 문제가 없다 (모두 코드 대조) | 그대로
+| 수정 (둘째 판 대조) | W2 의 (1 − 투과율)⁸ 을 powf 로 계산하면 첫 hit (밑이 0) 의 결과를 코드만으로 확정할 수 없다. tracer.py 의 폭 확인이 assert 면 python -O 에서 사라진다. checkpoint 평가 경로의 tracer 가 기준 방법 forward 와 재생 backward 를 짝짓는다 (지금은 forward 만 호출해 영향 없음) | 곱셈 세 번으로 계산 · if … raise 한 줄 · 선택 보호 장치 2줄 (아래 A 의 5번)
+| 전제 (둘째 판 대조) | W1 · W2 가 비편향이려면 seed 혼합 forward 를 써야 하고, 한 ray 의 합성 목록에 같은 Gaussian id 가 두 번 나오지 않아야 한다. W2 는 slot 8개 사이의 독립도 필요하다 | 시험 1 의 "중복 0" 을 W1 · W2 측정의 전제로 둔다
+| 남은 것 | 저장 한도를 넘는 ray 의 gradient 는 radiance 경로만 정확하다 (기본 설정에서는 다른 경로의 입력이 0). densification 통계는 분모의 정의 때문에 gradient 평균이 정확해도 달라질 수 있다 | 시험 1 · 3 과 4조건 비교에서 측정
+| 남은 것 | 투과율 · hit 거리 gradient 경로는 어느 시험도 검사하지 않는다 (기본 학습 설정에서는 그 입력이 0). dense+ 는 투과율 하한으로 끝난 ray 의 끝부분에서 hit 를 놓칠 수 있고, 모델 계산으로는 그럴 수 있는 hit 의 비율이 density 가 낮을수록 크다 (density 0.1 에서 2.3%, 0.01 에서 20.7%) | 시험 2 의 통과 기준은 장면 범위를 벗어나 끝난 ray 에만 둔다. 단위 시험은 학습이 끝난 checkpoint 로 실행. 해당 loss 를 쓰게 되면 시험을 추가
+| 수정 (둘째 판 대조) | 시험 3 의 판정이 "뷰 간 검정에서 유의하지 않으면 통과" 여서, 편향의 크기가 뷰마다 다르면 큰 편향도 통과했다 (모델 계산: 뷰별 편향 제곱의 변동계수 1.0 에서 검출률 59.7%). 함께 출력하던 검출 한계는 검출 확률이 54% 인 크기였다 | 허용오차 (기본 0.05) 와 99% 구간으로 판정: 통과 · 실패 · 판정 불가. 값이 없는 뷰가 있으면 판정 불가. 2차 순회에도 cache 폭 확인. 결과 파일을 순회마다 저장
+| 남은 것 | 둘째 판 대조 뒤에 단위 시험에서 고친 약 90줄 (시험 3 의 판정 규칙 · 값이 없는 뷰의 처리 · cache 폭 확인 · 결과 저장) 은 다시 대조하지 않았다. 시험 3 의 통과는 위치 gradient 에 대한 것이고, opacity 구간에 따라 다른 편향과 연속한 frame 번호에서의 차이는 보이지 못한다 | 구현 1단계의 첫 실행에서 출력부터 확인. 허용오차 0.05 는 실행 결과를 보고 조정
+seed 혼합의 효과 — 모델 계산 (표집 한정의 효과는 이 표에 없음)
+| 조건 (합성된 hit 12개인 ray 한 개 · 20만 회 평균) | 표집 | stochastic backward: 오차 · 기울기 | 재생 (W1): 오차 · 기울기
+| Gaussian id 무작위 | 원 코드 | 4.9% · 0.995 | 1.6% · 0.996
+| Gaussian id 무작위 | 표집 한정 + seed 혼합 | 0.4% · 1.001 | 0.1% · 1.000
+| Gaussian id 연속 | 원 코드 | 13.1% · 0.932 | 9.1% · 0.981
+| Gaussian id 연속 | 표집 한정 + seed 혼합 | 0.7% · 1.005 | 0.1% · 1.000
+오차 = Σ|평균 − 정확값| ÷ Σ|정확값|, 기울기 = ⟨평균, 정확값⟩ ÷ ⟨정확값, 정확값⟩.
+| 읽는 법 | 내용
+| 이 표가 보여 주는 것 | 표의 ray 에는 합성되지 않는 hit 가 없어, 행 사이의 차이는 seed 혼합의 효과다. id 조합 하나에 대한 값이라 크기의 근거로 쓰지 않는다
+| 합성되지 않는 hit 에서의 표집 | SH 계수 gradient 의 기댓값이 줄어든다 (코드 대조). 검토의 기하 모델로는 그 배율이 12번째 hit 에서 약 0.99, 47번째 hit 에서 0.95~0.98 이다. density · 위치 gradient 는 커지는지 작아지는지 정해지지 않는다
+| 실제 장면의 크기 | 시험 0 의 slot 생존 통계 (1일 차) · 3일 차의 편향 계산 (측정 B) · 시험 3 이 잰다
+코드 — 펼쳐서 복사
+A. 기존 파일 수정 — 3줄 (+ 선택 2건) (41줄)
+줄 번호는 commit 01dfeba 기준. 1~3 은 1일 차 항목과 같은 것이다. 4 는 측정 A · B · D 에서 마지막 hit 를 포함한 정확한 gradient 가 필요할 때만, 5 는 checkpoint 평가 경로의 보호 장치로 넣는다 (둘 다 선택)
+복사
+Existing files, three one-line changes (line numbers at commit 01dfeba)
+1. threedgrt_tracer/src/optixTracer.cpp, line 864 (inside OptixTracer::trace)
+the last dimension of the raySampleCache allocation: 16 -> 64
+(do not touch the other output tensors or traceBwd)
+2. threedgrt_tracer/tracer.py, after line 79 (the closing parenthesis of the tracer_wrapper.trace(...) call
+inside _Autograd.forward), same indentation as line 69
+if ray_sampleCache.shape[-1] < 64: raise RuntimeError("raySampleCache width < 64: rebuild after editing optixTracer.cpp")
+(an if/raise on one line, not an assert, so that the check also runs under python -O)
+3. threedgrut/trainer.py, after line 209 (resume branch of the initialization, lines 205-210),
+same indentation as line 209
+model.build_acc()
+4. (optional, for measurements only) threedgrt_tracer/tracer.py: let the dense backward include the last hit
+of each ray when a flag is set. Line numbers are those before edit 2.
+(a) add a class attribute to class Tracer: a new line before line 163 (class RenderOpts(IntEnum):),
+same indentation as line 163 (4 spaces)
+INCLUDE_LAST_HIT = False
+(b) inside _Autograd.backward, right after line 123 (frame_id = ctx.frame_id), same indentation
+if Tracer.INCLUDE_LAST_HIT:
+last = ray_hit_distance[..., 1]
+left_scene = (1.0 - ray_density[..., 0]) > 1.01 * ctx.min_transmittance
+ray_hit_distance = ray_hit_distance.clone()
+ray_hit_distance[..., 1] = torch.where(
+left_scene, torch.full_like(last, 3.0e38), torch.nextafter(last, torch.full_like(last, float("inf")))
+)
+Set threedgrt_tracer.Tracer.INCLUDE_LAST_HIT = True in the measurement script before the backward call.
+The flag changes the trace interval of every backward that uses ray_hit_distance[..., 1] as the interval end:
+referenceBwd, referenceSlangBwd, referenceB2FSlangBwd and stochasticICCVBwd. quasiStochasticBwd, fullStochasticBwd
+and replayStochasticW0/W1/W2Bwd are not affected. Turn it on only for referenceBwd measurements; leave it False for training.
+5. (optional guard) A renderer built from a checkpoint (Renderer.from_checkpoint) sets pipeline_type to "reference" but keeps
+the backward_pipeline_type of the replay config, so its tracer pairs the reference forward with a replay backward.
+That path calls only the forward today. To rule the pair out, add both lines (line numbers of the original files):
+(a) threedgrut/render.py, after line 80 (conf["render"]["pipeline_type"] = "reference"), same indentation
+conf["render"]["backward_pipeline_type"] = "referenceBwd"
+(b) threedgrt_tracer/tracer.py, before line 177 (self.tracer_wrapper = _3dgrt_plugin.OptixTracer(), same indentation
+assert not conf.render.backward_pipeline_type.startswith("replayStochastic") or conf.render.pipeline_type.startswith("replayStochastic"), "a replay backward needs the replay forward"
+With (b) alone, rendering from a checkpoint stops at the assert.
+B. replayCache.cuh — 새 파일 (35줄)
+위치: threedgrt_tracer/include/3dgrt/kernels/cuda/replayCache.cuh
+복사
+// Shared by the replayStochastic forward and backward kernels (new file).
+// Layout of the per-ray cache (params.raySampleCache) that the forward kernel (replayStochasticFwd.cuh)
+// writes and the backward kernel (replayStochasticBwd.cuh) reads.
+#ifndef REPLAY_CACHE_CUH
+#define REPLAY_CACHE_CUH
+// Last dimension of raySampleCache. Must equal the value used where optixTracer.cpp allocates raySampleCache.
+#define REPLAY_CACHE_WIDTH 64
+// Number of sampling slots per ray (fixed to 8 in the original quasiStochastic kernels).
+#define REPLAY_NUM_SLOTS 8
+// [0..15]  per slot: id of the first sample, id of the second sample
+// [16]     number of composited hits of the ray (keeps counting beyond the storage limit)
+// [17..63] ids of the composited hits, in forward order
+#define REPLAY_COUNT_INDEX (2 * REPLAY_NUM_SLOTS)
+#define REPLAY_ID_OFFSET (REPLAY_COUNT_INDEX + 1)
+#define REPLAY_MAX_HITS (REPLAY_CACHE_WIDTH - REPLAY_ID_OFFSET)
+#if REPLAY_NUM_SLOTS != 8
+#error "REPLAY_NUM_SLOTS must be 8: the forward kernel and quasiStochasticBwdOptix.cu hard-code 8 slots"
+#endif
+#if REPLAY_MAX_HITS < 1
+#error "REPLAY_CACHE_WIDTH is too small"
+#endif
+// 32-bit integer mixer (fmix32 of MurmurHash3, public domain).
+static __device__ __inline__ unsigned int replayMixSeed(unsigned int x) {
+x ^= x >> 16;
+x *= 0x85ebca6bu;
+x ^= x >> 13;
+x *= 0xc2b2ae35u;
+x ^= x >> 16;
+return x;
+}
+#endif // REPLAY_CACHE_CUH
+C. replayStochasticFwd.cuh — quasiStochasticOptix.cu 의 복사본에 넣는 줄 (7곳) (46줄)
+위치: threedgrt_tracer/include/3dgrt/kernels/cuda/replayStochasticFwd.cuh. 원본을 복사한 뒤 아래 줄을 삽입한다. 원본의 줄은 지우거나 바꾸지 않는다. 줄 번호는 원본 기준
+복사
+Forward body: copy threedgrt_tracer/src/kernels/cuda/quasiStochasticOptix.cu (commit 01dfeba, 289 lines)
+to threedgrt_tracer/include/3dgrt/kernels/cuda/replayStochasticFwd.cuh and insert the lines below at seven places.
+Nothing of the original is deleted, replaced or re-indented. Line numbers are those of the ORIGINAL file.
+Blocks [2] and [3] begin with a blank line.
+[1] after line 17 (#include <3dgrt/kernels/cuda/gaussianParticles.cuh>) insert
+#include <3dgrt/kernels/cuda/replayCache.cuh>
+#ifndef REPLAY_HASH_SEED
+#error "define REPLAY_HASH_SEED (0 or 1) before including replayStochasticFwd.cuh"
+#endif
+[2] after line 107 (the closing brace of the frameBounds check at the top of the raygen) insert
+// (added) The host must allocate the ray cache with REPLAY_CACHE_WIDTH entries per ray.
+// If it did not (optixTracer.cpp not rebuilt), write nothing: tracer.py asserts the width.
+if (params.raySampleCache.size(3) < REPLAY_CACHE_WIDTH) {
+return;
+}
+[3] after line 126 (RayPayload rayPayload;) insert
+// (added) start of the cache row of this ray, and the number of composited hits of this ray
+float* raySampleCache    = &params.raySampleCache[idx.z][idx.y][idx.x][0];
+unsigned int numAccepted = 0; // keeps counting beyond REPLAY_MAX_HITS
+[4] after line 166 (the ");" that closes the processHit call) insert
+// (added) The sampling code below, up to the brace marked "(added) end of if (acceptedHit)",
+// now runs only for composited hits. The original ran it for every traversed hit.
+if (acceptedHit) {
+// (added) record the id of every composited hit, in forward order
+if (numAccepted < REPLAY_MAX_HITS) {
+raySampleCache[REPLAY_ID_OFFSET + numAccepted] = __uint_as_float(rayHit.particleId);
+}
+numAccepted++;
+[5] after line 170 (the line that starts with "unsigned int seed =") insert
+#if REPLAY_HASH_SEED
+seed = replayMixSeed(seed); // (added) decorrelates the random numbers of different hits
+#endif
+[6] after line 191 (the closing brace of the slot loop "for (int h = 0; h < 8; h++)" that starts at line 172) insert
+} // (added) end of if (acceptedHit)
+[7] after line 211 (the closing brace of the loop that writes the slot ids to the cache) insert
+// (added) number of composited hits: the backward kernel uses it for the replay range and to detect overflow
+raySampleCache[REPLAY_COUNT_INDEX] = __uint_as_float(numAccepted);
+D. replayStochasticBwd.cuh — quasiStochasticBwdOptix.cu 의 복사본에서 바꾸는 2곳 (171줄)
+위치: threedgrt_tracer/include/3dgrt/kernels/cuda/replayStochasticBwd.cuh. 원본을 복사한 뒤 include 아래에 7줄을 넣고, raygen 함수 전체를 아래의 두 번째 블록으로 바꾼다
+수정 지시복사
+Backward body: copy threedgrt_tracer/src/kernels/cuda/quasiStochasticBwdOptix.cu (commit 01dfeba)
+to threedgrt_tracer/include/3dgrt/kernels/cuda/replayStochasticBwd.cuh and apply the two edits below.
+Line numbers are those of the ORIGINAL file. Everything else (trace(), intersection and any-hit programs) stays.
+[1] after line 17 (#include <3dgrt/kernels/cuda/gaussianParticles.cuh>) insert
+#include <3dgrt/kernels/cuda/replayCache.cuh>
+#ifndef REPLAY_WEIGHT_MODE
+#error "define REPLAY_WEIGHT_MODE (0, 1 or 2) before including replayStochasticBwd.cuh"
+#endif
+#if (REPLAY_WEIGHT_MODE < 0) || (REPLAY_WEIGHT_MODE > 2)
+#error "REPLAY_WEIGHT_MODE must be 0, 1 or 2"
+#endif
+[2] replace lines 123-181 (the whole __raygen__rg function) with the contents of backward_raygen.cu
+The original file has no newline at its end. When you compare your result with another copy, ignore blank lines and the final newline.
+raygen 함수 (backward_raygen.cu)복사
+// (replaced) Hit replay. The forward kernel recorded the ids of the composited hits of this
+// ray in the ray cache; this raygen calls processHitBwd on them in the same order. No ray is traced here.
+//   REPLAY_WEIGHT_MODE 0: weight 1 for every stored hit (the exact gradient when the ray has at most
+//                         REPLAY_MAX_HITS composited hits; used by the unit tests)
+//   REPLAY_WEIGHT_MODE 1: (number of slots still alive before the hit) / (8 * transmittance before the hit)
+//   REPLAY_WEIGHT_MODE 2: 1 / (probability that at least one of the 8 slots is alive before the hit)
+extern "C" __global__ void __raygen__rg() {
+const uint3 idx = optixGetLaunchIndex();
+if ((idx.x > params.frameBounds.x) || (idx.y > params.frameBounds.y)) {
+return;
+}
+// The host must allocate the ray cache with REPLAY_CACHE_WIDTH entries per ray (optixTracer.cpp).
+if (params.raySampleCache.size(3) < REPLAY_CACHE_WIDTH) {
+return;
+}
+const float3 rayOrigin    = params.rayWorldOrigin(idx);
+const float3 rayDirection = params.rayWorldDirection(idx);
+// Final values of the forward pass, read the same way as the raygen of referenceBwdOptix.cu.
+const float3 rayIntegratedRadiance = make_float3(params.rayRadiance[idx.z][idx.y][idx.x][0],
+params.rayRadiance[idx.z][idx.y][idx.x][1],
+params.rayRadiance[idx.z][idx.y][idx.x][2]);
+const float rayIntegratedTransmittance = 1.0f - params.rayDensity[idx.z][idx.y][idx.x][0];
+const float rayIntegratedHitDistance   = params.rayHitDistance[idx.z][idx.y][idx.x][0];
+const float3 rayRadianceGrad = make_float3(params.rayRadianceGrad[idx.z][idx.y][idx.x][0],
+params.rayRadianceGrad[idx.z][idx.y][idx.x][1],
+params.rayRadianceGrad[idx.z][idx.y][idx.x][2]);
+const float rayTransmittanceGrad = -1.0f * params.rayDensityGrad[idx.z][idx.y][idx.x][0];
+const float rayHitDistanceGrad   = params.rayHitDistanceGrad[idx.z][idx.y][idx.x][0];
+const float* raySampleCache = &params.raySampleCache[idx.z][idx.y][idx.x][0];
+// Per slot: the first sample (id of the first hit the slot accepted) and whether the slot is still alive.
+unsigned int slotFirst[REPLAY_NUM_SLOTS];
+bool slotAlive[REPLAY_NUM_SLOTS];
+#pragma unroll
+for (int h = 0; h < REPLAY_NUM_SLOTS; h++) {
+slotFirst[h] = __float_as_uint(raySampleCache[2 * h]);
+slotAlive[h] = true;
+}
+int aliveCount = REPLAY_NUM_SLOTS;
+const unsigned int numAccepted = __float_as_uint(raySampleCache[REPLAY_COUNT_INDEX]);
+const unsigned int numStored   = numAccepted < REPLAY_MAX_HITS ? numAccepted : REPLAY_MAX_HITS;
+// Replay state. Accumulated in the forward order and updated by processHitBwd.
+float3 rayRadiance     = make_float3(0.f);
+float rayTransmittance = 1.f;
+float rayHitDistance   = 0.f;
+float gradVis = 0.f;
+params.rayGradVis[idx.z][idx.y][idx.x][0] = 0.0f;
+for (unsigned int n = 0; n < numStored; n++) {
+#if REPLAY_WEIGHT_MODE != 0
+if (aliveCount == 0) {
+break; // every later hit has weight 0
+}
+#endif
+const unsigned int particleId = __float_as_uint(raySampleCache[REPLAY_ID_OFFSET + n]);
+// Weight of this hit. rayTransmittance is the transmittance before this hit
+// (its value before the processHitBwd call below).
+#if REPLAY_WEIGHT_MODE == 0
+const float hitWeight = 1.0f;
+#elif REPLAY_WEIGHT_MODE == 1
+const float hitWeight = float(aliveCount) / (float(REPLAY_NUM_SLOTS) * fmaxf(rayTransmittance, 1e-6f));
+#else
+// (1 - T)^8 by three squarings (REPLAY_NUM_SLOTS is fixed to 8 in replayCache.cuh): exactly 0 when T is 1,
+// and no powf under -use_fast_math.
+float deadAllProb = 1.0f - rayTransmittance;
+deadAllProb *= deadAllProb;
+deadAllProb *= deadAllProb;
+deadAllProb *= deadAllProb;
+const float aliveAnyProb = 1.0f - deadAllProb;
+const float hitWeight    = 1.0f / fmaxf(aliveAnyProb, 1e-6f);
+#endif
+// Every output of processHitBwd is linear in the three incoming gradients,
+// so the same weight is applied to all three.
+float gradVisI = 0.f;
+processHitBwd<PipelineParameters::ParticleKernelDegree, PipelineParameters::SurfelPrimitive>(
+rayOrigin,
+rayDirection,
+particleId,
+params.particleDensity,
+params.particleDensityGrad,
+params.particleRadiance,
+params.particleRadianceGrad,
+&gradVisI,
+params.hitMinGaussianResponse,
+params.alphaMinThreshold,
+params.minTransmittance,
+params.sphDegree,
+rayIntegratedTransmittance,
+rayTransmittance,
+hitWeight * rayTransmittanceGrad,
+rayIntegratedRadiance,
+rayRadiance,
+hitWeight * rayRadianceGrad,
+rayIntegratedHitDistance,
+rayHitDistance,
+hitWeight * rayHitDistanceGrad);
+gradVis += gradVisI;
+// A slot whose first sample is this hit ends here.
+#pragma unroll
+for (int h = 0; h < REPLAY_NUM_SLOTS; h++) {
+if (slotAlive[h] && (slotFirst[h] == particleId)) {
+slotAlive[h] = false;
+aliveCount--;
+}
+}
+}
+#if REPLAY_WEIGHT_MODE != 0
+// Only for rays with more than REPLAY_MAX_HITS composited hits: a slot whose first sample lies beyond
+// the stored range is handled by the estimator of the original method. That estimator covers the
+// radiance path only (processHitStochasticBwd2 ignores the transmittance and hit-distance gradients).
+if ((numAccepted > numStored) && (aliveCount > 0)) {
+const float3 rayRadianceGradSlot = make_float3(rayRadianceGrad.x / float(REPLAY_NUM_SLOTS),
+rayRadianceGrad.y / float(REPLAY_NUM_SLOTS),
+rayRadianceGrad.z / float(REPLAY_NUM_SLOTS));
+const float rayDensityGradSlot = params.rayDensityGrad[idx.z][idx.y][idx.x][0] / float(REPLAY_NUM_SLOTS);
+#pragma unroll
+for (int h = 0; h < REPLAY_NUM_SLOTS; h++) {
+if (slotAlive[h] && (slotFirst[h] != RayHit::InvalidParticleId)) {
+const int32_t firstParticleId    = slotFirst[h];
+const int32_t residualParticleId = __float_as_uint(raySampleCache[2 * h + 1]);
+float gradVisI = 0.f;
+processHitStochasticBwd2<PipelineParameters::ParticleKernelDegree, PipelineParameters::SurfelPrimitive>(
+rayOrigin,
+rayDirection,
+firstParticleId,
+residualParticleId,
+params.particleDensity,
+params.particleDensityGrad,
+params.particleRadiance,
+params.particleRadianceGrad,
+&gradVisI,
+params.hitMinGaussianResponse,
+params.alphaMinThreshold,
+params.minTransmittance,
+params.sphDegree,
+rayDensityGradSlot,
+rayRadianceGradSlot);
+gradVis += gradVisI;
+}
+}
+}
+#endif
+params.rayGradVis[idx.z][idx.y][idx.x][0] = gradVis;
+}
+E. kernel 파일 5개 — 새 파일 (15줄)
+위치: threedgrt_tracer/src/kernels/cuda/ . 파일 이름에서 Optix.cu 를 뺀 것이 pipeline 이름이다
+replayStochasticOptix.cu복사
+// replayStochastic forward: sampling restricted to composited hits, hashed sampling seed.
+#define REPLAY_HASH_SEED 1
+#include <3dgrt/kernels/cuda/replayStochasticFwd.cuh>
+replayStochasticRawSeedOptix.cu복사
+// Diagnostics only: same as replayStochasticOptix.cu but with the sampling seed of the original code. Do not pair with the W1/W2 backward.
+#define REPLAY_HASH_SEED 0
+#include <3dgrt/kernels/cuda/replayStochasticFwd.cuh>
+replayStochasticW0BwdOptix.cu복사
+// Unit tests only: replays every stored hit with weight 1 (exact gradient for rays with at most 47 composited hits).
+#define REPLAY_WEIGHT_MODE 0
+#include <3dgrt/kernels/cuda/replayStochasticBwd.cuh>
+replayStochasticW1BwdOptix.cu복사
+// Replay backward, weight = alive slots / (8 * transmittance before the hit).
+#define REPLAY_WEIGHT_MODE 1
+#include <3dgrt/kernels/cuda/replayStochasticBwd.cuh>
+replayStochasticW2BwdOptix.cu복사
+// Replay backward, weight = 1 / P(at least one of the 8 slots is alive before the hit).
+#define REPLAY_WEIGHT_MODE 2
+#include <3dgrt/kernels/cuda/replayStochasticBwd.cuh>
+F. yaml 2개 (+ 선택 1개) — 기존 설정의 복사본에서 바꾸는 줄 (21줄)
+위치: configs/render/3dgrt_replaystoch.yaml 과 configs/apps/colmap_3dgrt_replaystoch.yaml (선택: configs/apps/colmap_3dgrt_mcmc_replaystoch.yaml). 기존 설정 파일을 복사한 뒤 아래 줄만 바꾼다. 줄 번호는 원본 기준
+복사
+Two new config files and an optional third. Each is a copy of an existing file with the lines below changed (commit 01dfeba).
+[1] configs/render/3dgrt_replaystoch.yaml
+Copy configs/render/3dgrt_quasistoch.yaml and replace lines 3-4 (pipeline_type and backward_pipeline_type) with
+pipeline_type: replayStochastic
+# W1: weight = alive slots / (8 * transmittance)   W2: weight = 1 / P(any slot alive)   W0: weight 1 (unit tests only)
+backward_pipeline_type: replayStochasticW1Bwd
+Every other key stays as in the original.
+[2] configs/apps/colmap_3dgrt_replaystoch.yaml
+Copy configs/apps/colmap_3dgrt.yaml (the app config of the reference method, which uses /base_gs)
+and replace line 8 (the "/render" entry of the defaults list) with
+- /render: 3dgrt_replaystoch
+Do not start from colmap_3dgrt_quasistoch.yaml: it uses /base_gs_quasistoch (densification every 400 steps).
+[3] (optional) configs/apps/colmap_3dgrt_mcmc_replaystoch.yaml
+Only for a comparison with a fixed number of Gaussians: the MCMC strategy does not read gradient statistics.
+Copy configs/apps/colmap_3dgrt_mcmc.yaml and replace line 8 with the same line as in [2].
+Training:  python train.py --config-name apps/colmap_3dgrt_replaystoch.yaml path=<scene> out_dir=<dir> experiment_name=<name>
+To train with W2 add:  render.backward_pipeline_type=replayStochasticW2Bwd
+G. replay_unit_test.py — 단위 시험 (새 파일) (929줄)
+위치: 저장소 루트 (train.py 옆). 실행: python replay_unit_test.py --checkpoint <ckpt 경로> --tests 0,1,2 (checkpoint 는 학습이 끝난 것)
+복사
+#!/usr/bin/env python
+"""replayStochastic pipeline (재생 backward) 단위 시험 -- 실행해 보지 않은 초안.
+w0 은 forward 가 저장한 hit 를 모두 가중치 1 로 재생한다 (합성된 hit 가 저장 한도 47개 이하인 ray 에서 정확한 gradient).
+학습에 쓰는 w1 · w2 는 hit 의 일부만 재생하고 가중치로 보정한다. 비편향이 되도록 설계한 추정이고 (시험 3 이 확인한다)
+표집 분산이 남는다.
+실행 위치: 저장소 루트 (train.py 가 있는 폴더). checkpoint 는 3dgrt 로 학습한 것.
+[수정 전에도 실행 가능]
+python replay_unit_test.py --checkpoint <ckpt> --tests 0
+시험 0  기준 방법의 backward (referenceBwd) 가 ray 의 마지막 hit 를 처리하는가
++ SH 방향 미분을 forward 차분과 비교 (backward 를 거치지 않는 기준)
++ 원 방법 forward 의 slot 생존 통계 (표집이 합성과 일치하는가)
+[기존 파일 3줄 수정 + 재빌드, kernel · header 파일을 제자리에 둔 뒤]
+python replay_unit_test.py --checkpoint <ckpt> --tests 0,1,2
+시험 1  새 forward 의 출력이 기준 방법 forward 와 같은가, cache 기록이 맞는가
+시험 2  가중치 1 재생 (W0) 이 정확한 gradient 와 같은가
++ 합성된 hit 가 1개인 ray 에서 W1 · W2 재생도 같은가 (그 hit 의 가중치는 정확히 1)
+python replay_unit_test.py --checkpoint <ckpt> --tests 3,4 --estimators w1,w2,x,xfix
+시험 3  표집을 --draws 회 반복한 평균이 정확한 gradient 와 같은가 (편향), 분산, densification 통계
+판정: 기울기와 편향의 99% 구간이 허용오차 (--tol, 기본 0.05) 안이면 통과, 구간이 그보다 넓으면 판정 불가
++ 파라미터별 (density · 회전 · scale) 기울기, SH 방향 미분 대 forward 차분
+시험 4  시간
+GPU 메모리가 부족하면 --tests 와 --estimators 를 나눠 실행한다 (tracer 마다 가속 구조를 따로 만든다).
+추정량 이름 (forward pipeline / backward pipeline)
+w0    replayStochastic / replayStochasticW0Bwd     가중치 1 (시험 전용)
+w1    replayStochastic / replayStochasticW1Bwd     살아 있는 slot 수 / (8 x 투과율)
+w2    replayStochastic / replayStochasticW2Bwd     1 / (slot 이 하나 이상 살아 있을 확률)
+x     quasiStochastic  / quasiStochasticBwd        원 방법
+xfix  replayStochastic / quasiStochasticBwd        새 forward (표집 한정 + seed 혼합) + 원 backward
+xraw  replayStochasticRawSeed / quasiStochasticBwd 표집 한정만 (seed 는 원 코드 그대로) + 원 backward
+정확한 gradient ("dense+") 는 기준 방법 backward 를, forward 가 처리한 마지막 hit 까지 포함하도록 호출한 것이다.
+- forward 가 장면 범위를 벗어나 끝난 ray: 마지막 hit 거리 자리에 3.0e38 을 넣어 backward 가 forward 와
+같은 구간을 추적하게 한다 (이 부류에서는 forward 와 같은 hit 를 방문한다).
+- 투과율 하한에 걸려 끝난 ray: 마지막 hit 거리를 한 단계 (1 ULP) 키운다 (근사. 시험 0 · 2 는 이 부류에 판정
+기준을 걸지 않는다. 시험 3 의 기준 gradient 에는 이 부류도 들어가므로, 시험 3 은 dense+ 의 SH 방향 미분이
+forward 차분과 허용오차 안에서 맞는지를 함께 확인한다).
+forward 차분 기준: forward 의 radiance 는 SH 계수에 구간별 선형이다 (투과율과 alpha 는 SH 계수와 무관). SH 계수를
+방향 v 로 조금 바꿔 forward 를 다시 실행한 차이와 들어오는 gradient 의 내적은, forward 가 합성한 모든 hit 의 정확한
+SH gradient 와 v 의 내적과 같다. backward kernel 과 backward 의 추적 구간에 의존하지 않으므로 두 ray 부류 모두에서
+정확한 기준이다. SH 경로만 본다.
+"""
+import argparse
+import copy
+import json
+import math
+import sys
+import time
+import torch
+from omegaconf import OmegaConf
+import threedgrut.datasets as datasets
+import threedgrt_tracer
+from threedgrut.model.losses import ssim
+from threedgrut.model.model import MixtureOfGaussians
+# replayCache.cuh 의 값과 같아야 한다.
+CACHE_WIDTH = 64
+NUM_SLOTS = 8
+COUNT_INDEX = 2 * NUM_SLOTS
+ID_OFFSET = COUNT_INDEX + 1
+MAX_HITS = CACHE_WIDTH - ID_OFFSET
+OPACITY_EDGES = [0.0, 0.005, 0.02, 0.1, 0.3, 0.6, 1.0001]
+RENDER_OPTS = threedgrt_tracer.Tracer.RenderOpts.DEFAULT
+INVALID_ID = -1  # RayHit::InvalidParticleId (0xFFFFFFFF) 를 int32 로 읽은 값
+SH_EPS = 0.05  # SH 계수 섭동의 크기. 방향 텐서의 최대 절댓값은 1 이다
+PARAM_GROUPS = (("density", 3, 4), ("rotation", 4, 8), ("scale", 8, 11))  # 입자 gradient [N,12] 의 열 묶음
+PIPELINES = {
+"dense": ("reference", "referenceBwd"),
+"w0": ("replayStochastic", "replayStochasticW0Bwd"),
+"w1": ("replayStochastic", "replayStochasticW1Bwd"),
+"w2": ("replayStochastic", "replayStochasticW2Bwd"),
+"x": ("quasiStochastic", "quasiStochasticBwd"),
+"xfix": ("replayStochastic", "quasiStochasticBwd"),
+"xraw": ("replayStochasticRawSeed", "quasiStochasticBwd"),
+}
+@torch.no_grad()
+def particle_tensors(model):
+"""Tracer._Autograd.forward 가 만드는 것과 같은 배치의 입력 텐서."""
+dns = model.get_density().contiguous()
+particle_density = torch.concat(
+[
+model.positions.contiguous(),
+dns,
+model.get_rotation().contiguous(),
+model.get_scale().contiguous(),
+torch.zeros_like(dns),
+],
+dim=1,
+).contiguous()
+features = model.get_features().contiguous()
+return particle_density, features, dns
+@torch.no_grad()
+def run_forward(tracer, frame_id, batch, particle_density, features, sph_degree, min_transmittance):
+"""반환: (radiance, density, hit_distance[..,2], normals, hits_count, visibility, weight, sample_cache)"""
+return tracer.tracer_wrapper.trace(
+int(frame_id),
+batch.T_to_world.contiguous(),
+batch.rays_ori.contiguous(),
+batch.rays_dir.contiguous(),
+particle_density,
+features,
+RENDER_OPTS,
+sph_degree,
+min_transmittance,
+)
+@torch.no_grad()
+def run_backward(
+tracer, frame_id, batch, fwd, particle_density, features, radiance_grad, sph_degree, min_transmittance, ray_hit=None
+):
+"""반환: (위치 gradient [N,3], 입자 gradient 전체 [N,12], SH gradient, ray 별 gradVis [B,H,W,1])"""
+ray_radiance, ray_density, ray_hit_distance, ray_normals, _, _, _, sample_cache = fwd
+if ray_hit is None:
+ray_hit = ray_hit_distance
+particle_grad, features_grad, grad_vis = tracer.tracer_wrapper.trace_bwd(
+int(frame_id),
+batch.T_to_world.contiguous(),
+batch.rays_ori.contiguous(),
+batch.rays_dir.contiguous(),
+ray_radiance,
+ray_density,
+ray_hit,
+sample_cache,
+ray_normals,
+particle_density,
+features,
+radiance_grad,
+torch.zeros_like(ray_density),  # density 경로로 들어오는 gradient 는 0 (배경이 random 이 아닌 기본 설정)
+torch.zeros_like(ray_hit_distance[..., 0:1]),
+torch.zeros_like(ray_normals),
+RENDER_OPTS,
+sph_degree,
+min_transmittance,
+)
+return particle_grad[:, 0:3], particle_grad, features_grad, grad_vis
+def incoming_gradient(conf, radiance, batch, loss_mode):
+"""학습 loss (trainer.get_losses 의 L1 · SSIM 항) 를 ray radiance 로 미분한 값."""
+x = radiance.detach().clone().requires_grad_(True)
+gt = batch.rgb_gt
+pred = x
+if batch.mask is not None:
+gt = gt * batch.mask
+pred = pred * batch.mask
+use_l1 = bool(conf.loss.use_l1) or loss_mode == "l1"
+use_ssim = bool(conf.loss.use_ssim) and loss_mode != "l1"
+assert use_l1 or use_ssim, "L1 과 SSIM 이 모두 꺼져 있다"
+with torch.enable_grad():
+loss = torch.zeros((), device=x.device)
+if loss_mode == "l1":
+loss = loss + torch.abs(pred - gt).mean()
+else:
+if use_l1:
+loss = loss + conf.loss.lambda_l1 * torch.abs(pred - gt).mean()
+if use_ssim:
+loss_ssim = 1.0 - ssim(torch.permute(pred, (0, 3, 1, 2)), torch.permute(gt, (0, 3, 1, 2)))
+loss = loss + conf.loss.lambda_ssim * loss_ssim
+(grad,) = torch.autograd.grad(loss, x)
+return grad.contiguous()
+def max_abs_diff(a, b):
+"""최대 절대 차이. NaN · inf 가 있으면 inf 를 돌려준다."""
+d = (a - b).abs()
+d = torch.where(torch.isfinite(d), d, torch.full_like(d, float("inf")))
+return d.max().item()
+def dsum(a, b):
+"""원소 곱의 합 (float64 로 누적)."""
+return (a * b).sum(dtype=torch.float64).item()
+def ratio(a, b):
+return a / b if b != 0 else float("nan")
+def sh_direction(features_grad):
+"""SH 계수의 섭동 방향: SH gradient 를 최대 절댓값 1 로 맞춘 것."""
+return (features_grad / features_grad.abs().max().clamp_min(1e-30)).contiguous()
+@torch.no_grad()
+def forward_sh_derivative(tracer, frame_id, batch, particle_density, features, v_dir, radiance0, sph_degree, min_transmittance):
+"""forward 만으로 구한 ray radiance 의 방향 미분 (SH 계수를 v_dir 방향으로 바꿨을 때).
+반환: (간격 SH_EPS 로 구한 값, 간격 SH_EPS / 2 로 구한 값). 둘의 차이가 clamp 전환과 float 오차의 크기다.
+"""
+out = []
+for scale in (1.0, 0.5):
+shifted = (features + (scale * SH_EPS) * v_dir).contiguous()
+radiance = run_forward(tracer, frame_id, batch, particle_density, shifted, sph_degree, min_transmittance)[0]
+out.append(((radiance - radiance0) / (scale * SH_EPS)).contiguous())
+return out[0], out[1]
+def slot_survival(fwd):
+"""ray 가 끝났을 때 첫 번째 표본이 비어 있는 slot 의 비율과 최종 투과율 (hit 가 하나 이상 합성된 ray).
+표집이 합성된 hit 에서만, hit 사이에 독립으로 일어나면 두 값의 기댓값이 같다.
+반환: [비어 있는 slot 비율의 합, 최종 투과율의 합, slot 간 독립을 가정한 분산의 합, ray 수]
+"""
+cache_int = fwd[7].contiguous().view(torch.int32)
+hit = fwd[4][..., 0] >= 1
+empty = (cache_int[..., 0:COUNT_INDEX:2] == INVALID_ID).double().mean(dim=-1)[hit]
+t_final = (1.0 - fwd[1][..., 0]).double().clamp(0.0, 1.0)[hit]
+return [empty.sum().item(), t_final.sum().item(), (t_final * (1.0 - t_final) / NUM_SLOTS).sum().item(),
+float(hit.sum().item())]
+def survival_summary(acc):
+"""slot_survival 의 누적값 -> 비율, slot 간 독립을 가정한 z, ray 수."""
+sa, st, sv, sn = acc
+return {"empty_slot_fraction_over_transmittance": ratio(sa, st),
+"z_if_independent": (sa - st) / math.sqrt(sv) if sv > 0 else float("nan"), "rays": int(sn)}
+def timed(fn):
+torch.cuda.synchronize()
+t0 = time.perf_counter()
+out = fn()
+torch.cuda.synchronize()
+return out, (time.perf_counter() - t0) * 1e3
+def median(values):
+v = sorted(values)
+return v[len(v) // 2] if v else float("nan")
+def percentile_from_hist(hist, q):
+total = hist.sum().item()
+if total == 0:
+return 0
+cum = torch.cumsum(hist, dim=0)
+return int((cum < q * total).sum().item())  # 누적합이 q x 전체보다 작은 칸의 수 = 분위수의 위치
+def count_duplicate_id_rays(cache_int, num_stored):
+"""cache 에 기록된 hit id 가운데 같은 id 가 두 번 이상 나오는 ray 의 수."""
+ids = cache_int[..., ID_OFFSET:].reshape(-1, MAX_HITS)
+n = num_stored.reshape(-1)
+pos = torch.arange(MAX_HITS, device=ids.device)
+filler = -(pos.to(torch.int64) + 2)  # 기록되지 않은 칸은 서로 다른 음수로 채운다
+total = 0
+step = 1 << 18
+for s in range(0, ids.shape[0], step):
+chunk = ids[s : s + step].to(torch.int64)
+valid = pos.unsqueeze(0) < n[s : s + step].unsqueeze(1)
+chunk = torch.where(valid, chunk, filler.unsqueeze(0).expand_as(chunk))
+srt = chunk.sort(dim=1).values
+total += int((srt[:, 1:] == srt[:, :-1]).any(dim=1).sum().item())
+return total
+class RelErr:
+"""여러 뷰에 걸친 상대 오차 sqrt(sum |a-b|^2 / sum |b|^2)."""
+def __init__(self):
+self.num = 0.0
+self.den = 0.0
+def add(self, a, b):
+self.num += (a - b).double().pow(2).sum().item()
+self.den += b.double().pow(2).sum().item()
+def value(self):
+return math.sqrt(self.num / self.den) if self.den > 0 else float("nan")
+# 양측 1% 의 t 임계값 (자유도 -> 값)
+T_CRIT_1PCT = {2: 9.925, 3: 5.841, 4: 4.604, 5: 4.032, 6: 3.707, 7: 3.499, 8: 3.355, 9: 3.250, 10: 3.169,
+12: 3.055, 15: 2.947, 20: 2.845, 30: 2.750, 60: 2.660}
+def t_crit(df):
+"""표에 없는 자유도는 그보다 작은 쪽의 값을 쓴다 (구간이 넓어지는 쪽)."""
+keys = [k for k in sorted(T_CRIT_1PCT) if k <= df]
+return T_CRIT_1PCT[keys[-1]] if keys else float("inf")
+def mean_se(values):
+"""NaN 을 뺀 평균, 평균의 표준오차, 개수."""
+v = [x for x in values if x == x]
+if len(v) < 2:
+return float("nan"), float("nan"), len(v)
+m = sum(v) / len(v)
+se = (sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v)) ** 0.5
+return m, se, len(v)
+def z_of(mean, se, center=0.0):
+return (mean - center) / se if se == se and se > 0 else float("nan")
+def json_safe(x):
+"""NaN · inf 를 None 으로 바꾼다 (표준 JSON 에는 그 값이 없다)."""
+if isinstance(x, float):
+return x if math.isfinite(x) else None
+if isinstance(x, dict):
+return {k: json_safe(v) for k, v in x.items()}
+if isinstance(x, (list, tuple)):
+return [json_safe(v) for v in x]
+return x
+def save_result(path, result, verdicts):
+out = dict(result)
+out["verdicts"] = [{"test": n, "status": s, "criterion": t} for n, s, t in verdicts]
+with open(path, "w", encoding="utf-8") as f:
+json.dump(json_safe(out), f, ensure_ascii=False, indent=2)
+def main():
+parser = argparse.ArgumentParser()
+parser.add_argument("--checkpoint", required=True)
+parser.add_argument("--path", default="", help="데이터 경로를 checkpoint 의 값과 다르게 줄 때")
+parser.add_argument("--tests", default="0,1,2", help="실행할 시험 번호 (0~4, 쉼표로 구분)")
+parser.add_argument("--views", type=int, default=8)
+parser.add_argument("--draws", type=int, default=64, help="시험 3 에서 뷰마다 표집을 반복하는 횟수 (짝수)")
+parser.add_argument("--estimators", default="w1,w2,x,xfix", help="시험 3 · 4 대상 (w1,w2,x,xfix,xraw)")
+parser.add_argument("--overflow", default="exclude", choices=["exclude", "include", "only"],
+help="시험 3 에서 합성된 hit 가 저장 한도를 넘는 ray 의 처리")
+parser.add_argument("--loss", default="train", choices=["train", "l1"])
+parser.add_argument("--seed", type=int, default=0, help="시험 3 의 frame 번호 (표집 난수) 를 뽑는 seed")
+parser.add_argument("--tol", type=float, default=0.05,
+help="시험 3 의 허용오차 (기울기 · 상대 편향). 99%% 구간이 이 안에 있어야 통과")
+parser.add_argument("--out", default="replay_unit_test.json")
+args = parser.parse_args()
+assert args.draws % 2 == 0 and args.draws >= 4
+tests = sorted(set(int(t) for t in args.tests.split(",") if t != ""))
+assert all(0 <= t <= 4 for t in tests)
+estimators = [e for e in args.estimators.split(",") if e != ""]
+assert all(e in PIPELINES and e not in ("dense", "w0") for e in estimators), "추정량 이름을 확인"
+if hasattr(sys.stdout, "reconfigure"):
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if not OmegaConf.has_resolver("int_list"):  # train.py 에서만 등록되는 resolver
+OmegaConf.register_new_resolver("int_list", lambda l: [int(x) for x in l])
+checkpoint = torch.load(args.checkpoint, weights_only=False)
+conf = checkpoint["config"]
+if args.path:
+conf.path = args.path
+assert conf.render.method == "3dgrt"
+if conf.model.background.color == "random":
+print("[주의] 배경이 random 이다. 학습에서는 density 경로로도 gradient 가 들어오지만 이 시험은 radiance 경로만 넣는다.")
+if conf.loss.use_opacity or conf.loss.use_scale:
+print("[주의] opacity · scale 정규화 항은 ray 를 거치지 않으므로 이 시험에 포함되지 않는다.")
+# 기준 방법: dense forward + dense backward. hit 수 출력은 모든 tracer 에서 켠다.
+conf.render.pipeline_type, conf.render.backward_pipeline_type = PIPELINES["dense"]
+conf.render.enable_hitcounts = True
+model = MixtureOfGaussians(conf)
+model.init_from_checkpoint(checkpoint, setup_optimizer=False)
+model.build_acc()
+def make_tracer(name):
+forward_name, backward_name = PIPELINES[name]
+# 재생 backward 는 replayStochastic 계열 forward 가 쓴 cache 만 읽을 수 있다.
+assert not backward_name.startswith("replayStochastic") or forward_name.startswith("replayStochastic")
+c = copy.deepcopy(conf)
+c.render.pipeline_type = forward_name
+c.render.backward_pipeline_type = backward_name
+tracer = threedgrt_tracer.Tracer(c)
+tracer.build_acc(model, rebuild=True)
+return tracer
+tracers = {"dense": model.renderer}
+train_dataset, _ = datasets.make(name=conf.dataset.type, config=conf, ray_jitter=None)
+n_total = len(train_dataset)
+picked = sorted(set(int(round(v)) for v in torch.linspace(0, n_total - 1, args.views).tolist()))
+def make_loader():
+return torch.utils.data.DataLoader(
+torch.utils.data.Subset(train_dataset, picked), batch_size=1, shuffle=False, num_workers=0
+)
+particle_density, features, opacity = particle_tensors(model)
+positions = model.positions.detach()
+sph_degree = model.n_active_features
+min_t = float(conf.render.min_transmittance)
+device = particle_density.device
+edges = torch.tensor(OPACITY_EDGES, device=device)
+bin_idx = torch.bucketize(opacity[:, 0].contiguous(), edges[1:-1])
+n_bins = len(OPACITY_EDGES) - 1
+labels = [f"{OPACITY_EDGES[i]:g}~{min(OPACITY_EDGES[i + 1], 1.0):g}" for i in range(n_bins)]
+def by_bin(values):
+return torch.zeros(n_bins, device=device, dtype=torch.float64).index_add_(0, bin_idx, values.double())
+def classes_and_reference(fwd_dense):
+"""ray 부류와, 마지막 hit 까지 포함하도록 고친 hit 거리 텐서."""
+t_final = 1.0 - fwd_dense[1][..., 0]
+exit_class = t_final > (min_t * 1.01)  # 장면 범위를 벗어나 끝난 ray (hit 가 없는 ray 포함)
+ray_hit_plus = fwd_dense[2].clone()
+last = ray_hit_plus[..., 1]
+ray_hit_plus[..., 1] = torch.where(
+exit_class, torch.full_like(last, 3.0e38), torch.nextafter(last, torch.full_like(last, float("inf")))
+)
+return exit_class, ray_hit_plus
+result = {
+"torch": torch.__version__, "views": picked, "draws": args.draws, "tests": tests, "loss": args.loss,
+"min_transmittance": min_t, "opacity_bins": labels, "tol": args.tol,
+}
+verdicts = []
+# =====================================================================================
+# 1차 순회: 시험 0 · 1 · 2
+# =====================================================================================
+if any(t in tests for t in (0, 1, 2)):
+need_replay = (1 in tests) or (2 in tests)
+if need_replay:
+tracers["w0"] = make_tracer("w0")
+if 2 in tests:  # 합성된 hit 가 1개인 ray 의 결정적 비교에 쓴다
+tracers["w1"] = make_tracer("w1")
+tracers["w2"] = make_tracer("w2")
+probe_tracer = None
+if 0 in tests:
+try:  # 원 방법 forward 는 수정 전 코드에도 있다. 만들지 못하면 slot 생존 통계만 건너뛴다.
+probe_tracer = make_tracer("x")
+except Exception as err:
+print(f"[주의] quasiStochastic tracer 를 만들지 못해 slot 생존 통계를 건너뛴다: {err}")
+sh0 = {c: {k: 0.0 for k in ("fd", "fd_half", "dense", "plus")} for c in ("exit", "saturated")}
+sh2 = {c: {k: 0.0 for k in ("fd", "fd_half", "replay", "plus")} for c in ("exit", "saturated")}
+surv = {"x": [0.0, 0.0, 0.0, 0.0], "replay": [0.0, 0.0, 0.0, 0.0]}
+t0 = {k: RelErr() for k in ("exit", "saturated", "all", "repeat")}
+t0_extra = {"rays": 0, "exit_rays": 0, "only_in_plus": 0, "nonzero_plus": 0}
+hist = torch.zeros(4096, device=device, dtype=torch.float64)  # 합성된 hit 수의 분포
+t1 = {"radiance": 0.0, "density": 0.0, "hit_distance": 0.0, "hits_count_mismatch_rays": 0,
+"cache_count_mismatch_rays": 0, "duplicate_id_rays": 0, "overflow_rays": 0, "rays": 0}
+t2 = {k: RelErr() for k in (
+"pos|exit", "pos|saturated", "all_params|exit", "sph|exit", "gradvis|exit", "repeat|exit",
+"single|w1", "single|w2")}
+t2_extra = {"single_hit_rays": 0}
+for view_no, batch in enumerate(make_loader()):
+gpu_batch = train_dataset.get_gpu_batch_with_intrinsics(batch)
+frame0 = 1 + 100000 * view_no
+fwd_dense = run_forward(tracers["dense"], frame0, gpu_batch, particle_density, features, sph_degree, min_t)
+radiance_grad = incoming_gradient(conf, fwd_dense[0], gpu_batch, args.loss)
+exit_class, ray_hit_plus = classes_and_reference(fwd_dense)
+m_exit = exit_class.unsqueeze(-1).to(radiance_grad.dtype)
+m_sat = 1.0 - m_exit
+def dense_bwd(gin, plus):
+return run_backward(tracers["dense"], frame0, gpu_batch, fwd_dense, particle_density, features, gin,
+sph_degree, min_t, ray_hit=ray_hit_plus if plus else None)
+# slot 생존 통계에 쓰는 표집 난수 (frame 번호). 연속한 번호는 쓰지 않는다.
+gen = torch.Generator().manual_seed(args.seed + 7 + 1000 * view_no)
+probe_frames = torch.randint(1, 2**31 - 1, (4,), generator=gen).tolist()
+fd_ok = False
+if (0 in tests) or (2 in tests):
+# forward 차분 기준 (시험 0 · 2 공용). 섭동 방향은 dense+ 의 SH gradient 다.
+# 이 블록이 실패해도 시험 0 · 2 의 나머지 수치는 나오도록 따로 감싼다.
+try:
+sph_plus = dense_bwd(radiance_grad, True)[2]
+assert sph_plus.shape == features.shape, "SH gradient 와 SH 계수의 모양이 다르다"
+v_dir = sh_direction(sph_plus)
+fd_full, fd_half = forward_sh_derivative(
+tracers["dense"], frame0, gpu_batch, particle_density, features, v_dir, fwd_dense[0], sph_degree, min_t)
+fd_ok = True
+except Exception as err:
+print(f"[주의] forward 차분 기준을 계산하지 못해 이 뷰의 SH 방향 미분 비교를 건너뛴다: {err}")
+if 0 in tests:
+# ---------------- 시험 0: 기준 방법 backward 의 마지막 hit ----------------
+o_de, o_pe = dense_bwd(radiance_grad * m_exit, False), dense_bwd(radiance_grad * m_exit, True)
+o_ds, o_ps = dense_bwd(radiance_grad * m_sat, False), dense_bwd(radiance_grad * m_sat, True)
+d_e, p_e, d_s, p_s = o_de[0], o_pe[0], o_ds[0], o_ps[0]
+p_e2 = dense_bwd(radiance_grad * m_exit, True)[0]
+t0["exit"].add(d_e, p_e)
+t0["saturated"].add(d_s, p_s)
+t0["all"].add(d_e + d_s, p_e + p_s)
+t0["repeat"].add(p_e2, p_e)
+nz_plus = ((p_e + p_s) != 0).any(dim=1)
+nz_plain = ((d_e + d_s) != 0).any(dim=1)
+t0_extra["rays"] += exit_class.numel()
+t0_extra["exit_rays"] += int(exit_class.sum().item())
+t0_extra["nonzero_plus"] += int(nz_plus.sum().item())
+t0_extra["only_in_plus"] += int((nz_plus & ~nz_plain).sum().item())
+if fd_ok:
+for cls, m, o_d, o_p in (("exit", m_exit, o_de, o_pe), ("saturated", m_sat, o_ds, o_ps)):
+sh0[cls]["fd"] += dsum(radiance_grad * m, fd_full)
+sh0[cls]["fd_half"] += dsum(radiance_grad * m, fd_half)
+sh0[cls]["dense"] += dsum(o_d[2], v_dir)
+sh0[cls]["plus"] += dsum(o_p[2], v_dir)
+if probe_tracer is not None:
+try:
+for frame_id in probe_frames:
+part = slot_survival(run_forward(probe_tracer, frame_id, gpu_batch, particle_density, features, sph_degree, min_t))
+surv["x"] = [a + b for a, b in zip(surv["x"], part)]
+except Exception as err:
+print(f"[주의] 원 방법 forward 의 slot 생존 통계를 계산하지 못해 건너뛴다: {err}")
+probe_tracer = None
+if need_replay:
+fwd_replay = run_forward(tracers["w0"], frame0, gpu_batch, particle_density, features, sph_degree, min_t)
+cache = fwd_replay[7]
+assert cache.shape[-1] == CACHE_WIDTH, f"cache 폭이 {cache.shape[-1]} 이다. optixTracer.cpp 864행 수정과 재빌드를 확인"
+cache_int = cache.contiguous().view(torch.int32)  # float 로 저장된 bit 를 정수로 재해석
+num_accepted = cache_int[..., COUNT_INDEX]
+overflow = num_accepted > MAX_HITS
+if 1 in tests:
+# ---------------- 시험 1: forward 출력과 cache ----------------
+t1["radiance"] = max(t1["radiance"], max_abs_diff(fwd_dense[0], fwd_replay[0]))
+t1["density"] = max(t1["density"], max_abs_diff(fwd_dense[1], fwd_replay[1]))
+t1["hit_distance"] = max(t1["hit_distance"], max_abs_diff(fwd_dense[2], fwd_replay[2]))
+t1["hits_count_mismatch_rays"] += int((fwd_dense[4][..., 0] != fwd_replay[4][..., 0]).sum().item())
+t1["cache_count_mismatch_rays"] += int((num_accepted.float() != fwd_replay[4][..., 0]).sum().item())
+t1["duplicate_id_rays"] += count_duplicate_id_rays(cache_int, num_accepted.clamp(0, MAX_HITS))
+t1["overflow_rays"] += int(overflow.sum().item())
+t1["rays"] += overflow.numel()
+hist += torch.bincount(num_accepted.flatten().clamp(0, 4095).long(), minlength=4096).double()
+try:
+for frame_id in probe_frames:
+part = slot_survival(run_forward(tracers["w0"], frame_id, gpu_batch, particle_density, features, sph_degree, min_t))
+surv["replay"] = [a + b for a, b in zip(surv["replay"], part)]
+except Exception as err:
+print(f"[주의] 새 forward 의 slot 생존 통계를 계산하지 못했다: {err}")
+if 2 in tests:
+# ---------------- 시험 2: 가중치 1 재생 = 정확한 gradient ----------------
+# 저장 한도를 넘긴 ray 는 들어오는 gradient 를 0 으로 두어 양쪽에서 함께 뺀다.
+keep = (~overflow).unsqueeze(-1).to(radiance_grad.dtype)
+for cls, m in (("exit", m_exit), ("saturated", m_sat)):
+gin = radiance_grad * keep * m
+p_pos, p_all, p_sph, p_vis = dense_bwd(gin, True)
+r_pos, r_all, r_sph, r_vis = run_backward(tracers["w0"], frame0, gpu_batch, fwd_replay, particle_density, features, gin, sph_degree, min_t)
+t2[f"pos|{cls}"].add(r_pos, p_pos)
+if fd_ok:
+sh2[cls]["fd"] += dsum(gin, fd_full)
+sh2[cls]["fd_half"] += dsum(gin, fd_half)
+sh2[cls]["replay"] += dsum(r_sph, v_dir)
+sh2[cls]["plus"] += dsum(p_sph, v_dir)
+if cls == "exit":
+t2["all_params|exit"].add(r_all, p_all)
+t2["sph|exit"].add(r_sph, p_sph)
+t2["gradvis|exit"].add(r_vis, p_vis)
+t2["repeat|exit"].add(dense_bwd(gin, True)[0], p_pos)
+# 합성된 hit 가 1개인 ray: 그 hit 의 가중치는 W1 · W2 에서도 정확히 1 이라 결과가 표집과 무관하다.
+single = ((num_accepted == 1) & exit_class).unsqueeze(-1).to(radiance_grad.dtype)
+gin1 = radiance_grad * single
+p1 = dense_bwd(gin1, True)[1]
+t2_extra["single_hit_rays"] += int(single.sum().item())
+for name in ("w1", "w2"):
+fwd_w = run_forward(tracers[name], frame0, gpu_batch, particle_density, features, sph_degree, min_t)
+r1 = run_backward(tracers[name], frame0, gpu_batch, fwd_w, particle_density, features, gin1, sph_degree, min_t)[1]
+t2[f"single|{name}"].add(r1, p1)
+print(f"[뷰 {picked[view_no]}] 1차 순회 완료")
+if 0 in tests:
+v = {k: e.value() for k, e in t0.items()}
+result["test0"] = {"rel_diff_dense_vs_dense_plus": v, **t0_extra}
+print("\n[시험 0] 기준 방법 backward 대 마지막 hit 를 포함시킨 backward, 위치 gradient 의 상대 차이")
+print(f"         장면 범위를 벗어나 끝난 ray {v['exit']:.3e}   투과율 하한으로 끝난 ray {v['saturated']:.3e}   전체 {v['all']:.3e}")
+print(f"         같은 입력을 두 번 실행한 차이 (누적 순서에 따른 잡음) {v['repeat']:.3e}")
+print(f"         마지막 hit 를 포함해야만 gradient 를 받는 Gaussian {t0_extra['only_in_plus']} / {t0_extra['nonzero_plus']}"
+f"   장면 범위를 벗어나 끝난 ray 의 비율 {100.0 * t0_extra['exit_rays'] / max(t0_extra['rays'], 1):.1f}%")
+sh_rows = {}
+for cls in ("exit", "saturated", "all"):
+s = {k: (sh0["exit"][k] + sh0["saturated"][k]) if cls == "all" else sh0[cls][k]
+for k in ("fd", "fd_half", "dense", "plus")}
+sh_rows[cls] = {"dense_over_fd": ratio(s["dense"], s["fd"]), "plus_over_fd": ratio(s["plus"], s["fd"]),
+"half_over_full_step": ratio(s["fd_half"], s["fd"])}
+result["test0"]["sh_derivative_vs_forward_difference"] = sh_rows
+print("         SH 방향 미분 / forward 차분 (1 이면 forward 가 합성한 hit 를 모두 미분한 것):")
+for cls, label in (("exit", "장면 범위를 벗어나 끝난 ray"), ("saturated", "투과율 하한으로 끝난 ray"), ("all", "전체")):
+r = sh_rows[cls]
+print(f"           {label}: 원래 backward {r['dense_over_fd']:.5f}   마지막 hit 포함 {r['plus_over_fd']:.5f}"
+f"   차분 간격 절반 / 전체 {r['half_over_full_step']:.5f}")
+if probe_tracer is not None:
+sx = survival_summary(surv["x"])
+result["test0"]["slot_survival_original_forward"] = sx
+print(f"         원 방법 forward 의 slot 생존: 비어 있는 slot 비율 / 최종 투과율 = {sx['empty_slot_fraction_over_transmittance']:.4f}"
+f" (1 이면 표집이 합성과 일치), slot 간 독립을 가정한 z {sx['z_if_independent']:+.1f}, ray {sx['rays']}")
+if not (math.isfinite(v["all"]) and math.isfinite(v["repeat"])):
+t0_text = "판정 불가 (상대 차이가 유한한 값이 아니다)"
+elif v["all"] > 10.0 * max(v["repeat"], 1e-7):
+t0_text = "기준 방법 backward 가 마지막 hit 를 빠뜨린다 (dense+ 와의 차이가 반복 실행 차이의 10배를 넘는다)"
+else:
+t0_text = "dense+ 와의 차이가 반복 실행 차이의 10배 이내다 (마지막 hit 누락이 보이지 않는다)"
+verdicts.append(("시험 0", "정보", t0_text
++ f". forward 차분 대비 SH 방향 미분: 원래 backward {sh_rows['all']['dense_over_fd']:.4f}, 마지막 hit 포함 {sh_rows['all']['plus_over_fd']:.4f}"))
+if 1 in tests:
+result["test1"] = dict(t1)
+result["test1"]["accepted_hits_p50_p90_p99_p999_max"] = [
+percentile_from_hist(hist, 0.5), percentile_from_hist(hist, 0.9), percentile_from_hist(hist, 0.99),
+percentile_from_hist(hist, 0.999), int(torch.nonzero(hist).max().item()) if hist.sum() > 0 else 0]
+print("\n[시험 1] forward 최대 차이 (기준 방법 대 새 forward):", {k: t1[k] for k in ("radiance", "density", "hit_distance")})
+print(f"         합성된 hit 수가 기준 방법과 다른 ray {t1['hits_count_mismatch_rays']}   cache 의 개수가 hit 수 출력과 다른 ray {t1['cache_count_mismatch_rays']}"
+f"   같은 id 가 두 번 기록된 ray {t1['duplicate_id_rays']}")
+print(f"         저장 한도 {MAX_HITS} 초과 ray: {t1['overflow_rays']} / {t1['rays']} ({100.0 * t1['overflow_rays'] / max(t1['rays'], 1):.3f}%)"
+f"   합성된 hit 수 (p50, p90, p99, p99.9, 최대): {result['test1']['accepted_hits_p50_p90_p99_p999_max']}")
+sr = survival_summary(surv["replay"])
+result["test1"]["slot_survival_new_forward"] = sr
+print(f"         새 forward 의 slot 생존: 비어 있는 slot 비율 / 최종 투과율 = {sr['empty_slot_fraction_over_transmittance']:.4f}"
+f", slot 간 독립을 가정한 z {sr['z_if_independent']:+.1f} (|z| 가 4 를 넘으면 표집이 합성과 어긋난다), ray {sr['rays']}")
+ok = (t1["radiance"] <= 1e-5 and t1["density"] <= 1e-5 and t1["hits_count_mismatch_rays"] == 0
+and t1["cache_count_mismatch_rays"] == 0 and t1["duplicate_id_rays"] == 0)
+verdicts.append(("시험 1", "통과" if ok else "실패", "기준: radiance · density 최대 차이 1e-5 이하, 개수 불일치 0, id 중복 0."
+" 저장된 id 의 값 · 순서와 slot 칸은 시험 2 · 3 이 간접 확인한다. slot 생존 z 는 slot 간 독립을 가정한 참고값이다"))
+if 2 in tests:
+v = {k: e.value() for k, e in t2.items()}
+result["test2"] = v
+print("\n[시험 2] 가중치 1 재생 대 정확한 gradient 의 상대 오차 (저장 한도 초과 ray 제외)")
+for k in ("pos|exit", "all_params|exit", "sph|exit", "gradvis|exit", "pos|saturated"):
+print(f"         {k:18s} {v[k]:.3e}")
+print(f"         같은 입력을 두 번 실행한 차이 {v['repeat|exit']:.3e}")
+sh_rows = {c: {"replay_over_fd": ratio(sh2[c]["replay"], sh2[c]["fd"]), "plus_over_fd": ratio(sh2[c]["plus"], sh2[c]["fd"]),
+"half_over_full_step": ratio(sh2[c]["fd_half"], sh2[c]["fd"])} for c in ("exit", "saturated")}
+result["test2"]["sh_derivative_vs_forward_difference"] = sh_rows
+result["test2"]["single_hit_rays"] = t2_extra["single_hit_rays"]
+for c, label in (("exit", "장면 범위를 벗어나 끝난 ray"), ("saturated", "투과율 하한으로 끝난 ray")):
+r = sh_rows[c]
+print(f"         SH 방향 미분 / forward 차분, {label}: 재생 {r['replay_over_fd']:.5f}   dense+ {r['plus_over_fd']:.5f}"
+f"   차분 간격 절반 / 전체 {r['half_over_full_step']:.5f}")
+print(f"         합성된 hit 가 1개인 ray ({t2_extra['single_hit_rays']}개) 에서 dense+ 대비 전체 파라미터 gradient 의 상대 오차:"
+f" W1 {v['single|w1']:.3e}   W2 {v['single|w2']:.3e}")
+# 허용 한계: 1e-4 와 반복 실행 차이 (누적 순서에 따른 잡음) 의 10배 가운데 큰 값
+thr = max(1e-4, 10.0 * v["repeat|exit"]) if math.isfinite(v["repeat|exit"]) else 1e-4
+result["test2"]["threshold"] = thr
+ok_w0 = all(v[k] <= thr for k in ("pos|exit", "all_params|exit", "sph|exit"))
+verdicts.append(("시험 2", "통과" if ok_w0 else "실패",
+f"기준: 장면 범위를 벗어나 끝난 ray 의 위치 · 전체 파라미터 · SH gradient 상대 오차 {thr:.1e} 이하"
+" (1e-4 와 반복 실행 차이의 10배 가운데 큰 값). 투과율 하한으로 끝난 ray 는 재생 / forward 차분 비로 본다 (기준 없음)"))
+if t2_extra["single_hit_rays"] > 0:
+ok_single = v["single|w1"] <= thr and v["single|w2"] <= thr
+verdicts.append(("시험 2 (W1 · W2)", "통과" if ok_single else "실패",
+f"기준: 합성된 hit 가 1개인 ray 에서 전체 파라미터 gradient 의 상대 오차 {thr:.1e} 이하."
+" 가중치가 정확히 1 인 경우의 호출 경로만 확인한다 (가중치 식은 시험 3 이 본다)"))
+else:
+verdicts.append(("시험 2 (W1 · W2)", "판정 불가", "합성된 hit 가 1개인 ray 가 없다"))
+for name in ("w0", "w1", "w2"):
+if name in tracers:
+del tracers[name]
+probe_tracer = None
+torch.cuda.empty_cache()
+save_result(args.out, result, verdicts)  # 2차 순회에서 중단돼도 여기까지의 결과는 파일로 남는다
+# =====================================================================================
+# 2차 순회: 시험 3 · 4
+# =====================================================================================
+if any(t in tests for t in (3, 4)):
+for e in estimators:
+tracers[e] = make_tracer(e)
+keys = ("t", "t2", "dot", "dot_a", "dot_b", "var", "stat_all", "stat_cond", "nz", "infl2")
+acc = {e: {k: torch.zeros(n_bins, device=device, dtype=torch.float64) for k in keys} for e in estimators}
+per_view = {e: {"t_rel": [], "slope": [], "t_rel_bin": [], "sh_ratio": [], "sh_z": [],
+**{"slope_" + name: [] for name, _, _ in PARAM_GROUPS}} for e in estimators}
+ref_check = {"plus_over_fd": [], "half_over_full_step": []}
+ref = {k: torch.zeros(n_bins, device=device, dtype=torch.float64) for k in ("g2", "stat", "count")}
+times = {"dense_fwd": [], "dense_bwd": []}
+for e in estimators:
+times[e + "_fwd"] = []
+times[e + "_bwd"] = []
+half = args.draws // 2
+count_mismatch = {e: 0 for e in estimators}  # cache 의 개수가 기준 방법 forward 의 hit 수와 다른 ray (뷰마다 첫 표집)
+widths = {}  # forward 가 돌려준 실제 cache 폭
+for view_no, batch in enumerate(make_loader()):
+gpu_batch = train_dataset.get_gpu_batch_with_intrinsics(batch)
+frame0 = 1 + 100000 * view_no
+fwd_dense = run_forward(tracers["dense"], frame0, gpu_batch, particle_density, features, sph_degree, min_t)
+radiance_grad = incoming_gradient(conf, fwd_dense[0], gpu_batch, args.loss)
+_, ray_hit_plus = classes_and_reference(fwd_dense)
+# 합성된 hit 수는 forward 종류와 무관해야 한다. 재생 forward 의 cache 개수와 다른 ray 는 아래에서 센다.
+overflow = fwd_dense[4][..., 0] > MAX_HITS
+widths["dense"] = int(fwd_dense[7].shape[-1])
+if args.overflow == "exclude":
+gin = radiance_grad * (~overflow).unsqueeze(-1).to(radiance_grad.dtype)
+elif args.overflow == "only":
+gin = radiance_grad * overflow.unsqueeze(-1).to(radiance_grad.dtype)
+else:
+gin = radiance_grad
+ref_out = run_backward(tracers["dense"], frame0, gpu_batch, fwd_dense, particle_density, features, gin, sph_degree, min_t, ray_hit=ray_hit_plus)
+g_ref = ref_out[0].double()
+ref_all = ref_out[1]
+ref_g2 = {name: dsum(ref_all[:, c0:c1], ref_all[:, c0:c1]) for name, c0, c1 in PARAM_GROUPS}
+# forward 차분 기준 (SH 경로). 섭동 방향은 dense+ 의 SH gradient 다.
+v_dir = sh_direction(ref_out[2])
+fd_full, fd_half = forward_sh_derivative(
+tracers["dense"], frame0, gpu_batch, particle_density, features, v_dir, fwd_dense[0], sph_degree, min_t)
+fd_ref = dsum(gin, fd_full)
+ref_check["plus_over_fd"].append(ratio(dsum(ref_out[2], v_dir), fd_ref))
+ref_check["half_over_full_step"].append(ratio(dsum(gin, fd_half), fd_ref))
+for k in range(6):  # 시간 측정용 반복 (첫 회 제외)
+_, t_f = timed(lambda: run_forward(tracers["dense"], frame0, gpu_batch, particle_density, features, sph_degree, min_t))
+_, t_b = timed(lambda: run_backward(tracers["dense"], frame0, gpu_batch, fwd_dense, particle_density, features, gin, sph_degree, min_t))
+if k >= 1:
+times["dense_fwd"].append(t_f)
+times["dense_bwd"].append(t_b)
+# densification 통계의 가중치: gs.py update_gradient_buffer 와 같은 (카메라 거리 / 2)
+cam_weight = (positions - gpu_batch.T_to_world[0, :3, 3]).norm(dim=1).double() / 2.0
+g_norm = g_ref.norm(dim=1)
+has = (g_ref != 0).any(dim=1)
+g2 = g_ref.pow(2).sum(dim=1)
+ref["g2"] += by_bin(g2)
+ref["stat"] += by_bin(cam_weight * g_norm)
+ref["count"] += by_bin(has)
+# 표집 난수 (frame 번호). 모든 추정량에 같은 목록을 쓴다. 연속한 번호는 쓰지 않는다.
+gen = torch.Generator().manual_seed(args.seed + 1000 * view_no)
+frame_ids = torch.randint(1, 2**31 - 1, (args.draws,), generator=gen).tolist()
+for est in estimators:
+n_g = g_ref.shape[0]
+sum_a = torch.zeros((n_g, 3), device=device, dtype=torch.float64)
+sum_b = torch.zeros((n_g, 3), device=device, dtype=torch.float64)
+sum_sq = torch.zeros(n_g, device=device, dtype=torch.float64)
+sum_norm = torch.zeros(n_g, device=device, dtype=torch.float64)
+nz = torch.zeros(n_g, device=device, dtype=torch.float64)
+sh_draws = []
+grp_dot = {name: 0.0 for name, _, _ in PARAM_GROUPS}
+for k, frame_id in enumerate(frame_ids):
+fwd, t_f = timed(lambda: run_forward(tracers[est], frame_id, gpu_batch, particle_density, features, sph_degree, min_t))
+if k == 0:
+widths[est] = int(fwd[7].shape[-1])
+if PIPELINES[est][0].startswith("replayStochastic"):
+# 재빌드되지 않은 빌드 (cache 폭 16) 에서는 재생 forward 가 아무것도 쓰지 않고 돌아온다.
+assert widths[est] == CACHE_WIDTH, f"cache 폭이 {widths[est]} 이다. optixTracer.cpp 864행 수정과 재빌드를 확인"
+n_cache = fwd[7].contiguous().view(torch.int32)[..., COUNT_INDEX]
+count_mismatch[est] += int((n_cache.float() != fwd_dense[4][..., 0]).sum().item())
+out, t_b = timed(lambda: run_backward(tracers[est], frame_id, gpu_batch, fwd, particle_density, features, gin, sph_degree, min_t))
+if k >= 2:
+times[est + "_fwd"].append(t_f)
+times[est + "_bwd"].append(t_b)
+g = out[0].double()
+if k < half:
+sum_a += g
+else:
+sum_b += g
+sum_sq += g.pow(2).sum(dim=1)
+sum_norm += g.norm(dim=1)
+nz += (g != 0).any(dim=1).double()
+sh_draws.append(dsum(out[2], v_dir))
+for name, c0, c1 in PARAM_GROUPS:
+grp_dot[name] += dsum(out[1][:, c0:c1], ref_all[:, c0:c1])
+sh_mean, sh_se, _ = mean_se(sh_draws)
+per_view[est]["sh_ratio"].append(ratio(sh_mean, fd_ref))
+per_view[est]["sh_z"].append(z_of(sh_mean, sh_se, fd_ref))
+for name, _, _ in PARAM_GROUPS:
+per_view[est]["slope_" + name].append(ratio(grp_dot[name], args.draws * ref_g2[name]))
+mean_a, mean_b = sum_a / half, sum_b / half
+mean = 0.5 * (mean_a + mean_b)
+var = (sum_sq / args.draws - mean.pow(2).sum(dim=1)).clamp_min(0) * (args.draws / (args.draws - 1))
+t = ((mean_a - g_ref) * (mean_b - g_ref)).sum(dim=1)  # 두 반쪽이 독립이면 기댓값 = 편향의 제곱
+a = acc[est]
+a["t"] += by_bin(t)
+a["t2"] += by_bin(t * t)
+a["dot"] += by_bin((mean * g_ref).sum(dim=1))
+a["dot_a"] += by_bin((mean_a * g_ref).sum(dim=1))
+a["dot_b"] += by_bin((mean_b * g_ref).sum(dim=1))
+a["var"] += by_bin(var)
+hasf = has.double()
+a["stat_all"] += by_bin(hasf * cam_weight * sum_norm / args.draws)       # 분모 = 전체 표집 수
+a["stat_cond"] += by_bin(hasf * cam_weight * sum_norm / nz.clamp_min(1))  # 분모 = gradient 가 0 이 아닌 표집 수 (gs.py 와 같음)
+a["nz"] += by_bin(hasf * nz)
+a["infl2"] += by_bin((has & (nz > 0) & ((sum_norm / nz.clamp_min(1)) > 2.0 * g_norm)).double())
+g2_total = g2.sum().item()  # 기준 gradient 가 0 인 뷰는 NaN 으로 기록해 뷰 단위 통계에서 빠지게 한다
+per_view[est]["t_rel"].append(t.sum().item() / g2_total if g2_total > 0 else float("nan"))
+per_view[est]["slope"].append((mean * g_ref).sum().item() / g2_total if g2_total > 0 else float("nan"))
+t_bin, g2_bin = by_bin(t), by_bin(g2)
+per_view[est]["t_rel_bin"].append(
+[(t_bin[i] / g2_bin[i]).item() if g2_bin[i] > 0 else float("nan") for i in range(n_bins)])
+print(f"[뷰 {picked[view_no]}] 2차 순회 완료")
+if 3 in tests:
+result["test3"] = {"overflow": args.overflow, "estimators": {}}
+print(f"\n[시험 3] 정확한 gradient (dense+) 기준. 저장 한도 초과 ray: {args.overflow}")
+crit = t_crit(len(picked) - 1)
+# 기준 (dense+) 자체의 확인: SH 방향 미분 / forward 차분이 1 에서 가장 먼 뷰의 편차
+ref_dev = max([abs(p - 1.0) if p == p else float("inf") for p in ref_check["plus_over_fd"]], default=float("inf"))
+print("  편향 = sqrt(편향 제곱 추정) / |g|. 편향 제곱 추정 = 표집을 두 반쪽으로 나눠 (반쪽 평균 - 정확값) 끼리 내적한 값.")
+print(f"  판정은 뷰 단위로 한다: 뷰별 값의 평균 ± 임계값 x 표준오차 = 99% 구간. 임계값은 양측 1% t 값 (뷰 {len(picked)}개가 모두 유효하면 {crit:.2f}).")
+print(f"  통과 = 기울기의 99% 구간이 1 ± {args.tol:g} 안이고 편향의 99% 상한이 {args.tol:g} 이하. 통과하지 못했고 편향이 유의하면 실패, 유의하지 않으면 판정 불가 (검출력 부족).")
+print("  frame 번호 (표집 난수) 는 무작위로 뽑는다. 학습은 연속한 step 번호를 쓴다.")
+print("  Gaussian 단위 z 는 참고값이다: Gaussian 사이의 상관을 무시하므로 크게 나올 수 있다.")
+print("  통계 부풀림 = densification 통계 (카메라 거리 / 2 x 위치 gradient 노름) 의 평균 / 정확한 값.  분모 두 정의: 전체 표집 / gradient 가 0 이 아닌 표집")
+print("  SH 방향 미분 / forward 차분 = 표집 평균의 SH gradient 를 forward 차분 기준과 비교한 값 (backward 를 거치지 않는 기준, 참고 수치).")
+print("  파라미터별 기울기 = density · 회전 · scale gradient 의 표집 평균을 dense+ 와 비교한 값 (참고 수치).")
+def summarize(a, sl):
+g2s = ref["g2"][sl].sum().clamp_min(1e-300)
+ts, t2s = a["t"][sl].sum(), a["t2"][sl].sum().clamp_min(1e-300)
+stat = ref["stat"][sl].sum().clamp_min(1e-300)
+cnt = ref["count"][sl].sum().clamp_min(1)
+return {
+"slope": (a["dot"][sl].sum() / g2s).item(),
+"slope_half_a": (a["dot_a"][sl].sum() / g2s).item(),
+"slope_half_b": (a["dot_b"][sl].sum() / g2s).item(),
+"bias2_rel_signed": (ts / g2s).item(),
+"rel_bias": (ts.clamp_min(0) / g2s).sqrt().item(),
+"z": (ts / t2s.sqrt()).item(),
+"detection_limit": (3.0 * t2s.sqrt() / g2s).sqrt().item(),
+"rel_stderr": (a["var"][sl].sum() / args.draws / g2s).sqrt().item(),
+"variance": a["var"][sl].sum().item(),
+"stat_ratio_all_draws": (a["stat_all"][sl].sum() / stat).item(),
+"stat_ratio_nonzero_draws": (a["stat_cond"][sl].sum() / stat).item(),
+"nonzero_draw_fraction": (a["nz"][sl].sum() / (args.draws * cnt)).item(),
+"share_stat_over_2x": (a["infl2"][sl].sum() / cnt).item(),
+"gaussians_with_gradient": int(ref["count"][sl].sum().item()),
+"g2_share": (ref["g2"][sl].sum() / ref["g2"].sum().clamp_min(1e-300)).item(),
+}
+for est in estimators:
+rows = {"total": summarize(acc[est], slice(None)),
+"by_opacity": [summarize(acc[est], slice(i, i + 1)) for i in range(n_bins)]}
+tv_mean, tv_se, n_v = mean_se(per_view[est]["t_rel"])
+sl_mean, sl_se, n_s = mean_se(per_view[est]["slope"])
+z_bias, z_slope = z_of(tv_mean, tv_se), z_of(sl_mean, sl_se, 1.0)
+# 임계값은 유효한 뷰 수로 정한다 (값이 NaN 인 뷰는 mean_se 가 뺀다).
+crit_b = t_crit(n_v - 1) if n_v >= 2 else float("nan")
+crit_s = t_crit(n_s - 1) if n_s >= 2 else float("nan")
+# 99% 구간의 끝 = 이 자료로 배제하지 못하는 최대 편향 (관측 평균을 포함한다)
+bias_bound = math.sqrt(max(0.0, tv_mean + crit_b * tv_se)) if math.isfinite(tv_mean + crit_b * tv_se) else float("nan")
+slope_bound = abs(sl_mean - 1.0) + crit_s * sl_se if math.isfinite(sl_mean + crit_s * sl_se) else float("nan")
+missing_views = [picked[i] for i, (a_, b_) in enumerate(zip(per_view[est]["t_rel"], per_view[est]["slope"]))
+if a_ != a_ or b_ != b_]
+bin_stats = [mean_se([row[i] for row in per_view[est]["t_rel_bin"]]) for i in range(n_bins)]
+rows["per_view"] = {
+"bias2_rel_signed": per_view[est]["t_rel"], "slope": per_view[est]["slope"],
+"bias2_mean": tv_mean, "bias2_stderr": tv_se, "z_bias": z_bias,
+"bias_rel_mean": math.sqrt(max(tv_mean, 0.0)) if tv_mean == tv_mean else float("nan"),
+"bias_bound_99": bias_bound,
+"slope_mean": sl_mean, "slope_stderr": sl_se, "z_slope": z_slope,
+"slope_bound_99": slope_bound,
+"z_bias_by_opacity": [z_of(m, se) for m, se, _ in bin_stats],
+"views_used_bias": n_v, "views_used_slope": n_s, "t_critical_bias": crit_b, "t_critical_slope": crit_s,
+"views_missing": missing_views, "cache_count_mismatch_rays": count_mismatch[est],
+}
+result["test3"]["estimators"][est] = rows
+tot, pv = rows["total"], rows["per_view"]
+print(f"  <{est}> 기울기 {pv['slope_mean']:.4f} ± {pv['slope_stderr']:.4f} (z {z_slope:+.2f}, 99% 구간의 끝 |기울기 - 1| {pv['slope_bound_99']:.4f})"
+f"  편향 {pv['bias_rel_mean']:.4f} (z {z_bias:+.2f}, 99% 상한 {pv['bias_bound_99']:.4f})"
+f"  표준오차 {tot['rel_stderr']:.4f}  [참고] 뷰를 합산한 편향 {tot['rel_bias']:.4f} · Gaussian 단위 z {tot['z']:+.2f}")
+if missing_views:
+print(f"       [주의] 값이 없는 뷰 {missing_views} 는 뷰 단위 통계에서 빠졌다 (기준 gradient 가 0 인 뷰)")
+if count_mismatch[est] > 0:
+print(f"       [주의] cache 의 개수가 기준 방법 forward 의 hit 수와 다른 ray {count_mismatch[est]}개 (뷰마다 첫 표집에서 센 합). 시험 1 을 확인한다")
+print(f"       통계 부풀림: 전체 표집 {tot['stat_ratio_all_draws']:.3f}  0 이 아닌 표집 {tot['stat_ratio_nonzero_draws']:.3f}"
+f"  gradient 가 0 이 아닌 표집 비율 {tot['nonzero_draw_fraction']:.3f}  정확한 값의 2배를 넘는 Gaussian 비율 {tot['share_stat_over_2x']:.3f}")
+for i, label in enumerate(labels):
+r = rows["by_opacity"][i]
+print(f"       opacity {label:12s} Gaussian {r['gaussians_with_gradient']:8d}  |g|^2 비중 {r['g2_share']:.3f}  기울기 {r['slope']:.4f}  편향 {r['rel_bias']:.4f}"
+f"  뷰 단위 z {pv['z_bias_by_opacity'][i]:+.2f}  부풀림 {r['stat_ratio_all_draws']:.3f} / {r['stat_ratio_nonzero_draws']:.3f}")
+sh_m, sh_s, _ = mean_se(per_view[est]["sh_ratio"])
+zs = [z for z in per_view[est]["sh_z"] if z == z]
+z_comb = sum(zs) / math.sqrt(len(zs)) if zs else float("nan")
+grp = {}
+for name, _, _ in PARAM_GROUPS:
+g_m, g_s, _ = mean_se(per_view[est]["slope_" + name])
+grp[name] = {"mean": g_m, "stderr": g_s, "z": z_of(g_m, g_s, 1.0)}
+rows["sh_vs_forward_difference"] = {
+"ratio_per_view": per_view[est]["sh_ratio"], "z_per_view": per_view[est]["sh_z"],
+"ratio_mean": sh_m, "ratio_stderr": sh_s, "z_combined": z_comb}
+rows["slope_by_parameter"] = grp
+print(f"       SH 방향 미분 / forward 차분: {sh_m:.4f} ± {sh_s:.4f}  표집 간 표준오차로 낸 z (뷰 결합) {z_comb:+.2f}")
+print("       파라미터별 기울기: " + "  ".join(
+f"{name} {grp[name]['mean']:.4f} ± {grp[name]['stderr']:.4f} (z {grp[name]['z']:+.2f})" for name, _, _ in PARAM_GROUPS))
+if est in ("w1", "w2"):
+finite = all(math.isfinite(x) for x in (z_bias, z_slope, bias_bound, slope_bound))
+if missing_views or min(n_v, n_s) < 3 or not finite:
+status = "판정 불가"
+elif ref_dev > args.tol:
+status = "판정 불가 (기준 불일치)"
+elif slope_bound <= args.tol and bias_bound <= args.tol:
+status = "통과"
+elif abs(z_bias) >= crit_b or abs(z_slope) >= crit_s:
+status = "실패"
+else:
+status = "판정 불가 (검출력 부족)"
+verdicts.append((f"시험 3 <{est}>", status,
+f"기준: 기울기의 99% 구간이 1 ± {args.tol:g} 안이고 편향의 99% 상한이 {args.tol:g} 이하 (뷰 단위, 빠진 뷰 없음)."
+f" 관측: |기울기 - 1| 의 구간 끝 {slope_bound:.4f} · 편향 상한 {bias_bound:.4f} · z (편향 제곱 {z_bias:+.2f}, 기울기 {z_slope:+.2f})"
+f" · 기준 (dense+) 의 SH 방향 미분 / forward 차분이 1 에서 가장 먼 뷰의 편차 {ref_dev:.4f}."
+" 통과하지 못했고 편향이 유의하면 실패, 유의하지 않으면 검출력 부족 (뷰 · 표집 수를 늘린다)"))
+result["test3"]["reference_check"] = ref_check
+print("  기준 확인 (뷰별): dense+ 의 SH 방향 미분 / forward 차분", [f"{x:.4f}" for x in ref_check["plus_over_fd"]],
+"  차분 간격 절반 / 전체", [f"{x:.4f}" for x in ref_check["half_over_full_step"]])
+ratios = {}
+for a_name, b_name in (("x", "w1"), ("x", "w2"), ("w1", "w2"), ("x", "xfix")):
+if a_name in acc and b_name in acc:
+ratios[f"{a_name}/{b_name}"] = (acc[a_name]["var"] / acc[b_name]["var"].clamp_min(1e-300)).tolist() + [
+(acc[a_name]["var"].sum() / acc[b_name]["var"].sum().clamp_min(1e-300)).item()]
+result["test3"]["variance_ratio_by_opacity_then_total"] = ratios
+for k, v in ratios.items():
+print(f"  분산 비 {k} (점 추정, 불확실도 없음): opacity 구간별 {[f'{x:.2f}' for x in v[:-1]]}  전체 {v[-1]:.2f}")
+if 4 in tests:
+result["test4_ms"] = {k: median(v) for k, v in times.items()}
+result["test4_cache_width"] = widths
+print(f"\n[시험 4] 시간 중앙값 (ms, 산포 없음). forward 가 돌려준 cache 폭: {widths}")
+print("        ", {k: round(v, 2) for k, v in result["test4_ms"].items()})
+print("\n[판정]")
+for name, status, text in verdicts:
+print(f"  {name}: {status} -- {text}")
+save_result(args.out, result, verdicts)
+print(f"\n결과 저장: {args.out}")
+if __name__ == "__main__":
+main()
+DIGLab · 실험 계획 rev.2 · 작성 기준일 2026-12-13 (rev.1 2026-12-12) · 근거 문서: 연구실 저장소의 advisor-reports/MJS/2026-12-12-stochastic-backward-통계편향-측정계획.md · 2026-12-13-RaoBlackwell-재평가-시도안.md · 2026-12-13-분산감소-이유-구현일정-0130.md · 2026-12-13-정확gradient재생-수정초안-단위시험.md

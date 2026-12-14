@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1190" viewBox="0 0 2100 1190"><rect width="100%" height="100%" fill="white"/>
+<text x="55" y="72" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="47" font-weight="700" fill="#142D42" text-anchor="start">어떤 RGB로 손실을 계산하고, 어디로 gradient를 보내나?</text>
+<text x="55" y="121" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="28" font-weight="400" fill="#526B7A" text-anchor="start">GT에서도 같은 좌표를 선택합니다. 손실에 참여한 관측 RGB는 모두 Gaussian 업데이트에 연결됩니다.</text>
+<rect x="45" y="164" width="650" height="665" rx="18" fill="white" stroke="#D7E2E8" stroke-width="1.5" opacity="1"/>
+<rect x="725" y="164" width="650" height="665" rx="18" fill="white" stroke="#D7E2E8" stroke-width="1.5" opacity="1"/>
+<rect x="1405" y="164" width="650" height="665" rx="18" fill="white" stroke="#D7E2E8" stroke-width="1.5" opacity="1"/>
+<text x="70" y="218" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="32" font-weight="700" fill="#306EC5" text-anchor="start">① 예측과 GT의 위치를 맞춤</text>
+<text x="750" y="218" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="32" font-weight="700" fill="#087F78" text-anchor="start">② 같은 가중치로 구조 비교</text>
+<text x="1430" y="218" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="32" font-weight="700" fill="#C56A1B" text-anchor="start">③ 참여한 관측점 전체로 전달</text>
+<text x="204" y="261" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="600" fill="#306EC5" text-anchor="middle">예측 RGB</text>
+<rect x="78" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="285" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="78" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="327" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="78" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="369" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="78" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="411" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="78" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="453" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="78" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="120" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="162" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="204" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="246" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="288" y="495" width="42" height="42" rx="0" fill="#F4F7FA" stroke="white" stroke-width="1" opacity="1"/>
+<rect x="122" y="329" width="38" height="38" rx="4" fill="#5573AB" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="141" y="355" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="248" y="329" width="38" height="38" rx="4" fill="#B98C51" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="267" y="355" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="164" y="413" width="38" height="38" rx="4" fill="#5B9E95" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="183" y="439" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="290" y="455" width="38" height="38" rx="4" fill="#CE8068" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="309" y="481" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="122" y="497" width="38" height="38" rx="4" fill="#8EAEB0" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="141" y="523" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">5</text>
+<rect x="248" y="497" width="38" height="38" rx="4" fill="#9B78A8" stroke="#306EC5" stroke-width="3" opacity="1"/>
+<text x="267" y="523" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">6</text>
+<text x="526" y="261" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="27" font-weight="600" fill="#087F78" text-anchor="middle">GT RGB</text>
+<rect x="400" y="285" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="285" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="285" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="285" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="285" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="285" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="400" y="327" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="327" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="327" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="327" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="327" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="327" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="400" y="369" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="369" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="369" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="369" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="369" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="369" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="400" y="411" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="411" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="411" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="411" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="411" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="411" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="400" y="453" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="453" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="453" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="453" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="453" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="453" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="400" y="495" width="42" height="42" rx="0" fill="#8EAEB0" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="442" y="495" width="42" height="42" rx="0" fill="#9B78A8" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="484" y="495" width="42" height="42" rx="0" fill="#5573AB" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="526" y="495" width="42" height="42" rx="0" fill="#B98C51" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="568" y="495" width="42" height="42" rx="0" fill="#5B9E95" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="610" y="495" width="42" height="42" rx="0" fill="#CE8068" stroke="white" stroke-width="1" opacity="0.3"/>
+<rect x="444" y="329" width="38" height="38" rx="4" fill="#5573AB" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="463" y="355" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">1</text>
+<rect x="570" y="329" width="38" height="38" rx="4" fill="#B98C51" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="589" y="355" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">2</text>
+<rect x="486" y="413" width="38" height="38" rx="4" fill="#5B9E95" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="505" y="439" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">3</text>
+<rect x="612" y="455" width="38" height="38" rx="4" fill="#CE8068" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="631" y="481" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">4</text>
+<rect x="444" y="497" width="38" height="38" rx="4" fill="#8EAEB0" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="463" y="523" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">5</text>
+<rect x="570" y="497" width="38" height="38" rx="4" fill="#9B78A8" stroke="#087F78" stroke-width="3" opacity="1"/>
+<text x="589" y="523" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">6</text>
+<line x1="343" y1="411" x2="387" y2="411" stroke="#526B7A" stroke-width="3" stroke-linecap="round"/>
+<polygon points="387,411 377.0950818741206,415.78462087522354 377.0950818741206,406.21537912477646" fill="#526B7A"/>
+<text x="370" y="591" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="26" font-weight="400" fill="#142D42" text-anchor="middle">같은 번호 = 같은 픽셀 좌표</text>
+<text x="370" y="634" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="26" font-weight="400" fill="#142D42" text-anchor="middle">GT 전체가 있어도, 선택한 점의 RGB로 비교</text>
+<rect x="74" y="682" width="592" height="102" rx="10" fill="#EEF4FA" stroke="none" stroke-width="1" opacity="1"/>
+<text x="370" y="721" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#306EC5" text-anchor="middle">예측: 이미 렌더한 픽셀만 사용</text>
+<text x="370" y="759" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#306EC5" text-anchor="middle">GT: 대응하는 픽셀을 같은 가중치로 사용</text>
+<rect x="753" y="290" width="594" height="100" rx="12" fill="#EFF7F4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="775" y="327" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="28" font-weight="700" fill="#087F78" text-anchor="start">평균</text>
+<text x="775" y="366" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#142D42" text-anchor="start">주변의 평균 색상이 비슷한가?</text>
+<rect x="753" y="410" width="594" height="100" rx="12" fill="#EFF7F4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="775" y="447" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="28" font-weight="700" fill="#087F78" text-anchor="start">variance</text>
+<text x="775" y="486" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#142D42" text-anchor="start">주변의 색 변화 크기가 비슷한가?</text>
+<rect x="753" y="530" width="594" height="100" rx="12" fill="#EFF7F4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="775" y="567" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="28" font-weight="700" fill="#087F78" text-anchor="start">covariance</text>
+<text x="775" y="606" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="400" fill="#142D42" text-anchor="start">색이 변하는 양상이 함께 움직이는가?</text>
+<line x1="1050" y1="641" x2="1050" y2="679" stroke="#087F78" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1050,679 1045.2153791247765,669.0950818741205 1054.7846208752235,669.0950818741205" fill="#087F78"/>
+<rect x="835" y="691" width="430" height="70" rx="13" fill="#087F78" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1050" y="736" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="31" font-weight="600" fill="white" text-anchor="middle">관측점 기반 SSIM 손실</text>
+<text x="1050" y="801" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400" fill="#526B7A" text-anchor="middle">각 관측점을 중심으로 계산한 손실의 평균</text>
+<rect x="1489" y="285" width="212" height="65" rx="12" fill="#FFF1E1" stroke="#C56A1B" stroke-width="1.5" opacity="1"/>
+<text x="1595" y="326" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="600" fill="#C56A1B" text-anchor="middle">중심 C의 손실</text>
+<rect x="1754" y="285" width="212" height="65" rx="12" fill="#FFF1E1" stroke="#C56A1B" stroke-width="1.5" opacity="1"/>
+<text x="1860" y="326" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="25" font-weight="600" fill="#C56A1B" text-anchor="middle">중심 D의 손실</text>
+<line x1="1595" y1="355" x2="1510" y2="423" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1510,423 1514.7455126594084,413.076285493859 1520.7233705897638,420.5486079068031" fill="#C56A1B"/>
+<line x1="1595" y1="355" x2="1710" y2="423" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1710,423 1699.0387862044013,422.0770741486031 1703.9093528953,413.8400863625246" fill="#C56A1B"/>
+<line x1="1860" y1="355" x2="1710" y2="423" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1710,423 1717.0457085873047,414.55263410862403 1720.996731709583,423.2681262901203" fill="#C56A1B"/>
+<line x1="1860" y1="355" x2="1910" y2="423" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1910,423 1900.2776864362,417.8544563973134 1907.9871557427348,412.1857289660378" fill="#C56A1B"/>
+<circle cx="1510" cy="475" r="48" fill="#E9F1FC" stroke="#306EC5" stroke-width="2" opacity="1"/>
+<text x="1510" y="484" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="600" fill="#306EC5" text-anchor="middle">RGB A</text>
+<circle cx="1710" cy="475" r="48" fill="#E9F1FC" stroke="#306EC5" stroke-width="2" opacity="1"/>
+<text x="1710" y="484" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="600" fill="#306EC5" text-anchor="middle">RGB B</text>
+<circle cx="1910" cy="475" r="48" fill="#E9F1FC" stroke="#306EC5" stroke-width="2" opacity="1"/>
+<text x="1910" y="484" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="600" fill="#306EC5" text-anchor="middle">RGB C</text>
+<text x="1710" y="553" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="500" fill="#C56A1B" text-anchor="middle">겹치는 이웃에서 온 gradient는 합산</text>
+<line x1="1510" y1="566" x2="1540" y2="637" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1540,637 1531.7375049276172,629.7383765466083 1540.5521757588433,626.0138677446816" fill="#C56A1B"/>
+<line x1="1710" y1="566" x2="1540" y2="637" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1540,637 1547.2958905627397,628.7677475198749 1550.9837431957405,637.5978172045245" fill="#C56A1B"/>
+<line x1="1710" y1="566" x2="1870" y2="637" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1870,637 1859.0057574059304,637.3558507871883 1862.8871217125236,628.6091143216257" fill="#C56A1B"/>
+<line x1="1910" y1="566" x2="1870" y2="637" stroke="#C56A1B" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1870,637 1870.6931774100872,626.0218624039346 1879.0303565844815,630.718864755706" fill="#C56A1B"/>
+<ellipse cx="1540" cy="675" rx="112" ry="38" fill="#E8F4EF" stroke="#087F78" stroke-width="2"/>
+<text x="1540" y="683" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="600" fill="#087F78" text-anchor="middle">Gaussian 1</text>
+<ellipse cx="1870" cy="675" rx="112" ry="38" fill="#E8F4EF" stroke="#087F78" stroke-width="2"/>
+<text x="1870" y="683" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="600" fill="#087F78" text-anchor="middle">Gaussian 2</text>
+<text x="1730" y="759" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400" fill="#142D42" text-anchor="middle">관측 RGB를 만든 Gaussian 파라미터로 전달</text>
+<text x="1730" y="794" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400" fill="#142D42" text-anchor="middle">미관측 Ray의 별도 렌더 경로는 만들지 않음</text>
+<rect x="45" y="855" width="1010" height="259" rx="15" fill="#F6F8FA" stroke="none" stroke-width="1" opacity="1"/>
+<text x="75" y="900" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="29" font-weight="600" fill="#142D42" text-anchor="start">이미지 경계: 존재하는 관측점끼리 가중치 합을 1로</text>
+<rect x="81" y="936" width="210" height="131" rx="0" fill="#FFFFFF" stroke="#D7E2E8" stroke-width="1" opacity="1"/>
+<rect x="81" y="936" width="52" height="131" rx="0" fill="#E1E7EB" stroke="none" stroke-width="1" opacity="1"/>
+<line x1="133" y1="936" x2="133" y2="1067" stroke="#526B7A" stroke-width="3" stroke-linecap="round"/>
+<circle cx="148" cy="966" r="8" fill="#087F78" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="222" cy="978" r="8" fill="#087F78" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="180" cy="1031" r="8" fill="#087F78" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="263" cy="1039" r="8" fill="#087F78" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="148" cy="966" r="12" fill="none" stroke="#7549AA" stroke-width="3" opacity="1"/>
+<text x="328" y="960" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">이미지 밖이나 미관측 위치의 RGB를 0으로 채우지 않음</text>
+<text x="328" y="1002" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">실제로 선택된 이웃의 가중치만 다시 정규화</text>
+<text x="328" y="1044" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">평균·variance·covariance 모두 같은 가중치 사용</text>
+<rect x="1080" y="855" width="975" height="259" rx="15" fill="#F2F7F5" stroke="none" stroke-width="1" opacity="1"/>
+<text x="1110" y="900" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="29" font-weight="600" fill="#142D42" text-anchor="start">이 그림에서 gradient 화살표가 뜻하는 것</text>
+<text x="1110" y="951" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">손실 → 참여한 관측 RGB → 그 RGB를 만든 Gaussian</text>
+<text x="1110" y="991" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">한 Gaussian이 여러 관측 RGB에 기여하면 gradient가 누적됨</text>
+<text x="1110" y="1031" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">일반 SSIM·compact SSIM도 참여 이웃 전체를 미분함</text>
+<text x="1110" y="1071" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="400" fill="#142D42" text-anchor="start">현재 방식의 차이는 실제 좌표에 따른 이웃·가중치임</text>
+<text x="55" y="1158" font-family="Noto Sans CJK KR, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="400" fill="#526B7A" text-anchor="start">각 그림은 계산 흐름을 설명한 개념도입니다. 연결과 점의 수는 실제 학습의 모든 항을 나타내지 않습니다.</text></svg>

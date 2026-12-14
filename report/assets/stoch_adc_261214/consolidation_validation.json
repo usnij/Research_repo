@@ -1,0 +1,145 @@
+{
+  "format": "experiment-grouped JSON; uncompressed binary slices",
+  "original_files_reconstructed_and_sha256_verified": 2785,
+  "original_bytes_verified": 166489958,
+  "original_json_records": 1803,
+  "experiment_json_files": 16,
+  "published_files": 31,
+  "relative_links_checked": 1775,
+  "broken_links": [],
+  "original_records_lost": 0,
+  "new_compression_archives": 0,
+  "scientific_ready": false,
+  "scientific_warning_rows": 20,
+  "cpu_reproduction": {
+    "local_rebuild_succeeded": true,
+    "actual_rows": 92,
+    "verified_files": 805,
+    "exact_decision_replays": 736,
+    "scientific_ready": false,
+    "scientific_warning_rows": 20
+  },
+  "files": {
+    "report/[DIGLAB][261214][모진수]Stochastic_ADC_REV2_실험보고.md": {
+      "bytes": 49025,
+      "sha256": "2b047a0bc23fbef43db85d432dfc0fc3f5724cb99542c0dcfce7dda819becae0"
+    },
+    "report/report_image_모진수/261214/B_inverse_k.png": {
+      "bytes": 390412,
+      "sha256": "0f6a85f9c4b10cdbad2d8bcaa93f96bf38a7dd95c2e353dda97b000ab8226514"
+    },
+    "report/assets/stoch_adc_261214/상세결과표.md": {
+      "bytes": 99700,
+      "sha256": "4a4cfc11d8b20dbbe2e706b7babe5ca1ef189a5a3a2ff762d735e7199f5e0888"
+    },
+    "report/assets/stoch_adc_261214/요구사항_대조표.md": {
+      "bytes": 6782,
+      "sha256": "fca439a205ae3d7644746e139f8f6cdc2a268b00ca79fce594387a1134f2f645"
+    },
+    "report/assets/stoch_adc_261214/출처색인.md": {
+      "bytes": 27033,
+      "sha256": "656a65ca5c5198064c3a1035281cd62a2c1dc0be8f0b917e3e608ecae16dc025"
+    },
+    "report/assets/stoch_adc_261214/원본경로_색인.md": {
+      "bytes": 317770,
+      "sha256": "f94e315ff3dc43761f44805c9faeb13d8e1c49076d360d756c6c3fbd76cf6340"
+    },
+    "report/assets/stoch_adc_261214/기존측정_출처색인.md": {
+      "bytes": 52513,
+      "sha256": "7feb90603160038918d56bed4f7b47651bffa73617294819628f61d747cf4361"
+    },
+    "report/assets/stoch_adc_261214/source_manifest.json": {
+      "bytes": 1303905,
+      "sha256": "5e011d267bc9c8f02a725cce17e6cdccd8b50e4c6f096e68b82fceb83b2cd5af"
+    },
+    "report/assets/stoch_adc_261214/README.md": {
+      "bytes": 2225,
+      "sha256": "f1b64276ca2f7a27425239a5f0991e2f967f9818ba083937429385912cd3cd33"
+    },
+    "report/assets/stoch_adc_261214/data/provenance_and_implementation_audit.json": {
+      "bytes": 5599510,
+      "sha256": "700b56e6d4c59420898edf51c3021c759fbb26f7006c1f8e9a9bda35d87276f7"
+    },
+    "report/assets/stoch_adc_261214/data/report_aggregates.json": {
+      "bytes": 17730408,
+      "sha256": "9e3117e20088bbe7138facc007bfb3f6e6e564d78f09b79b34153aadae194dfc"
+    },
+    "report/assets/stoch_adc_261214/data/D_decision_verification.json": {
+      "bytes": 282439,
+      "sha256": "d8fefac4407558a3eb15caa0fd5d62c5203c2307dd4ec2b1870a1dbef7b232b8"
+    },
+    "report/assets/stoch_adc_261214/data/new_BCD_gut.json": {
+      "bytes": 9621714,
+      "sha256": "05ff4a07554041cb3fbbdab03a105721def67dbe2bf3e560898f5363fa3dd4f4"
+    },
+    "report/assets/stoch_adc_261214/data/legacy_BCD.json": {
+      "bytes": 32989651,
+      "sha256": "1c3679ca8d40c05ad108397b80638de2bd1831bfcba3baf74ae3d51f5ced6ca2"
+    },
+    "report/assets/stoch_adc_261214/data/previous_validation_and_tables.json": {
+      "bytes": 1969341,
+      "sha256": "e482d7b91f87eae94059e8422ad6ceaa5437a118481037a76baae2b66746afd0"
+    },
+    "report/assets/stoch_adc_261214/data/new_BCD_grt.json": {
+      "bytes": 30711291,
+      "sha256": "afeb65989796510e1c404c54a88b999bd8c9cd21ae04edfcb9d06cc296a3e9e7"
+    },
+    "report/assets/stoch_adc_261214/data/execution_metadata.json": {
+      "bytes": 525884,
+      "sha256": "56d107abdfd1a461f75a8c30c51a297d418431f1fd43ed068f46b677c8fe7a90"
+    },
+    "report/assets/stoch_adc_261214/data/training_new_checkpoints.json": {
+      "bytes": 757067,
+      "sha256": "52880edd5dab69d01061576c662b99483947900fe8f3f91a696bd15b304373e9"
+    },
+    "report/assets/stoch_adc_261214/data/legacy_C_kernel.json": {
+      "bytes": 2303602,
+      "sha256": "e9c060f4417c84a3c2ac94dcffd3533596beac61e7c97615db3bfd9ffa0c8bbf"
+    },
+    "report/assets/stoch_adc_261214/data/legacy_G_stage_times.json": {
+      "bytes": 858347,
+      "sha256": "057c0c13f2f48a3fd205d4f3ec9941c71856dbf7493ea88f75ad5c1294894ef5"
+    },
+    "report/assets/stoch_adc_261214/data/execution_logs_and_diagnostics.json": {
+      "bytes": 2192232,
+      "sha256": "f41bbb4c99df1ba394a54a0cb54a5f8cf17251ffd127241cfdd8a1dae3af5c2e"
+    },
+    "report/assets/stoch_adc_261214/data/training_baseline.json": {
+      "bytes": 4539534,
+      "sha256": "afbf520a1a77735565a64d69e8f070c23cb76eae4d96a80c4367150f408ca290"
+    },
+    "report/assets/stoch_adc_261214/data/documents_requirements_and_code.json": {
+      "bytes": 2168591,
+      "sha256": "a7bcd69c28c8d737adfb905f993d480df0a6444c55bef5760c564c7c86652245"
+    },
+    "report/assets/stoch_adc_261214/data/legacy_A.json": {
+      "bytes": 19729850,
+      "sha256": "b92b9ea29840c331994cae0dba089aba183bff1689123540be7fd04f922ebfcb"
+    },
+    "report/assets/stoch_adc_261214/data/training_MCMC.json": {
+      "bytes": 2652113,
+      "sha256": "75176f1f40e60742ae72f94064059f5bf0f2c2454308fb88017820d616c7fa17"
+    },
+    "report/assets/stoch_adc_261214/binary/decision_bits.bin": {
+      "bytes": 42195155,
+      "sha256": "e79c36ade8b4e29eb2e9851f6a915c115b9e4c78e7ccda7b3e1556729fd10d0e"
+    },
+    "report/assets/stoch_adc_261214/binary/original_binary.bin": {
+      "bytes": 12525988,
+      "sha256": "8e4af1cd157dbeb946a78527706a1770a6ebfa9c1a3f47ed82cff79fd05a22fe"
+    },
+    "report/assets/stoch_adc_261214/provenance/REV2_요구원문.txt": {
+      "bytes": 114324,
+      "sha256": "649db6fd1e695d707d8dfdd02b72fb590c94c2fe7a974f9ded9ac7feb3f13070"
+    },
+    "report/code/stoch_adc_261214/restore_verify.py": {
+      "bytes": 1790,
+      "sha256": "624db8ee5385236440a1b788e49b7dae0d65af292521f021ac552d2cda2b0d02"
+    },
+    "report/code/stoch_adc_261214/README.md": {
+      "bytes": 1661,
+      "sha256": "2096d52e57b9a890f9fd980cc2a4fd8a49ba769673ccdfe501ee3d1c75697841"
+    }
+  },
+  "existing_experiment_text_and_tables_unchanged_except_source_links": true
+}
