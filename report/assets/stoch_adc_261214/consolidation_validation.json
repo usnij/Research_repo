@@ -5,7 +5,7 @@
   "original_json_records": 1803,
   "experiment_json_files": 16,
   "published_files": 31,
-  "relative_links_checked": 1775,
+  "relative_links_checked": 1782,
   "broken_links": [],
   "original_records_lost": 0,
   "new_compression_archives": 0,
@@ -21,20 +21,16 @@
   },
   "files": {
     "report/[DIGLAB][261214][모진수]Stochastic_ADC_REV2_실험보고.md": {
-      "bytes": 49025,
-      "sha256": "2b047a0bc23fbef43db85d432dfc0fc3f5724cb99542c0dcfce7dda819becae0"
-    },
-    "report/report_image_모진수/261214/B_inverse_k.png": {
-      "bytes": 390412,
-      "sha256": "0f6a85f9c4b10cdbad2d8bcaa93f96bf38a7dd95c2e353dda97b000ab8226514"
+      "bytes": 53767,
+      "sha256": "5c140b36632e8d5baae165fbf8aa2495b80a0938dc82fb06a3c48fa6f8b389ba"
     },
     "report/assets/stoch_adc_261214/상세결과표.md": {
       "bytes": 99700,
       "sha256": "4a4cfc11d8b20dbbe2e706b7babe5ca1ef189a5a3a2ff762d735e7199f5e0888"
     },
     "report/assets/stoch_adc_261214/요구사항_대조표.md": {
-      "bytes": 6782,
-      "sha256": "fca439a205ae3d7644746e139f8f6cdc2a268b00ca79fce594387a1134f2f645"
+      "bytes": 17506,
+      "sha256": "3e74a6bf35cfd9fab15cd7ff62cf4ac8ec58546f6609e0639e0fb18bf1f92fdb"
     },
     "report/assets/stoch_adc_261214/출처색인.md": {
       "bytes": 27033,
@@ -139,7 +135,12 @@
     "report/code/stoch_adc_261214/README.md": {
       "bytes": 1661,
       "sha256": "2096d52e57b9a890f9fd980cc2a4fd8a49ba769673ccdfe501ee3d1c75697841"
+    },
+    "report/report_image_모진수/261214/B_inverse_k.png": {
+      "bytes": 390412,
+      "sha256": "0f6a85f9c4b10cdbad2d8bcaa93f96bf38a7dd95c2e353dda97b000ab8226514"
     }
   },
-  "existing_experiment_text_and_tables_unchanged_except_source_links": true
+  "editorial_updates": "Section 2 overview rewritten for presentation; upstream source links and original patch excerpts added. Detailed measurement tables and original records unchanged.",
+  "upstream_commit_verified_via_github_api": "01dfeba4c4c32e4e11b50841e16c9d9bba249839"
 }
