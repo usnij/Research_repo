@@ -56,7 +56,7 @@ A·B·D의 대표 판정은 마지막 hit까지 포함하도록 보완한 기준
 
 ## 3. 실험 설정과 결과 계열
 
-기반 공개 코드는 **[XuPaya/Stoch3DGS의 고정 버전 전체 코드](https://github.com/XuPaya/Stoch3DGS/tree/01dfeba4c4c32e4e11b50841e16c9d9bba249839)**이며, 기준 commit은 [`01dfeba4c4c32e4e11b50841e16c9d9bba249839`](https://github.com/XuPaya/Stoch3DGS/commit/01dfeba4c4c32e4e11b50841e16c9d9bba249839)이다. 이 해시는 저자의 원본 코드 버전이며 우리 보고서 저장소의 커밋이 아니다. 해당 커밋의 변경은 README 갱신이므로, 구현을 확인할 때는 커밋 차이보다 **고정 버전 전체 코드**를 본다. 우리가 수정한 내용과 실제 실행 소스는 [코드 변경·실행 출처](assets/stoch_adc_261214/요구사항_대조표.md#code-provenance)에서 확인한다. 새 측정 장비는 인스턴스별 RTX 4090(드라이버 보고 VRAM 약48GB), PyTorch 2.1.2+cu118·CUDA11.8이다. [3번 환경 기록](assets/stoch_adc_261214/원본경로_색인.md#source-7b867fb6626705d4).
+기반 공개 코드는 ** [XuPaya/Stoch3DGS의 고정 버전 전체 코드](https://github.com/XuPaya/Stoch3DGS/tree/01dfeba4c4c32e4e11b50841e16c9d9bba249839)** 이며, 기준 commit은 [`01dfeba4c4c32e4e11b50841e16c9d9bba249839`](https://github.com/XuPaya/Stoch3DGS/commit/01dfeba4c4c32e4e11b50841e16c9d9bba249839)이다. 이 해시는 저자의 원본 코드 버전이며 우리 보고서 저장소의 커밋이 아니다. 해당 커밋의 변경은 README 갱신이므로, 구현을 확인할 때는 커밋 차이보다 **고정 버전 전체 코드**를 본다. 우리가 수정한 내용과 실제 실행 소스는 [코드 변경·실행 출처](assets/stoch_adc_261214/요구사항_대조표.md#code-provenance)에서 확인한다. 새 측정 장비는 인스턴스별 RTX 4090(드라이버 보고 VRAM 약48GB), PyTorch 2.1.2+cu118·CUDA11.8이다. [3번 환경 기록](assets/stoch_adc_261214/원본경로_색인.md#source-7b867fb6626705d4).
 
 - 데이터: Mip-NeRF 360 Bicycle·Garden은 images_4, Room·Counter는 images_2. 기존 split·평가 간격8 유지.
 - E0: 기준 backward·densify 간격300. S1: stochastic backward·간격300. G0: 3DGUT 기준 모델. 보완용 모델 seed0. 기존 기준선 S0는 stochastic·간격400이다.
