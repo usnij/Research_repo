@@ -80,8 +80,10 @@ def compile_state(root, paths, source_commit):
         if not path.startswith('report/'):
             continue
         try:
-            item = parse((root / path).read_text(), path)
+            raw = (root / path).read_bytes()
+            item = parse(raw.decode('utf-8'), path)
             if item:
+                item['git_blob_sha'] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
                 timeline.append(item)
             else:
                 missing.append(path)
