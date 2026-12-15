@@ -1,0 +1,57 @@
+name: Update research dashboard
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'report/**/*.md'
+      - 'Study/**/*.md'
+      - 'tools/dashboard/**'
+      - '.github/workflows/research-dashboard.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: research-dashboard-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /report/*.md
+            /report/cvpr2027/**.md
+            /report/nerf-keras/**.md
+            /report/20*/**.md
+            /Study/*.md
+            /tools/dashboard/
+      - name: Validate summary parser
+        run: python3 -m unittest discover -s tools/dashboard -p 'test_*.py' -v
+      - name: Build report-backed research state
+        run: python3 tools/dashboard/build.py --output "$RUNNER_TEMP/research-state.json"
+      - name: Publish data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Publish only JSON on a dedicated branch. User's main history is untouched.
+          if git ls-remote --exit-code --heads origin dashboard-data >/dev/null; then
+            git fetch --depth=1 origin dashboard-data
+            git checkout -B dashboard-data FETCH_HEAD
+          else
+            git checkout --orphan dashboard-data
+            git rm -rf --ignore-unmatch --sparse . >/dev/null
+          fi
+          git sparse-checkout disable
+          mkdir -p dashboard
+          cp "$RUNNER_TEMP/research-state.json" dashboard/state.json
+          git add dashboard/state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update report-backed dashboard state'
+          git push origin HEAD:dashboard-data
