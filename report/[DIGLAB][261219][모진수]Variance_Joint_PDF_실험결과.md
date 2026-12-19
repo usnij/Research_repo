@@ -2,7 +2,7 @@
 
 작성: 모진수 · 정리일: 2026-12-19 · 대상: Room / Bicycle
 
-기준: 1217 폴더의 [Variance_Joint_Guide.pdf](assets/variance_joint_261219/Variance_Joint_Guide.pdf), 2026-12-16판. **PDF가 요청한 두 씬의 예비실험 A/B·D·C1·C2·E는 완료했다.** 여기서 완료는 고정 모델 판정, 100-step 재배치 비교, 10초·60초 국소 개입까지다. 장면 전체 정책을 적용한 장기 학습·최종 화질·최적 Gaussian 수 탐색은 PDF에서 별도 후속 검증으로 구분한 범위다. 이후 진행한 복셀맵 실험은 이 보고서에 합산하지 않았다.
+기준: 1217 폴더의 [Variance_Joint_Guide.pdf](assets/variance_joint_261219/Variance_Joint_Guide.pdf), 2026-12-16판. **PDF가 요청한 두 씬의 예비실험 A/B·D·C1·C2·E는 완료했다.** 여기서 완료는 고정 모델 판정, 100-step 재배치 비교, 10초·60초 국소 개입까지다. 장면 전체 정책을 적용한 장기 학습·최종 화질·최적 Gaussian 수 탐색은 PDF에서 별도 후속 검증으로 구분한 범위다.
 
 ## 요약
 
