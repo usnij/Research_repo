@@ -1,0 +1,112 @@
+{
+  "scope": "first24 REAL seed777",
+  "rows": {
+    "results": 24,
+    "signals": 4,
+    "contrasts": 36
+  },
+  "states": [
+    {
+      "state": "Room 기준",
+      "hashes": "PASS",
+      "branches": 6,
+      "pilot": true,
+      "budget_s": 4.7482242146506906
+    },
+    {
+      "state": "Room 축소",
+      "hashes": "PASS",
+      "branches": 6,
+      "pilot": true,
+      "budget_s": 3.446934396866709
+    },
+    {
+      "state": "Bicycle 기준",
+      "hashes": "PASS",
+      "branches": 6,
+      "pilot": true,
+      "budget_s": 3.0379862040063017
+    },
+    {
+      "state": "Bicycle 축소",
+      "hashes": "PASS",
+      "branches": 6,
+      "pilot": true,
+      "budget_s": 3.1030892000489985
+    }
+  ],
+  "original_summary_warnings": [],
+  "checks": [
+    "done.json file hashes",
+    "same initial checkpoint per state",
+    "round(N0*rate) ADD",
+    "N fixed after ADD",
+    "last evaluation within budget",
+    "no zero timed steps",
+    "budget remaining <=10%",
+    "200 update metrics match curve",
+    "all five final evaluation points present"
+  ],
+  "diagnostic_caveat": "SSIM halo approaches 100% coverage; all 8 views fall back to full screen in exact inspection",
+  "source_files": 134,
+  "runtime_sources": 107,
+  "local_models": [
+    {
+      "scene": "room",
+      "level": "normal",
+      "path": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_bases/MipNeRF360/room/seed_777/ckpt_3000.pt",
+      "bytes": 258650181,
+      "sha256": "9b245dbb50bc82b386c2c29f4d148645b85f0037031364bd25f08557c04291b0",
+      "verified": true
+    },
+    {
+      "scene": "room",
+      "level": "limited",
+      "path": "/home/jinsu/Documents/Github/논문/1222/remote_joint_261222/model_archive/room/seed_777/limited_ckpt_3000.pt",
+      "bytes": 155208858,
+      "sha256": "41af9850b469bb738140bbc21fde43ba0ca8f3a64fb766e3393108c18928678e",
+      "verified": true
+    },
+    {
+      "scene": "bicycle",
+      "level": "normal",
+      "path": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_bases/MipNeRF360/bicycle/seed_777/ckpt_3000.pt",
+      "bytes": 124660933,
+      "sha256": "409c1e30e21110cd99553903c355043731b210ceb4f454d59a8bd21a0b6130e5",
+      "verified": true
+    },
+    {
+      "scene": "bicycle",
+      "level": "limited",
+      "path": "/home/jinsu/Documents/Github/논문/1222/remote_joint_261222/model_archive/bicycle/seed_777/limited_ckpt_3000.pt",
+      "bytes": 74815514,
+      "sha256": "83e1b00864d134ad1ccfdb5ae8cafc92540df41b1a35219954a47cfa46dfe7a6",
+      "verified": true
+    }
+  ],
+  "original_kit_sha256_entries_verified": 18,
+  "all_raw_record_hashes_verified": true,
+  "engine_hashes_match_source_bundle": true,
+  "artifact_sha256": {
+    "raw_records.json": "cee420e71dc35db4d094451b59a6db742f87698de27cbc4a289e950dc8e241ba",
+    "REAL_results.zip": "c29695200efcad737d96683d1396225ca020728880da37c8a8975a65ac2339b0",
+    "signals.csv": "a79e262c86867e585dd1523bb523856e2fea1a7dbc1d8bc4a4f5c95bbc689668",
+    "restore_records.py": "ef65cd0309d3677fe3bcefafe5acb5528a1d042ba462968aae2deec65cd6676a",
+    "DIGLAB_Joint_Control_Kit.zip": "59315e197b756c09a3955e0b7f103d12a640ca7099d4c747a44e48830d71723f",
+    "contrasts.csv": "630017d269c7de7012081b23d2aefdf4c78b66dc6801070d10ac3d62398909c3",
+    "상세결과표.md": "9e8ea2ffe08051bdbd3d2fdf81722428f4fa938b7e5e0983eee54a71fdd0f54f",
+    "runtime_sources.json": "40256ea67cfaa022db22132517c20e53270dfaae8f405dcd36f634b2aae843c6",
+    "results.csv": "e7f2d17e020f47bca00fa73b13ae2cf91494a5bae0c6742be7a3cdb0cf3959ae",
+    "DIGLAB_Joint_Control_Guide.pdf": "5d0796ac4c060132d9dbd74fc7f5299c86005bfcc625358a54848d2acb7acdf3",
+    "README.md": "8be4f1402e475538011773cc836e344e31526790b9d167e7ae76b83327869d52"
+  },
+  "restore_and_original_report_roundtrip": {
+    "status": "PASS",
+    "csv_byte_identical": [
+      "results.csv",
+      "signals.csv",
+      "contrasts.csv"
+    ],
+    "warnings": 0
+  }
+}
