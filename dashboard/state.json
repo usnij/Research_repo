@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "6fbdb02bef75a57cdb63e5fc0702220e9906a4aa",
+  "source_commit": "85873815d5df4d88cb7cd31208770bebc89ed681",
   "tracks": {
     "sampling": {
       "track": "sampling",
@@ -153,6 +153,7 @@
     "report/[DIGLAB][261214][모진수]Stochastic_ADC_REV2_실험보고.md",
     "report/[DIGLAB][261219][모진수]Variance_Joint_PDF_실험결과.md",
     "report/[DIGLAB][261221][모진수]Gaussian_Count_PDF_실험결과.md",
+    "report/[DIGLAB][261222][모진수]Joint_Control_24분기_실험결과.md",
     "report/cvpr2027/cap_rule.md",
     "report/nerf-keras/report.md",
     "report/단일뷰_원MCMC성장_1over9_SSIM_실험결과.md"
@@ -237,6 +238,7 @@
     "report/[DIGLAB][261203]SAD-GS_ShorterSplatting_Instant-NGP_3데이터셋_시간품질_요약.md",
     "report/[DIGLAB][261219][모진수]Variance_Joint_PDF_실험결과.md",
     "report/[DIGLAB][261221][모진수]Gaussian_Count_PDF_실험결과.md",
+    "report/[DIGLAB][261222][모진수]Joint_Control_24분기_실험결과.md",
     "report/cvpr2027/cap_rule.md",
     "report/nerf-keras/report.md",
     "report/단일뷰_원MCMC성장_1over9_SSIM_실험결과.md"
