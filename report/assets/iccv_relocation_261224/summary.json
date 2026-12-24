@@ -1,0 +1,517 @@
+{
+  "stage1": {
+    "decision": "STOP",
+    "reasons": [
+      "room P effect too small vs Q",
+      "bicycle P effect too small vs Q",
+      "mean advantage < .005 vs hold",
+      "mean advantage < .005 vs shuffle"
+    ],
+    "results": {
+      "room": {
+        "off": {
+          "arm": "off",
+          "D100": 0.0,
+          "signed100": 0.0,
+          "gap0": 0.0,
+          "gap10": 0.0,
+          "gap100": 0.0,
+          "worst": 0.0,
+          "recovery": "NA"
+        },
+        "native": {
+          "arm": "native",
+          "D100": 0.31470053285417815,
+          "signed100": 0.31470053285417815,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.4905627274929252,
+          "gap100": 0.2390717361876753,
+          "worst": 0.49572685631223834,
+          "recovery": "censored"
+        },
+        "zero": {
+          "arm": "zero",
+          "D100": 0.3163575014207136,
+          "signed100": 0.3163575014207136,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.5273423582566608,
+          "gap100": 0.23175920641313041,
+          "worst": 0.5273423582566608,
+          "recovery": "censored"
+        },
+        "inherit": {
+          "arm": "inherit",
+          "D100": 0.23449114681221872,
+          "signed100": 0.23449114681221872,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.35806502705793974,
+          "gap100": 0.17060938290649474,
+          "worst": 0.3750363010089117,
+          "recovery": "censored"
+        },
+        "q": {
+          "arm": "q",
+          "D100": 0.22047284198274106,
+          "signed100": 0.22047284198274106,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.3962917496763616,
+          "gap100": 0.15928049883288153,
+          "worst": 0.3962917496763616,
+          "recovery": "censored"
+        },
+        "hold": {
+          "arm": "hold",
+          "D100": 0.2172960816419388,
+          "signed100": 0.2172960816419388,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.35383537898633577,
+          "gap100": 0.14009415798284763,
+          "worst": 0.36878480343492726,
+          "recovery": "censored"
+        },
+        "shuffle": {
+          "arm": "shuffle",
+          "D100": 0.22525757996012755,
+          "signed100": 0.22525757996012755,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.3985830379279136,
+          "gap100": 0.15502267505621603,
+          "worst": 0.39942238438666067,
+          "recovery": "censored"
+        },
+        "p": {
+          "arm": "p",
+          "D100": 0.22669250790925338,
+          "signed100": 0.22669250790925338,
+          "gap0": 0.04311066087465676,
+          "gap10": 0.37281924159022495,
+          "gap100": 0.14825707909596275,
+          "worst": 0.38043318940070847,
+          "recovery": "censored"
+        }
+      },
+      "bicycle": {
+        "off": {
+          "arm": "off",
+          "D100": 0.0,
+          "signed100": 0.0,
+          "gap0": 0.0,
+          "gap10": 0.0,
+          "gap100": 0.0,
+          "worst": 0.0,
+          "recovery": "NA"
+        },
+        "native": {
+          "arm": "native",
+          "D100": 0.13208429887579554,
+          "signed100": 0.13208429887579554,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.18746805004209932,
+          "gap100": 0.09348577244288592,
+          "worst": 0.18746805004209932,
+          "recovery": "censored"
+        },
+        "zero": {
+          "arm": "zero",
+          "D100": 0.13036465215116638,
+          "signed100": 0.13036465215116638,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.19836169061539977,
+          "gap100": 0.09993316587511814,
+          "worst": 0.19836169061539977,
+          "recovery": "censored"
+        },
+        "inherit": {
+          "arm": "inherit",
+          "D100": 0.06666123570696442,
+          "signed100": 0.06666123570696442,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.07381796396619933,
+          "gap100": 0.05762341578662955,
+          "worst": 0.09926179124386891,
+          "recovery": "censored"
+        },
+        "q": {
+          "arm": "q",
+          "D100": 0.047204909870747096,
+          "signed100": 0.047204909870747096,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.09331305038800153,
+          "gap100": 0.007177138542392214,
+          "worst": 0.09331305038800153,
+          "recovery": 90
+        },
+        "hold": {
+          "arm": "hold",
+          "D100": 0.059716694724279214,
+          "signed100": 0.059716694724279214,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.08617819388086545,
+          "gap100": 0.02246066388540413,
+          "worst": 0.08639322887387024,
+          "recovery": "censored"
+        },
+        "shuffle": {
+          "arm": "shuffle",
+          "D100": 0.060061669705182084,
+          "signed100": 0.060061669705182084,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.13360269142961556,
+          "gap100": 0.028581402716383764,
+          "worst": 0.13360269142961556,
+          "recovery": "censored"
+        },
+        "p": {
+          "arm": "p",
+          "D100": 0.049004193781994054,
+          "signed100": 0.04853483042759983,
+          "gap0": 0.009766923537721794,
+          "gap10": 0.10043259228609713,
+          "gap100": -0.00938726708788451,
+          "worst": 0.10043259228609713,
+          "recovery": "censored"
+        }
+      }
+    },
+    "validation": {
+      "room": {
+        "initial_psnr_range": 0.0,
+        "relocated_event_end_psnr_range": 0.0,
+        "pairs_sha256": "849d6235cf616910b2ad532d73874fda63cd9d08db45a5d47825b6d73ae86049",
+        "moved": 31603,
+        "actual_training_rays": 10241400,
+        "shuffle_ratio": 0.9999641885116746,
+        "passed": true
+      },
+      "bicycle": {
+        "initial_psnr_range": 0.0,
+        "relocated_event_end_psnr_range": 0.0,
+        "pairs_sha256": "25e4a483211a9725d4ede51ac11858c3da7f6c40c3129e509286abaee303d0bd",
+        "moved": 7005,
+        "actual_training_rays": 6449860,
+        "shuffle_ratio": 1.0,
+        "passed": true
+      }
+    }
+  },
+  "causal": {
+    "scope": "one diagnostic round after stage1 STOP",
+    "decision": "STOP",
+    "scenes": {
+      "room": {
+        "scores": {
+          "off": {
+            "arm": "off",
+            "D100": 0.0,
+            "signed100": 0.0,
+            "gap0": 0.0,
+            "gap10": 0.0,
+            "gap100": 0.0,
+            "worst": 0.0,
+            "recovery": "NA"
+          },
+          "native": {
+            "arm": "native",
+            "D100": 0.31470053285417815,
+            "signed100": 0.31470053285417815,
+            "gap0": 0.04311066087465676,
+            "gap10": 0.4905627274929252,
+            "gap100": 0.2390717361876753,
+            "worst": 0.49572685631223834,
+            "recovery": "censored"
+          },
+          "freeze_position": {
+            "arm": "freeze_position",
+            "D100": 0.2956217645959648,
+            "signed100": 0.2956217645959648,
+            "gap0": 0.04311066087465676,
+            "gap10": 0.32260566583636674,
+            "gap100": 0.22304591390188833,
+            "worst": 0.4982268524913174,
+            "recovery": "censored"
+          },
+          "freeze_attributes": {
+            "arm": "freeze_attributes",
+            "D100": 0.27716074275711094,
+            "signed100": 0.27716074275711094,
+            "gap0": 0.04311066087465676,
+            "gap10": 0.3478803405324946,
+            "gap100": 0.2677052727104545,
+            "worst": 0.41957058151919924,
+            "recovery": "censored"
+          }
+        },
+        "controls": {
+          "off": {
+            "max_psnr_difference_db": 0.0,
+            "byte_identical": true
+          },
+          "native": {
+            "max_psnr_difference_db": 0.0,
+            "byte_identical": true
+          }
+        },
+        "checks": [
+          {
+            "arm": "off",
+            "event": 3000,
+            "pairs": "off",
+            "moved": 0,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 28.511910816690662,
+            "event_end": 28.54434630678281,
+            "rays": 10241400
+          },
+          {
+            "arm": "native",
+            "event": 3000,
+            "pairs": "849d6235cf616910b2ad532d73874fda63cd9d08db45a5d47825b6d73ae86049",
+            "moved": 31603,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 28.511910816690662,
+            "event_end": 28.501235645908153,
+            "rays": 10241400
+          },
+          {
+            "arm": "freeze_position",
+            "event": 3000,
+            "pairs": "849d6235cf616910b2ad532d73874fda63cd9d08db45a5d47825b6d73ae86049",
+            "moved": 31603,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 28.511910816690662,
+            "event_end": 28.501235645908153,
+            "rays": 10241400
+          },
+          {
+            "arm": "freeze_attributes",
+            "event": 3000,
+            "pairs": "849d6235cf616910b2ad532d73874fda63cd9d08db45a5d47825b6d73ae86049",
+            "moved": 31603,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 28.511910816690662,
+            "event_end": 28.501235645908153,
+            "rays": 10241400
+          }
+        ]
+      },
+      "bicycle": {
+        "scores": {
+          "off": {
+            "arm": "off",
+            "D100": 0.0,
+            "signed100": 0.0,
+            "gap0": 0.0,
+            "gap10": 0.0,
+            "gap100": 0.0,
+            "worst": 0.0,
+            "recovery": "NA"
+          },
+          "native": {
+            "arm": "native",
+            "D100": 0.13208429887579554,
+            "signed100": 0.13208429887579554,
+            "gap0": 0.009766923537721794,
+            "gap10": 0.18746805004209932,
+            "gap100": 0.09348577244288592,
+            "worst": 0.18746805004209932,
+            "recovery": "censored"
+          },
+          "freeze_position": {
+            "arm": "freeze_position",
+            "D100": 0.12648075744113135,
+            "signed100": 0.12648075744113135,
+            "gap0": 0.009766923537721794,
+            "gap10": 0.05497715462709962,
+            "gap100": 0.12881178483141653,
+            "worst": 0.1838942340218388,
+            "recovery": "censored"
+          },
+          "freeze_attributes": {
+            "arm": "freeze_attributes",
+            "D100": 0.11956140153367358,
+            "signed100": 0.11956140153367358,
+            "gap0": 0.009766923537721794,
+            "gap10": 0.1815255191244951,
+            "gap100": 0.09438502382773706,
+            "worst": 0.1815255191244951,
+            "recovery": "censored"
+          }
+        },
+        "controls": {
+          "off": {
+            "max_psnr_difference_db": 0.0,
+            "byte_identical": true
+          },
+          "native": {
+            "max_psnr_difference_db": 0.0,
+            "byte_identical": true
+          }
+        },
+        "checks": [
+          {
+            "arm": "off",
+            "event": 3000,
+            "pairs": "off",
+            "moved": 0,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 21.696369033430315,
+            "event_end": 21.703103282641596,
+            "rays": 6449860
+          },
+          {
+            "arm": "native",
+            "event": 3000,
+            "pairs": "25e4a483211a9725d4ede51ac11858c3da7f6c40c3129e509286abaee303d0bd",
+            "moved": 7005,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 21.696369033430315,
+            "event_end": 21.693336359103874,
+            "rays": 6449860
+          },
+          {
+            "arm": "freeze_position",
+            "event": 3000,
+            "pairs": "25e4a483211a9725d4ede51ac11858c3da7f6c40c3129e509286abaee303d0bd",
+            "moved": 7005,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 21.696369033430315,
+            "event_end": 21.693336359103874,
+            "rays": 6449860
+          },
+          {
+            "arm": "freeze_attributes",
+            "event": 3000,
+            "pairs": "25e4a483211a9725d4ede51ac11858c3da7f6c40c3129e509286abaee303d0bd",
+            "moved": 7005,
+            "shuffled_groups": 0,
+            "groups": null,
+            "initial": 21.696369033430315,
+            "event_end": 21.693336359103874,
+            "rays": 6449860
+          }
+        ]
+      }
+    }
+  },
+  "gates": [
+    {
+      "scene": "room",
+      "criterion": "native의 단기 격차 재현",
+      "value": 0.31470053285417815,
+      "threshold": 0.05,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "scene": "room",
+      "criterion": "Q만으로 충분하지 않은 상태",
+      "value": 0.22047284198274106,
+      "threshold": 0.02,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "scene": "room",
+      "criterion": "P가 Q보다 D100 개선",
+      "value": -0.006219665926512324,
+      "threshold": 0.04409456839654821,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "scene": "room",
+      "criterion": "P의 100회 끝점 악화 제한",
+      "value": -0.011023419736918783,
+      "threshold": 0.02,
+      "operator": "<=",
+      "passed": true
+    },
+    {
+      "scene": "room",
+      "criterion": "P가 native보다 D100 작음",
+      "value": 0.08800802494492477,
+      "threshold": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "scene": "room",
+      "criterion": "P가 inherit보다 D100 작음",
+      "value": 0.007798638902965338,
+      "threshold": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "native의 단기 격차 재현",
+      "value": 0.13208429887579554,
+      "threshold": 0.05,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "Q만으로 충분하지 않은 상태",
+      "value": 0.047204909870747096,
+      "threshold": 0.02,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "P가 Q보다 D100 개선",
+      "value": -0.0017992839112469586,
+      "threshold": 0.01,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "P의 100회 끝점 악화 제한",
+      "value": -0.016564405630276724,
+      "threshold": 0.02,
+      "operator": "<=",
+      "passed": true
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "P가 native보다 D100 작음",
+      "value": 0.08308010509380148,
+      "threshold": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "scene": "bicycle",
+      "criterion": "P가 inherit보다 D100 작음",
+      "value": 0.017657041924970363,
+      "threshold": 0,
+      "operator": ">",
+      "passed": true
+    },
+    {
+      "scene": "두 씬 평균",
+      "criterion": "P가 hold보다 D100 개선",
+      "value": 0.0006580373374852934,
+      "threshold": 0.005,
+      "operator": ">=",
+      "passed": false
+    },
+    {
+      "scene": "두 씬 평균",
+      "criterion": "P가 shuffle보다 D100 개선",
+      "value": 0.004811273987031097,
+      "threshold": 0.005,
+      "operator": ">=",
+      "passed": false
+    }
+  ]
+}

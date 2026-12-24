@@ -1,0 +1,43 @@
+{
+  "pass": true,
+  "original_files_verified": 197,
+  "conditions": {
+    "stage1_probe/room": {
+      "branches": 8,
+      "curve_rows": 144,
+      "N": 363209,
+      "max_score_recalculation_error": 5.551115123125783e-17
+    },
+    "stage1_probe/bicycle": {
+      "branches": 8,
+      "curve_rows": 144,
+      "N": 175022,
+      "max_score_recalculation_error": 0.0
+    },
+    "causal_freeze10/room": {
+      "branches": 4,
+      "curve_rows": 72,
+      "N": 363209,
+      "max_score_recalculation_error": 0.0
+    },
+    "causal_freeze10/bicycle": {
+      "branches": 4,
+      "curve_rows": 72,
+      "N": 175022,
+      "max_score_recalculation_error": 0.0
+    }
+  },
+  "reproduced_decision": "STOP",
+  "reproduced_reasons": [
+    "room P effect too small vs Q",
+    "bicycle P effect too small vs Q",
+    "mean advantage < .005 vs hold",
+    "mean advantage < .005 vs shuffle"
+  ],
+  "replay_controls": "4 curves byte-identical",
+  "motion_files": 6,
+  "motion_rows_each": 20,
+  "freeze_audits": 4,
+  "local_links_checked": 16,
+  "input_models_uploaded": false
+}
