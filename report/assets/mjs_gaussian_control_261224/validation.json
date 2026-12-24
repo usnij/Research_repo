@@ -1,0 +1,235 @@
+{
+  "created_utc": "2026-12-24T06:49:33.026211+00:00",
+  "status": "passed",
+  "lossless_source_files": 2953,
+  "groups": {
+    "dose777": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 8,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "diagnose777": {
+      "tables": {
+        "diagnostics.csv": 72,
+        "cost_summary.csv": 24,
+        "overhead.csv": 12
+      },
+      "preserved_flags": {},
+      "prefix_max_position_gap": 0.0,
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "dose778": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 8,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "early1000": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 16,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "early2000": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 16,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "dose_counter_garden": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 6,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "dose_truck_playroom": {
+      "tables": {
+        "branches.csv": 64,
+        "response.csv": 8
+      },
+      "preserved_flags": {
+        "clipped": 8,
+        "no_update": 0
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "apply_room_bicycle": {
+      "tables": {
+        "branches.csv": 184,
+        "matched_count.csv": 160
+      },
+      "preserved_flags": {
+        "clipped": 36,
+        "no_update": 12
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "apply_counter_garden": {
+      "tables": {
+        "branches.csv": 184,
+        "matched_count.csv": 160
+      },
+      "preserved_flags": {
+        "clipped": 26,
+        "no_update": 9
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "apply_truck_playroom": {
+      "tables": {
+        "branches.csv": 184,
+        "matched_count.csv": 160
+      },
+      "preserved_flags": {
+        "clipped": 28,
+        "no_update": 12
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "relocate": {
+      "tables": {
+        "branches.csv": 16,
+        "recovery.csv": 32
+      },
+      "preserved_flags": {
+        "clipped": 0,
+        "no_update": 0,
+        "censored": 2
+      },
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "pulse": {
+      "tables": {
+        "branches.csv": 48,
+        "recovery.csv": 96
+      },
+      "preserved_flags": {
+        "clipped": 0,
+        "no_update": 0,
+        "censored": 21
+      },
+      "early_late_actual_ray_counts_equal": true,
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "pulse_room_opposite": {
+      "tables": {
+        "branches.csv": 24,
+        "recovery.csv": 48
+      },
+      "preserved_flags": {
+        "clipped": 0,
+        "no_update": 0,
+        "censored": 15
+      },
+      "early_late_actual_ray_counts_equal": true,
+      "original_submission_zip_crc_and_tables_verified": true
+    },
+    "pulse_bicycle_opposite": {
+      "tables": {
+        "branches.csv": 24,
+        "recovery.csv": 48
+      },
+      "preserved_flags": {
+        "clipped": 0,
+        "no_update": 0,
+        "censored": 0
+      },
+      "early_late_actual_ray_counts_equal": true,
+      "original_submission_zip_crc_and_tables_verified": true
+    }
+  },
+  "scope": "All applicable measurement groups; joint779 conditional and not run.",
+  "training_result_rows": 1048,
+  "matched_count_rows": 480,
+  "local_markdown_links_verified": 37,
+  "credential_signature_scan": "no matches",
+  "artifact_sha256": {
+    "derived_summary.json": "ab0c441853f09ae46760ea75108a136833790d084ef618fd259312b832044050",
+    "requirements.json": "7ceda097c24079d337405cf14499532a284196fbc258a8376952215362ed4826",
+    "상세결과표.md": "4f4f2d2bcb1f9ba57828f699ecf9262c8ac4b3e7d8b13ad2f9c2ca382e6bef93",
+    ".gitattributes": "d573c6c667f2992cf4289e5520e4f2a3ca34181d28b6b170027a1be50e7572db",
+    "diagnose.json": "62d351ceac2c04491997be5fe3598bc3c2fd3364dc6a6d91fd2f643fae72ea59",
+    "apply.json": "f19289e9178daabb06e08a40fac5a55d17a3dff97a7487eac90ccdf72aebef24",
+    "code.json": "56755b6dac12d302ca2ec559ee6ab3b8d23bbcf01926f4dd2907d58e9d340ccc",
+    "relocate_pulse.json": "20bb87bf4bd74d97275adbb4bba90d52dab6c4547b005200a042a5e376e502ff",
+    "REAL_diagnose_results.zip": "2294d7c3abddca53b60216e823c366205b063c659a49b1a4f338372107731434",
+    "evidence_index.json": "81aa92889793a17d9604b42845e4cedb78984bdba86e91f28756234365e7c0f1",
+    "dose.json": "d257d652de521e9592c417dabefadb57479b2b72d7a5cb5f6606604483c3b457",
+    "DIGLAB_MJS_Gaussian_Control_Guide.pdf": "01ba2a28e2be73d1cb7e640bc1afd42d2b9d58db282b37a989b8ee25e52dbc18",
+    "provenance.json": "77c9ea300d39bd188e6f727b5ed0d080580cfa69826a399f73acc11de3371dfc",
+    "REAL_dose_results.zip": "65ba6cc4eb19d1b432fe64cb892dac0ecfc5e37466fe036a22318074b2ef9508",
+    "README.md": "dcafcd329499fc8b38a9eeacb99f3f9bfc61af1d463f6eb84717080bafc41929",
+    "restore_evidence.py": "3bdfc859b8f1385a8602ede05c1380f672904873f798bd855848013b877c6343",
+    "submissions/dose_counter_garden_REAL_dose_results.zip": "167761bf0b399c4ccaac5a42de28f2f9af201a0b3741620c641d15663d4c6540",
+    "submissions/pulse_room_opposite_REAL_pulse_results.zip": "b699a4fd31b75f84af799f71e43e5e0a4d3f69a6d9ebadf0918c00ab0bbc6ff4",
+    "submissions/early2000_REAL_dose_results.zip": "1b84c7a6417fa8d6b379816f41c9020a94b6370c4b484301dc2286c828fde183",
+    "submissions/pulse_bicycle_opposite_REAL_pulse_results.zip": "151ad926d044e543f7a42e39c66cba3165e27fb9f5948c2282c1a8cdfa6602ec",
+    "submissions/apply_counter_garden_REAL_apply_results.zip": "91c8c900487f3683315dc23f5a22820953ecc45f18f97840620b3f910974bbfd",
+    "submissions/dose778_REAL_dose_results.zip": "5bdd0dad7b2ace128930ba57483a110877ac7e36e787f645eef3a1a838cb81c7",
+    "submissions/early1000_REAL_dose_results.zip": "2b222be0866ce77d5145d3681868eafd7bd11d8fa8d72b1a97c100e0a855b566",
+    "submissions/pulse_REAL_pulse_results.zip": "f2a211d664027fb6f30f0a730d6fe1b8cba685f3446ec40054d1d85ca2e1765c",
+    "submissions/apply_truck_playroom_REAL_apply_results.zip": "451ef83b3db27584834d3b352fe864cd16906fae63e99c4e40bb6a6f01b04373",
+    "submissions/relocate_REAL_relocate_results.zip": "d417a75891401a70f8dd4c66db33ede12afe8d921082dab535291179e3d7f3fc",
+    "submissions/apply_room_bicycle_REAL_apply_results.zip": "abcc94e413197474f7ead1b8393f5c6811d50906b286f1206488b4a294c4e70a",
+    "submissions/dose_truck_playroom_REAL_dose_results.zip": "6249d923c2586967b7bdf5ed5f40ed59808356fbb6b15bbf37ad25794f998310"
+  },
+  "report_sha256": {
+    "[DIGLAB][261224][모진수]Gaussian_Control_후보수와_공동제어_실험결과.md": "0bd25ca4f1061aaf29c40270931e3cdee470db2886d7ad58a4bc31d7e1bb2991",
+    "report_image_모진수/261224/dose_effect.png": "04153bfee1c956e5ec2c6bda43cb63c59940a4060b9e3ccd3efb9733b43001d1",
+    "report_image_모진수/261224/diagnostic_cost.png": "5ffde4e3da0e1c375c083c297dfb6a45abbd961c2837b35a5e6445e8163a50d1",
+    "assets/mjs_gaussian_control_261224/derived_summary.json": "ab0c441853f09ae46760ea75108a136833790d084ef618fd259312b832044050",
+    "assets/mjs_gaussian_control_261224/requirements.json": "7ceda097c24079d337405cf14499532a284196fbc258a8376952215362ed4826",
+    "assets/mjs_gaussian_control_261224/상세결과표.md": "4f4f2d2bcb1f9ba57828f699ecf9262c8ac4b3e7d8b13ad2f9c2ca382e6bef93",
+    "assets/mjs_gaussian_control_261224/.gitattributes": "d573c6c667f2992cf4289e5520e4f2a3ca34181d28b6b170027a1be50e7572db",
+    "assets/mjs_gaussian_control_261224/diagnose.json": "62d351ceac2c04491997be5fe3598bc3c2fd3364dc6a6d91fd2f643fae72ea59",
+    "assets/mjs_gaussian_control_261224/apply.json": "f19289e9178daabb06e08a40fac5a55d17a3dff97a7487eac90ccdf72aebef24",
+    "assets/mjs_gaussian_control_261224/code.json": "56755b6dac12d302ca2ec559ee6ab3b8d23bbcf01926f4dd2907d58e9d340ccc",
+    "assets/mjs_gaussian_control_261224/relocate_pulse.json": "20bb87bf4bd74d97275adbb4bba90d52dab6c4547b005200a042a5e376e502ff",
+    "assets/mjs_gaussian_control_261224/REAL_diagnose_results.zip": "2294d7c3abddca53b60216e823c366205b063c659a49b1a4f338372107731434",
+    "assets/mjs_gaussian_control_261224/evidence_index.json": "81aa92889793a17d9604b42845e4cedb78984bdba86e91f28756234365e7c0f1",
+    "assets/mjs_gaussian_control_261224/dose.json": "d257d652de521e9592c417dabefadb57479b2b72d7a5cb5f6606604483c3b457",
+    "assets/mjs_gaussian_control_261224/DIGLAB_MJS_Gaussian_Control_Guide.pdf": "01ba2a28e2be73d1cb7e640bc1afd42d2b9d58db282b37a989b8ee25e52dbc18",
+    "assets/mjs_gaussian_control_261224/provenance.json": "77c9ea300d39bd188e6f727b5ed0d080580cfa69826a399f73acc11de3371dfc",
+    "assets/mjs_gaussian_control_261224/REAL_dose_results.zip": "65ba6cc4eb19d1b432fe64cb892dac0ecfc5e37466fe036a22318074b2ef9508",
+    "assets/mjs_gaussian_control_261224/README.md": "dcafcd329499fc8b38a9eeacb99f3f9bfc61af1d463f6eb84717080bafc41929",
+    "assets/mjs_gaussian_control_261224/restore_evidence.py": "3bdfc859b8f1385a8602ede05c1380f672904873f798bd855848013b877c6343",
+    "assets/mjs_gaussian_control_261224/submissions/dose_counter_garden_REAL_dose_results.zip": "167761bf0b399c4ccaac5a42de28f2f9af201a0b3741620c641d15663d4c6540",
+    "assets/mjs_gaussian_control_261224/submissions/pulse_room_opposite_REAL_pulse_results.zip": "b699a4fd31b75f84af799f71e43e5e0a4d3f69a6d9ebadf0918c00ab0bbc6ff4",
+    "assets/mjs_gaussian_control_261224/submissions/early2000_REAL_dose_results.zip": "1b84c7a6417fa8d6b379816f41c9020a94b6370c4b484301dc2286c828fde183",
+    "assets/mjs_gaussian_control_261224/submissions/pulse_bicycle_opposite_REAL_pulse_results.zip": "151ad926d044e543f7a42e39c66cba3165e27fb9f5948c2282c1a8cdfa6602ec",
+    "assets/mjs_gaussian_control_261224/submissions/apply_counter_garden_REAL_apply_results.zip": "91c8c900487f3683315dc23f5a22820953ecc45f18f97840620b3f910974bbfd",
+    "assets/mjs_gaussian_control_261224/submissions/dose778_REAL_dose_results.zip": "5bdd0dad7b2ace128930ba57483a110877ac7e36e787f645eef3a1a838cb81c7",
+    "assets/mjs_gaussian_control_261224/submissions/early1000_REAL_dose_results.zip": "2b222be0866ce77d5145d3681868eafd7bd11d8fa8d72b1a97c100e0a855b566",
+    "assets/mjs_gaussian_control_261224/submissions/pulse_REAL_pulse_results.zip": "f2a211d664027fb6f30f0a730d6fe1b8cba685f3446ec40054d1d85ca2e1765c",
+    "assets/mjs_gaussian_control_261224/submissions/apply_truck_playroom_REAL_apply_results.zip": "451ef83b3db27584834d3b352fe864cd16906fae63e99c4e40bb6a6f01b04373",
+    "assets/mjs_gaussian_control_261224/submissions/relocate_REAL_relocate_results.zip": "d417a75891401a70f8dd4c66db33ede12afe8d921082dab535291179e3d7f3fc",
+    "assets/mjs_gaussian_control_261224/submissions/apply_room_bicycle_REAL_apply_results.zip": "abcc94e413197474f7ead1b8393f5c6811d50906b286f1206488b4a294c4e70a",
+    "assets/mjs_gaussian_control_261224/submissions/dose_truck_playroom_REAL_dose_results.zip": "6249d923c2586967b7bdf5ed5f40ed59808356fbb6b15bbf37ad25794f998310"
+  }
+}
