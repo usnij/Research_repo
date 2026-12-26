@@ -1,0 +1,6356 @@
+{
+  "note": "Large diagnostic arrays and checkpoints retained locally; not embedded in Git. Published text files suffice to recalculate report aggregate metrics. Individual-vector reanalysis requires these binaries.",
+  "files": [
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_bicycle_audit/per_gaussian_scores.npz",
+      "relative_path": "results/block_bicycle_audit/per_gaussian_scores.npz",
+      "bytes": 9713278,
+      "sha256": "dde2e278c3066be84b3120353bdbdd146a720365a769e9c380909e62f91670bd",
+      "published": false,
+      "arrays": [
+        {
+          "name": "block32_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_0.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_0.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_1.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_1.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_2.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_2.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_3.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_3.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_bicycle_m4_audit/per_gaussian_scores.npz",
+      "relative_path": "results/block_bicycle_m4_audit/per_gaussian_scores.npz",
+      "bytes": 27681748,
+      "sha256": "afa0af67fdea97bb66691a2130919cc7e277e6e62481c0d73201fc203c27257f",
+      "published": false,
+      "arrays": [
+        {
+          "name": "block32_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_0.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_0.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_1.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_1.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_2.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_2.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_3.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_3.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_4.npy",
+          "shape": [
+            4495
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_4.npy",
+          "shape": [
+            4495
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_5.npy",
+          "shape": [
+            6529
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_5.npy",
+          "shape": [
+            6529
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_6.npy",
+          "shape": [
+            5480
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_6.npy",
+          "shape": [
+            5480
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_7.npy",
+          "shape": [
+            3789
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_7.npy",
+          "shape": [
+            3789
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_8.npy",
+          "shape": [
+            2731
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_8.npy",
+          "shape": [
+            2731
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_9.npy",
+          "shape": [
+            3232
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_9.npy",
+          "shape": [
+            3232
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_10.npy",
+          "shape": [
+            4279
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_10.npy",
+          "shape": [
+            4279
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_11.npy",
+          "shape": [
+            2795
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_11.npy",
+          "shape": [
+            2795
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_controls_bicycle/scores.npz",
+      "relative_path": "results/block_controls_bicycle/scores.npz",
+      "bytes": 58530446,
+      "sha256": "c4c675e8e7ff0c2232490ac266a8359924c689b72817a9813758330589511b28",
+      "published": false,
+      "arrays": [
+        {
+          "name": "full_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_0.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_1.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_2.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_3.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_4.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_5.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_6.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_7.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_8.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_9.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_10.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_11.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_controls_room/scores.npz",
+      "relative_path": "results/block_controls_room/scores.npz",
+      "bytes": 114102429,
+      "sha256": "0ae23f50ef3dcad9628120362c6f3a0466d082dd14e881360e7d5c5ca8b7ee79",
+      "published": false,
+      "arrays": [
+        {
+          "name": "full_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "full_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "proxy_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "reference_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_room_m2_audit/per_gaussian_scores.npz",
+      "relative_path": "results/block_room_m2_audit/per_gaussian_scores.npz",
+      "bytes": 55150637,
+      "sha256": "40d61c76099d810d096fca3ed9012ddff0ddf87ac6b34618af9cc4b871fd91bf",
+      "published": false,
+      "arrays": [
+        {
+          "name": "block32_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_0.npy",
+          "shape": [
+            7308
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_0.npy",
+          "shape": [
+            7308
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_0.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_1.npy",
+          "shape": [
+            8361
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_1.npy",
+          "shape": [
+            8361
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_1.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_2.npy",
+          "shape": [
+            5842
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_2.npy",
+          "shape": [
+            5842
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_2.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_3.npy",
+          "shape": [
+            20957
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_3.npy",
+          "shape": [
+            20957
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_3.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_4.npy",
+          "shape": [
+            8663
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_4.npy",
+          "shape": [
+            8663
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_4.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_5.npy",
+          "shape": [
+            5183
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_5.npy",
+          "shape": [
+            5183
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_5.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_6.npy",
+          "shape": [
+            4158
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_6.npy",
+          "shape": [
+            4158
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_6.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_7.npy",
+          "shape": [
+            8745
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_7.npy",
+          "shape": [
+            8745
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_7.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_8.npy",
+          "shape": [
+            4899
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_8.npy",
+          "shape": [
+            4899
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_8.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_9.npy",
+          "shape": [
+            6698
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_9.npy",
+          "shape": [
+            6698
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_9.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_10.npy",
+          "shape": [
+            9545
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_10.npy",
+          "shape": [
+            9545
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_10.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block32_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "block64_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "partial_11.npy",
+          "shape": [
+            11135
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "ids_11.npy",
+          "shape": [
+            11135
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D0_11.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/bicycle/limited/history_arrays.npz",
+      "relative_path": "results/d6_dev/bicycle/limited/history_arrays.npz",
+      "bytes": 1377544,
+      "sha256": "10caddbed45115396b335867fc80033433ab8be2758f2fbda38a2f42bb93a1c5",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/bicycle/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_dev/bicycle/limited/per_gaussian_scores.npz",
+      "bytes": 1787940,
+      "sha256": "2a2bd94215d110624db4fe539f79a02721ad13ee9968bae3b70f634058b1cb8e",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            105013
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/bicycle/normal/history_arrays.npz",
+      "relative_path": "results/d6_dev/bicycle/normal/history_arrays.npz",
+      "bytes": 2298148,
+      "sha256": "6a34eb85539f0c51114a140c9bd4d5d27232daf21ec0b3a1a7f923368b4af8bd",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/bicycle/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_dev/bicycle/normal/per_gaussian_scores.npz",
+      "bytes": 2902332,
+      "sha256": "ff81c4314f13fbda79cf79bf09880c3552077efe02fb4f974fb0160c66bec5a9",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            175022
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/room/limited/history_arrays.npz",
+      "relative_path": "results/d6_dev/room/limited/history_arrays.npz",
+      "bytes": 2915229,
+      "sha256": "73b9309488ecbcf9d803f78b483875f4fd139890dc70fc7cbda794fcb471e3e0",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/room/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_dev/room/limited/per_gaussian_scores.npz",
+      "bytes": 3633389,
+      "sha256": "88076b073c44a1740e24e9000c77816ed26e68fa13fe8a98cea14b2c25237510",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            217925
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/room/normal/history_arrays.npz",
+      "relative_path": "results/d6_dev/room/normal/history_arrays.npz",
+      "bytes": 4852636,
+      "sha256": "47ca2029c14ed1ae363f174eb15acc8f93ee40958dbd81d193f5937ba4704e8b",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_dev/room/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_dev/room/normal/per_gaussian_scores.npz",
+      "bytes": 5839070,
+      "sha256": "9a3f240dc936e03e728c4520457124dce0ac3d882071b1fdcad129675b9e402c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_room_quick/history_arrays.npz",
+      "relative_path": "results/d6_room_quick/history_arrays.npz",
+      "bytes": 4852636,
+      "sha256": "47ca2029c14ed1ae363f174eb15acc8f93ee40958dbd81d193f5937ba4704e8b",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_room_quick/per_gaussian_scores.npz",
+      "relative_path": "results/d6_room_quick/per_gaussian_scores.npz",
+      "bytes": 3881258,
+      "sha256": "dcc82f0a6299540faddc2162946f927c72419e2fb9ed16a67a6e9ef4c66d146a",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            363209
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/counter/limited/history_arrays.npz",
+      "relative_path": "results/d6_test/counter/limited/history_arrays.npz",
+      "bytes": 4019732,
+      "sha256": "f6aa99465dee89c843e5bdf4db9b7b3cd53683e2536b13022e217d9d1c5e1d81",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/counter/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/counter/limited/per_gaussian_scores.npz",
+      "bytes": 5351418,
+      "sha256": "21e12a492782e635a9aba588816cee37809e440bc5239cae88dcf0662cc37e33",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            301401
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/counter/normal/history_arrays.npz",
+      "relative_path": "results/d6_test/counter/normal/history_arrays.npz",
+      "bytes": 6691650,
+      "sha256": "729824e25d085ea570a2a55d28106d5c0f6cc3d52bda1c74e17b60df5fdabb16",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/counter/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/counter/normal/per_gaussian_scores.npz",
+      "bytes": 8610102,
+      "sha256": "879c1dd8973e8c106194f470cb89bce40acf7bc347e3799c5e197fc0b3ca760e",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            502335
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/garden/limited/history_arrays.npz",
+      "relative_path": "results/d6_test/garden/limited/history_arrays.npz",
+      "bytes": 3626634,
+      "sha256": "d209463b640c37976eed82f00eb4d273ffec7f43ce0e1074fb6d93b6c4715956",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/garden/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/garden/limited/per_gaussian_scores.npz",
+      "bytes": 4853007,
+      "sha256": "462547fe88f33b10948c623065687f45b994d65d64f1301e67f693e4e2adf231",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            268507
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/garden/normal/history_arrays.npz",
+      "relative_path": "results/d6_test/garden/normal/history_arrays.npz",
+      "bytes": 6045446,
+      "sha256": "142bb216735c6701defa62c70c4fc6c2a08ebdad1581626343b23b959fee1bc3",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/garden/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/garden/normal/per_gaussian_scores.npz",
+      "bytes": 7955605,
+      "sha256": "410fa6863d1839fa9b0f180170472acb3923e2ff18455b9646ee62ea15120c58",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            447511
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/playroom/limited/history_arrays.npz",
+      "relative_path": "results/d6_test/playroom/limited/history_arrays.npz",
+      "bytes": 880482,
+      "sha256": "9b9956e2be1d93a7842e3532074c19b6fdb1bb940d1570499c1cf556c5bbbee2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/playroom/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/playroom/limited/per_gaussian_scores.npz",
+      "bytes": 1081067,
+      "sha256": "a14be68a3502c80d7ac2368f629b3efa68d1444fbac11f0b99827e3410b3854e",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            71594
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/playroom/normal/history_arrays.npz",
+      "relative_path": "results/d6_test/playroom/normal/history_arrays.npz",
+      "bytes": 1472703,
+      "sha256": "9c7d4c302c4dab245e8759d1f808187aa6dab8ed367eef3627c44a79944ae4e9",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/playroom/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/playroom/normal/per_gaussian_scores.npz",
+      "bytes": 1712970,
+      "sha256": "b95a7e9cf83b24b14cf207f4859d504adae7d30513ea9caa2d44a3a41bbffcc3",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            119324
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/truck/limited/history_arrays.npz",
+      "relative_path": "results/d6_test/truck/limited/history_arrays.npz",
+      "bytes": 3345649,
+      "sha256": "601ba82412bea0948eeb5ae6f14d7fa82f3437d0f6adcc81fcc1fbee3beae7c8",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/truck/limited/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/truck/limited/per_gaussian_scores.npz",
+      "bytes": 3963749,
+      "sha256": "fb7102484e3ace6d5d66dadb64760660f542cbbb61e8a36b6e3e001560189dc8",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            263213
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/truck/normal/history_arrays.npz",
+      "relative_path": "results/d6_test/truck/normal/history_arrays.npz",
+      "bytes": 5589886,
+      "sha256": "81ce8dac57a27458279a1080101b0c363204f3ee1c719d74065a4716eebd9611",
+      "published": false,
+      "arrays": [
+        {
+          "name": "count.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "mean.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "m2.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "left.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "nleft.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/d6_test/truck/normal/per_gaussian_scores.npz",
+      "relative_path": "results/d6_test/truck/normal/per_gaussian_scores.npz",
+      "bytes": 6462501,
+      "sha256": "2f97232693d062010604483d558e66e05f636da180db02efd4c0a3c70739c187",
+      "published": false,
+      "arrays": [
+        {
+          "name": "D4.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x4.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x2.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D3.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D6x8.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "D0.npy",
+          "shape": [
+            438688
+          ],
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/early_baselines/bicycle/checkpoint_latest.pt",
+      "relative_path": "results/early_baselines/bicycle/checkpoint_latest.pt",
+      "bytes": 47015621,
+      "sha256": "882dd4aaae8a35b2af3019fd2d34f2696326644bb9d3d78dc61f1441090f8745",
+      "published": false
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/early_baselines/bicycle/ckpt_1000.pt",
+      "relative_path": "results/early_baselines/bicycle/ckpt_1000.pt",
+      "bytes": 47015621,
+      "sha256": "882dd4aaae8a35b2af3019fd2d34f2696326644bb9d3d78dc61f1441090f8745",
+      "published": false
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/early_baselines/room/checkpoint_latest.pt",
+      "relative_path": "results/early_baselines/room/checkpoint_latest.pt",
+      "bytes": 97515589,
+      "sha256": "d79cc7f1ab74d986bbdb42eef9780c4cd14ef28a01c466bb7c619758e7c20a82",
+      "published": false
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/early_baselines/room/ckpt_1000.pt",
+      "relative_path": "results/early_baselines/room/ckpt_1000.pt",
+      "bytes": 97515589,
+      "sha256": "d79cc7f1ab74d986bbdb42eef9780c4cd14ef28a01c466bb7c619758e7c20a82",
+      "published": false
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_bicycle/cluster_labels.npz",
+      "relative_path": "results/projection_bicycle/cluster_labels.npz",
+      "bytes": 1268389,
+      "sha256": "93fca718e8b6df22a2ce2073a3a4cd64501a8063d83a800782483cb6bf23ae36",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            487592
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_bicycle/selection_ids.npz",
+      "relative_path": "results/projection_bicycle/selection_ids.npz",
+      "bytes": 2659010,
+      "sha256": "234a353008255d90fb70d1bb0cf049fe1df917fec0ece2ad79bd64ee1793cc8c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_0_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_0_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_0_ids.npy",
+          "shape": [
+            21984
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_1_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_1_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_ids.npy",
+          "shape": [
+            20406
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_2_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_2_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_ids.npy",
+          "shape": [
+            19695
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_3_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_3_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_ids.npy",
+          "shape": [
+            20395
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_4_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_4_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_ids.npy",
+          "shape": [
+            16915
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            4495
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_5_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_5_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_ids.npy",
+          "shape": [
+            9982
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            6529
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_6_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_6_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_ids.npy",
+          "shape": [
+            29333
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            5480
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_7_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_7_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_ids.npy",
+          "shape": [
+            15241
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            3789
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_8_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_8_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_ids.npy",
+          "shape": [
+            17280
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            2731
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_9_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_9_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_ids.npy",
+          "shape": [
+            26536
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            3232
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_10_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_10_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_ids.npy",
+          "shape": [
+            18856
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            4279
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            22
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            1260
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_11_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_11_ids.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_ids.npy",
+          "shape": [
+            20235
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            2795
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_matched/selected_ids.npz",
+      "relative_path": "results/projection_matched/selected_ids.npz",
+      "bytes": 6216309,
+      "sha256": "214cfc6a6f17890ae35ffc33541f81c151cca2002ca6f029a02ef8de438a6790",
+      "published": false,
+      "arrays": [
+        {
+          "name": "projection_room_0_uniform.npy",
+          "shape": [
+            20730
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_1_uniform.npy",
+          "shape": [
+            19594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_2_uniform.npy",
+          "shape": [
+            22456
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_3_uniform.npy",
+          "shape": [
+            293457
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_4_uniform.npy",
+          "shape": [
+            64491
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_5_uniform.npy",
+          "shape": [
+            170864
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_6_uniform.npy",
+          "shape": [
+            9940
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_7_uniform.npy",
+          "shape": [
+            10725
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_8_uniform.npy",
+          "shape": [
+            21350
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_9_uniform.npy",
+          "shape": [
+            7683
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_10_uniform.npy",
+          "shape": [
+            8521
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_11_uniform.npy",
+          "shape": [
+            12158
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_0_uniform.npy",
+          "shape": [
+            7308
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_1_uniform.npy",
+          "shape": [
+            8361
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_2_uniform.npy",
+          "shape": [
+            5842
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_3_uniform.npy",
+          "shape": [
+            20957
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_4_uniform.npy",
+          "shape": [
+            8663
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_5_uniform.npy",
+          "shape": [
+            5183
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_6_uniform.npy",
+          "shape": [
+            4158
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_7_uniform.npy",
+          "shape": [
+            8745
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_8_uniform.npy",
+          "shape": [
+            4899
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_9_uniform.npy",
+          "shape": [
+            6698
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_10_uniform.npy",
+          "shape": [
+            9545
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_room_L16_q0.05_11_uniform.npy",
+          "shape": [
+            11135
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_0.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_1.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_2.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_3.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_4.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_5.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_6.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_7.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_8.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_9.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_10.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "room_legacy_sqrt_11.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_0_uniform.npy",
+          "shape": [
+            2942
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_1_uniform.npy",
+          "shape": [
+            3419
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_2_uniform.npy",
+          "shape": [
+            55161
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_3_uniform.npy",
+          "shape": [
+            87736
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_4_uniform.npy",
+          "shape": [
+            4495
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_5_uniform.npy",
+          "shape": [
+            6529
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_6_uniform.npy",
+          "shape": [
+            5480
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_7_uniform.npy",
+          "shape": [
+            3789
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_8_uniform.npy",
+          "shape": [
+            2731
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_9_uniform.npy",
+          "shape": [
+            3232
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_10_uniform.npy",
+          "shape": [
+            4279
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "projection_bicycle_11_uniform.npy",
+          "shape": [
+            2795
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_0.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_1.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_2.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_3.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_4.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_5.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_6.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_7.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_8.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_9.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_10.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "bicycle_legacy_sqrt_11.npy",
+          "shape": [
+            24380
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room/cluster_labels.npz",
+      "relative_path": "results/projection_room/cluster_labels.npz",
+      "bytes": 2385987,
+      "sha256": "17afcfd3ff2fd1393a82f5b3d67790d3b736d0cfc77190c845e5a0fd63fa0a4c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room/selection_ids.npz",
+      "relative_path": "results/projection_room/selection_ids.npz",
+      "bytes": 6059053,
+      "sha256": "aa65a1495a603620ae40749842c35d85a57b248c4005a334b89553b9c01802c0",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_0_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_0_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_0_ids.npy",
+          "shape": [
+            46560
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            20730
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_1_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_1_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_ids.npy",
+          "shape": [
+            53380
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            19594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_2_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_2_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_ids.npy",
+          "shape": [
+            25269
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            22456
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_3_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_3_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_ids.npy",
+          "shape": [
+            64136
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            293457
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_4_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_4_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_ids.npy",
+          "shape": [
+            42960
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            64491
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_5_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_5_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_ids.npy",
+          "shape": [
+            20705
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            170864
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_6_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_6_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_ids.npy",
+          "shape": [
+            46298
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            9940
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_7_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_7_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_ids.npy",
+          "shape": [
+            21198
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            10725
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_8_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_8_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_ids.npy",
+          "shape": [
+            32953
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            21350
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_9_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_9_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_ids.npy",
+          "shape": [
+            28262
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            7683
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_10_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_10_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_ids.npy",
+          "shape": [
+            48200
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            8521
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            1981
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "A_11_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "B_11_ids.npy",
+          "shape": [
+            50594
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_ids.npy",
+          "shape": [
+            40320
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            12158
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L16_q0.05/cluster_labels.npz",
+      "relative_path": "results/projection_room_L16_q0.05/cluster_labels.npz",
+      "bytes": 2187553,
+      "sha256": "af55b689c060d743e09370b1cb584b403f7e54ac32ac58dfb5056311e23cbbc0",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L16_q0.05/selection_ids.npz",
+      "relative_path": "results/projection_room_L16_q0.05/selection_ids.npz",
+      "bytes": 258538,
+      "sha256": "9ea1a44ea9eebc41146d1ff4c994ee4f34c522f47e0779711356dac325aaba1b",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            7308
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            8361
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            5842
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            20957
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            8663
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            5183
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            4158
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            8745
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            4899
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            6698
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            9545
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            1233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            11135
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L32_q0.01/cluster_labels.npz",
+      "relative_path": "results/projection_room_L32_q0.01/cluster_labels.npz",
+      "bytes": 2385987,
+      "sha256": "17afcfd3ff2fd1393a82f5b3d67790d3b736d0cfc77190c845e5a0fd63fa0a4c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L32_q0.01/selection_ids.npz",
+      "relative_path": "results/projection_room_L32_q0.01/selection_ids.npz",
+      "bytes": 100764,
+      "sha256": "2d26d4793774cac5ed7236d42795ff1be25ade82ac80008140aea8a3d89116e9",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            8069
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            1087
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            6225
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            2414
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            926
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            4528
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            4835
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            996
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            1285
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            1038
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            1363
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            3
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            396
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            1184
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L32_q0.02/cluster_labels.npz",
+      "relative_path": "results/projection_room_L32_q0.02/cluster_labels.npz",
+      "bytes": 2385987,
+      "sha256": "17afcfd3ff2fd1393a82f5b3d67790d3b736d0cfc77190c845e5a0fd63fa0a4c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L32_q0.02/selection_ids.npz",
+      "relative_path": "results/projection_room_L32_q0.02/selection_ids.npz",
+      "bytes": 604012,
+      "sha256": "95a6ef11508374c6d83f532bdb36953e1c55dfacee0d1a3b2e7cc387a6312225",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            2596
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            4273
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            6916
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            2644
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            3904
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            100970
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            2340
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            193278
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            3250
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            3291
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            3125
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            6
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            792
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            19137
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L64_q0.05/cluster_labels.npz",
+      "relative_path": "results/projection_room_L64_q0.05/cluster_labels.npz",
+      "bytes": 2752735,
+      "sha256": "2b43c431227bb198104c22ef49a169d4c487f6a935615d6ce4caf6fc586b835a",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D.npy",
+          "shape": [
+            1011870
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L64_q0.05/selection_ids.npz",
+      "relative_path": "results/projection_room_L64_q0.05/selection_ids.npz",
+      "bytes": 1210443,
+      "sha256": "8943209777e24fcfb743398ae19f69383ab5d0d65792908ca64591f42d166589",
+      "published": false,
+      "arrays": [
+        {
+          "name": "C_0_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_0_ids.npy",
+          "shape": [
+            10456
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_1_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_1_ids.npy",
+          "shape": [
+            224672
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_2_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_2_ids.npy",
+          "shape": [
+            69413
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_3_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_3_ids.npy",
+          "shape": [
+            29348
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_4_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_4_ids.npy",
+          "shape": [
+            13755
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_5_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_5_ids.npy",
+          "shape": [
+            30595
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_6_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_6_ids.npy",
+          "shape": [
+            163233
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_7_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_7_ids.npy",
+          "shape": [
+            57159
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_8_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_8_ids.npy",
+          "shape": [
+            12703
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_9_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_9_ids.npy",
+          "shape": [
+            10898
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_10_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_10_ids.npy",
+          "shape": [
+            38834
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "C_11_clusters.npy",
+          "shape": [
+            14
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_clusters.npy",
+          "shape": [
+            3072
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "D_11_ids.npy",
+          "shape": [
+            16686
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle1100/G_ids.npz",
+      "relative_path": "results/reuse_bicycle1100/G_ids.npz",
+      "bytes": 15087,
+      "sha256": "295c666e5736c5f49ec8d7d481a804d94dcb011fc6796e8342889c303e28b86c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle1100/H_ids.npz",
+      "relative_path": "results/reuse_bicycle1100/H_ids.npz",
+      "bytes": 15087,
+      "sha256": "295c666e5736c5f49ec8d7d481a804d94dcb011fc6796e8342889c303e28b86c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle1100/L_ids.npz",
+      "relative_path": "results/reuse_bicycle1100/L_ids.npz",
+      "bytes": 15087,
+      "sha256": "295c666e5736c5f49ec8d7d481a804d94dcb011fc6796e8342889c303e28b86c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle1100/S_ids.npz",
+      "relative_path": "results/reuse_bicycle1100/S_ids.npz",
+      "bytes": 15087,
+      "sha256": "295c666e5736c5f49ec8d7d481a804d94dcb011fc6796e8342889c303e28b86c",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            1649
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle3100/G_ids.npz",
+      "relative_path": "results/reuse_bicycle3100/G_ids.npz",
+      "bytes": 41035,
+      "sha256": "291d3ea803e883d2e0f6e8e4a679f1d1c1cbcef052c59c954fadc1dd29bc7315",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle3100/H_ids.npz",
+      "relative_path": "results/reuse_bicycle3100/H_ids.npz",
+      "bytes": 41035,
+      "sha256": "291d3ea803e883d2e0f6e8e4a679f1d1c1cbcef052c59c954fadc1dd29bc7315",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle3100/L_ids.npz",
+      "relative_path": "results/reuse_bicycle3100/L_ids.npz",
+      "bytes": 41035,
+      "sha256": "291d3ea803e883d2e0f6e8e4a679f1d1c1cbcef052c59c954fadc1dd29bc7315",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_bicycle3100/S_ids.npz",
+      "relative_path": "results/reuse_bicycle3100/S_ids.npz",
+      "bytes": 41035,
+      "sha256": "291d3ea803e883d2e0f6e8e4a679f1d1c1cbcef052c59c954fadc1dd29bc7315",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            4376
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room1100/G_ids.npz",
+      "relative_path": "results/reuse_room1100/G_ids.npz",
+      "bytes": 31859,
+      "sha256": "069db9407f8c2491e0aca427ceb83453dad1402b9db199bf7205d18f2d098ad1",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room1100/H_ids.npz",
+      "relative_path": "results/reuse_room1100/H_ids.npz",
+      "bytes": 31859,
+      "sha256": "069db9407f8c2491e0aca427ceb83453dad1402b9db199bf7205d18f2d098ad1",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room1100/L_ids.npz",
+      "relative_path": "results/reuse_room1100/L_ids.npz",
+      "bytes": 31859,
+      "sha256": "069db9407f8c2491e0aca427ceb83453dad1402b9db199bf7205d18f2d098ad1",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room1100/S_ids.npz",
+      "relative_path": "results/reuse_room1100/S_ids.npz",
+      "bytes": 31859,
+      "sha256": "069db9407f8c2491e0aca427ceb83453dad1402b9db199bf7205d18f2d098ad1",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            3422
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room3100/G_ids.npz",
+      "relative_path": "results/reuse_room3100/G_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room3100/H_ids.npz",
+      "relative_path": "results/reuse_room3100/H_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room3100/L_ids.npz",
+      "relative_path": "results/reuse_room3100/L_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_room3100/S_ids.npz",
+      "relative_path": "results/reuse_room3100/S_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_smoke_room/G_ids.npz",
+      "relative_path": "results/reuse_smoke_room/G_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_smoke_room/H_ids.npz",
+      "relative_path": "results/reuse_smoke_room/H_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_smoke_room/L_ids.npz",
+      "relative_path": "results/reuse_smoke_room/L_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/reuse_smoke_room/S_ids.npz",
+      "relative_path": "results/reuse_smoke_room/S_ids.npz",
+      "bytes": 87723,
+      "sha256": "04586e0a6ec8d004230e90c2e272006d1636d1f8373965987ab4b32c3567d2b2",
+      "published": false,
+      "arrays": [
+        {
+          "name": "parents.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "low.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        },
+        {
+          "name": "safer.npy",
+          "shape": [
+            9080
+          ],
+          "dtype": "int64"
+        }
+      ]
+    }
+  ]
+}

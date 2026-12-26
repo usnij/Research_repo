@@ -1,0 +1,552 @@
+          저해상도 전체 화면으로 가우시안 증식 후보 수
+          추정하기
+          모진수 학생 실험 안내 · 2026년 12월 24일​
+          담당 연구는 가우시안 증식 후보 수 추정입니다. D6는 이번 문서에서 추가한 진단 방식입니다.
+
+             먼저 Room 기준 모델에서 가로와 세로를 각각 1/4로 줄여 주세요. 같은 시점 8개를
+             저해상도로 직접 렌더링하고, 전체 해상도에서 얻은 후보 수와 얼마나 차이가
+             나는지 확인합니다. 이때 추가로 드는 시간도 측정합니다. 1차 실험에서는
+             가우시안을 추가하거나 재배치 정책을 바꾸지 않습니다.
+
+
+          1. 확인할 질문과 비교 기준
+          기존 D1은 전체 화면에서 흩어진 픽셀을 골랐습니다. 각 픽셀의 구조 유사도 미분에 필요한 주변
+          픽셀까지 모으면서 계산 범위가 거의 전체 화면으로 커졌습니다. 가우시안 5%를 다시 검사하는
+          단계에서도 전체 화면을 다시 계산하는 경우가 많았습니다. 12월 21일 측정에서는 1회 검사가
+          전수 계산의 약 2배, 12월 24일 D1에서는 두 번 검사해 평균을 내면서 약 4배가 걸렸습니다.
+
+          D6의 변경점은 두 단계를 저해상도 전체 화면 계산 한 번으로 대체하는 것입니다. 원본 사진은
+          미리 축소해도 됩니다. 모델이 만든 영상은 처음부터 작은 격자에서 렌더링하세요. 원해상도로
+          렌더링한 뒤 줄이거나, 가우시안 5%를 원해상도로 다시 검사하면 이 가설을 검증할 수
+          없습니다.
+
+방법               1920×1080을 기준으로 한 예     원래 픽셀 수 대비 광선 비율 비교 목적
+
+D0               1920×1080                            100% 채점 기준과 전수 계산 시간
+
+D3               원래 격자에서 32×32 영역을                  약 6.25% 같은 수의 광선을 한정된 구역에
+                 선택                                         모은 경우
+
+D4               학습 기울기 99회 재사용                   추가 광선 0% 학습 이력만 썼을 때의 오차와
+                                                           기록 비용
+
+D6x2             960×540                               25% 해상도를 덜 줄였을 때의 정확도
+
+D6x4             480×270                              6.25% 주 실험. 화면 전체에 저해상도
+                                                            광선을 고르게 배치
+
+D6x8             240×135                             1.5625% 작은 가우시안이 누락되기
+                                                             시작하는지 확인
+
+D4+D6x4          D6x4 결과를 한 번만 사용                     6.25% 이력과 현재 관측의 결합 효과
+비율은 픽셀당 광선 하나를 쏠 때의 이론값입니다. 가로·세로가 나누어떨어지지 않으면
+반올림한 실제 크기로 계산합니다. 1/16은 전체 픽셀 수 기준입니다. 기준 영상은 학생 실험의
+D0 입력입니다. Room은 이미 원본 사진의 가로·세로를 1/2로, Bicycle은 1/4로 줄인 상태입니다.
+각 D0 입력에서 추가로 축소합니다. 모델 이름의 limited는 가우시안 수 상한이 다른 모델을
+의미합니다.
+
+
+2. 같은 조건에서 계산하는 법
+  1.​ 시작 상태를 맞춥니다. 3,000회 모델에서 기존 설정으로 100회 진행합니다. 재배치가
+      있는 첫 회를 제외한 99회로 D4를 계산합니다. 3,100회 상태를 고정하고 모든 진단에서
+      같은 학습 카메라 8개를 사용합니다.
+  2.​ 카메라와 사진을 함께 줄입니다. 시야와 카메라 위치는 그대로 유지합니다. 가로 픽셀
+      수가 W에서 W′가 되었을 때 새 픽셀 중심 u′에 해당하는 원래 좌표는 (u′ + 0.5) ×
+      W/W′ − 0.5입니다. 세로도 같은 방식으로 변환합니다. 실제 사진은 면적 평균으로
+      축소하고 가상 카메라는 저해상도 중심 광선을 새로 생성합니다.
+  3.​ 저해상도에서 위치 기울기를 계산합니다. 각 시점에서 0.8 × 색상 절대오차 평균 +
+      0.2 × (1 − SSIM)을 사용합니다. 기존 D0의 11×11 창을 해당 해상도에서
+      적용합니다. 모든 저해상도 픽셀을 쓰므로 p=1입니다. 기울기에 16을 곱하지 않습니다.
+  4.​ 같은 규칙으로 후보를 셉니다. 각 가우시안의 위치 기울기 크기에 카메라까지의 거리의
+      절반을 곱합니다. 시점별 값을 합산하고 기울기가 0이 아닌 시점 수로 나눕니다. 한 번도
+      관측되지 않으면 0점입니다. 처음에는 D0와 같은 기준값 0.0002 이상인 가우시안 수를
+      셉니다.
+  5.​ 추정값을 먼저 저장합니다. predictions.json에는 D0를 포함하지 않습니다. 저장한
+      다음에만 D0를 실행해 오차를 계산합니다. 저해상도 검사에 원해상도 모델 영상,
+      원해상도 기울기, 전수 후보 수를 넘기지 않습니다.
+
+작은 물체가 축소 과정에서 사라지거나 경계가 흐려질 수 있습니다. 저해상도 11×11 창은 원래
+영상에서 더 넓은 범위를 봅니다. 따라서 D6가 원해상도 기준과 평균적으로 일치한다고
+가정하지 않습니다. 오차의 부호도 남겨 주세요.
+
+
+3. 실행 순서
+기존 gaussian_control_lowmem/core와 runtime_tie_order_261224를 사용합니다.
+계산 코드는 이 문서 끝에 들어 있습니다. 아래 명령은 학생의 기존 리눅스 학습 환경에서
+실행합니다. 새 결과 폴더만 사용하며 기존 저장소에 코드를 덮어쓰지 않습니다.
+
+
+3.1 준비와 첫 실행
+이 문서를 내려받은 폴더에서 시작하세요. ROOT는 12월 24일 실험의 작업 디렉터리로
+수정합니다. JOBS 아래에 room/777/normal.job.json 등이 있는지 확인합니다. 본인이
+만든 신뢰할 수 있는 모델과 작업 설정만 사용하세요.
+             Shell‎
+             set -euo pipefail
+             ROOT="$HOME/mjs_261224"
+             CORE="$ROOT/gaussian_control_lowmem/core"
+             SRC="$ROOT/runtime_tie_order_261224"
+             JOBS="$ROOT/real_seed777_lowmem/diagnose"
+             OUT="$(mktemp -d "$HOME/d6_XXXXXXXX")"
+             MD="DIGLAB_MJS_D6_Low_Resolution_Experiment.md"
+             echo "$OUT"
+             python - "$MD" "$OUT/d6.py" <<'PY'
+             from pathlib import Path
+             import sys
+             s = Path(sys.argv[1]).read_text(encoding="utf-8")
+             fence = chr(96)*3
+             code = s.split(fence+"python\n",1)[1].split("\n"+fence,1)[0]
+             compile(code, "d6.py", "exec")
+             with Path(sys.argv[2]).open("x", encoding="utf-8") as f:
+                 f.write(code+"\n")
+             PY
+             test -f "$CORE/experiments.py"
+             test -f "$SRC/sparse_grt/training.py"
+             test -f "$JOBS/room/777/normal.job.json"
+             python "$OUT/d6.py" run --core "$CORE" --src "$SRC" \
+               --job "$JOBS/room/777/normal.job.json" --out "$OUT/pilot" \
+               --quick --pairs 1 --reps 1
+             cat "$OUT/pilot/scores.csv"
+
+            --quick은 D4, D6x4, 두 결과의 단순 평균, D3, D0를 확인합니다. 첫 실행은 연결
+            점검용입니다. 작업 설정이 없다면 기존 키트의 run.py check로 설정을 만들 수 있습니다.
+            이때 --repo, --data, --bases, --limited에 기존 자료의 경로를 주고 새 --out 경로를
+            JOBS로 사용하세요. 작업 파일 안의 모델과 데이터 경로가 현재 환경에서 유효해야 합니다.
+
+            먼저 확인할 세 가지
+
+               -​     summary.json에서 D6x4의 ray_ratio가 약 0.0625인지, shapes에 원래 크기와
+                      목표 크기가 제대로 기록되었는지 확인합니다.
+               -​     카메라 검증 실패, 11픽셀보다 작은 영상, 학습 이력 기록 전후의 위치 차이 초과는
+                      오류로 기록합니다. 전체 화면으로 바꿔 실행한 뒤 D6로 집계하지 마세요.
+               -​     같은 키트와 모델을 복원했다면 다음의 12월 24일 기록과 비교합니다. 값이 다르면 모델
+                      파일, 시점 번호, 시작 단계, 동일 깊이의 처리 순서부터 확인합니다. 아래 숫자를 추정
+                      함수의 입력으로 넣지 않습니다.
+
+3,100회 모델                             전수 후보 수 D0                         이력 기반 D4     D4의 절대 상대오차
+
+Room 기준                                        19,557                        18,378          6.03%
+
+Room 제한                                        18,744                        19,614          4.64%
+3,100회 모델                               전수 후보 수 D0                         이력 기반 D4     D4의 절대 상대오차
+
+Bicycle 기준                                      30,024                         31,692          5.56%
+
+Bicycle 제한                                      25,020                         28,518          13.98%
+
+
+             3.2 개발용 네 상태와 보정 계수
+             첫 실행을 통과하면 같은 셸에서 아래를 실행합니다. 네 상태에서 각각 세 해상도를 모두
+             비교합니다. 같은 모델을 여러 번 측정한 결과는 시간 변동 확인에 사용합니다.
+
+              Shell‎
+              for scene in room bicycle; do
+                for level in normal limited; do
+                   python "$OUT/d6.py" run --core "$CORE" --src "$SRC" \
+                     --job "$JOBS/$scene/777/$level.job.json" \
+                     --out "$OUT/dev/$scene/$level" --pairs 3 --reps 5
+                done
+              done
+              python "$OUT/d6.py" fit --dest "$OUT/calibration.json" \
+                "$OUT"/dev/{room,bicycle}/{normal,limited}/summary.json
+
+             장면마다 모델 크기가 달라서 전체 가우시안 중 후보가 차지하는 비율을 보정합니다. D4와
+             D6x4에 각각 같은 형태의 직선 보정을 적용합니다. D4 자체를 보정한 효과와 D6를 추가한
+             효과를 구분하기 위함입니다.
+
+                -​     원시 결합 mix_raw은 두 후보 수의 산술평균을 반올림합니다.
+                -​     보정은 방법별로 K₀/N ≈ a × (K방법/N) + b를 개발용 네 상태에서만 맞춥니다.
+                       예측 비율을 0~1로 제한하고 N을 곱해 반올림합니다.
+                -​     보정 결합 mix_cal은 D4_cal과 D6x4_cal의 산술평균을 반올림합니다. 가중치는
+                       일단 각각 0.5로 고정합니다.
+                -​     개발 자료가 두 장면뿐이므로 보정은 탐색용입니다. 개발 장면에서 오차가 작아졌다는
+                       이유로 채택하지 않습니다. 보정 전 결과도 반드시 남깁니다.
+
+
+             3.3 새로운 장면 검증
+             TEST_JOBS는 기존 검증용 작업 파일들이 있는 경로로 수정합니다. 기존 apply 작업 파일도
+             사용할 수 있습니다. 아래 실행기는 공통 100회와 진단만 실행합니다. 기존 apply의 증식
+             분기는 실행하지 않습니다.
+
+              Shell‎
+              TEST_JOBS="$ROOT/real_seed778_lowmem/apply"
+              for scene in counter garden truck playroom; do
+                for level in normal limited; do
+                  python "$OUT/d6.py" run --core "$CORE" --src "$SRC" \
+        --job "$TEST_JOBS/$scene/778/$level.job.json" \
+        --cal "$OUT/calibration.json" --out "$OUT/test/$scene/$level" \
+        --pairs 3 --reps 5
+    done
+  done
+
+ 검증 중에는 계수, 후보 기준값, 주 해상도, 결합 비율을 고정합니다. 특정 자료에 모델이 없거나
+ 카메라를 지원하지 못하면 해당 장면을 명시하고 가능한 상태의 결과부터 제출해 주세요.
+
+
+ 4. 미팅 제출물과 판단 기준
+ 먼저 개발용 네 상태의 결과를 한 표에 정리하세요. 주 비교는 D6x4와 D3의 동일 광선 수 비교,
+ D4와 결합 방법의 추가 비용 대비 오차 비교입니다. 기준과 제한 모델을 먼저 장면 안에서
+ 평균하고, 그다음 장면마다 같은 비중을 부여합니다.
+
+기록                                          계산법과 해석
+
+후보 수와 방향                                    K − K₀. 양수면 과대 추정, 음수면 과소 추정
+
+절대 상대오차                                     100 × abs(K − K₀) / K₀. K₀가 0이면 비워
+                                            두고 개수 차이와 100 × abs(K − K₀) / N을
+                                            보고
+
+시간비                                         각 방법의 진단 시간 중앙값을 같은 상태의 D0
+                                            시간 중앙값으로 나눈 값. 0.25면 4배 빠름
+
+추가 비용                                       D4는 기록을 켠 100회와 끈 100회의 시간
+                                            차이를 짝지어 중앙값으로 보고. 음수도
+                                            보존하며 비용 합산 때만 0으로 제한
+
+광선과 메모리                                     실제 요청 광선 수, D0 대비 비율, 최대 그래픽
+                                            메모리. 준비한 시점 수와 실제 렌더링 호출 수도
+                                            확인
+
+실패 사례                                       오차가 가장 큰 장면, 해상도를 낮출 때 오차
+                                            부호가 바뀐 장면, 후보 수가 급감한 장면을 각각
+                                            표시
+ scores.csv는 각 방법의 대표 후보 수와 시간입니다. 무작위로 영역을 고르는 D3의 오차는
+ summary.json의 trials에서 반복마다 abs_pct를 먼저 구해 평균하세요. 대표 후보 수로
+ 계산한 오차와 다를 수 있습니다. 시간 반복을 독립 장면 수로 세지 않습니다.
+
+ 다음 단계로 넘어갈 기준을 아래와 같이 제안합니다. 현재 수치들은 실험 전 판단 기준이며
+ 달성된 결과는 없습니다.
+      1.​ 비용 — D6x4의 검증 장면 평균 시간비가 0.25 이하인지 확인합니다. 초과하면 입력
+          생성·카메라 검증·기울기 계산 시간을 분리해 병목을 먼저 찾습니다. 반복 활용이 가능한
+          입력을 미리 만들 경우 최초 준비 비용과 이후 비용을 구분하세요.
+      2.​ 정확도 — D6x4의 평균 절대 상대오차가 5% 이하이고, 같은 광선 수의 D3보다 검증
+          4장면 중 3장면 이상에서 작은지 확인합니다. 보정 전후를 분리합니다. 장면별 최악값도
+          함께 보고합니다.
+      3.​ 결합 효과 — mix_cal이 D4_cal과 D6x4_cal 각각보다 평균 오차가 작고 4장면 중
+          3장면 이상에서 두 방법 모두를 이기는지 확인합니다. 개선이 작으면 더 싼 방법을
+          유지합니다.
+      4.​ 학습 적용 — 위 결과가 유망하면 다음 실험에서 검사 시간을 포함해 같은 시간 동안의
+          화질과 실제 가우시안 수를 비교합니다. 12월 24일 결과에서 후보 수의 10%를 추가하는
+          규칙의 이득이 일관되지 않았습니다. 이번 추정값을 곧바로 추가량에 넣지 마세요.
+
+
+  결과 파일
+파일                                담긴 내용
+
+predictions.json                  전수 채점 전에 고정한 추정값, D4 기록 비용,
+                                  저해상도별 측정값
+
+summary.json                      장면, 시작 상태, 시점 목록, 입력 모델 식별값,
+                                  반복별 시간·광선·메모리·오차
+
+scores.csv                        미팅용 방법별 후보 수, 개수 오차, 상대오차,
+                                  시간비
+
+calibration.json                  개발 자료에서만 구한 D4와 D6x4의 직선 보정
+                                  계수
+  미팅 때는 ① 해상도별 시간과 오차를 함께 표시한 그래프, ② D4 단독·D6 단독·결합 결과표, ③
+  가장 큰 오차의 원인 후보를 제출해 주세요. 성능이 좋지 않은 장면도 포함합니다.
+
+
+  5. 용어와 근거 자료
+용어                                의미
+
+가우시안 / 증식 후보                      장면을 구성하는 타원체 형태의 요소 / 정해진
+                                  기준으로 복제·분할을 검토할 요소
+
+N / K₀ / K                        전체 가우시안 수 / 같은 상태에서 전수 계산한
+                                  후보 수 / 방법별 추정 후보 수
+
+광선 / 픽셀 / 렌더링                     카메라에서 장면을 향하는 선 / 영상의 한 점 /
+                                  모델로부터 영상을 계산하는 과정
+용어                                       의미
+
+핀홀 카메라                                   하나의 투영 중심에서 각 픽셀을 향하는
+                                         광선으로 표현하는 카메라
+
+L1 / SSIM                                색상 절대오차 평균 / Structural Similarity Index
+                                         Measure, 주변 픽셀의 밝기·대비·구조 유사도
+
+기울기 / 위치 역전파                             위치를 바꿀 때 오차의 변화율 / 영상 오차에서
+                                         각 가우시안 위치까지 기울기를 구하는 계산
+
+초기값 번호 / 시점                              무작위 연산을 다시 실행하기 위한 숫자 / 한
+                                         카메라의 관측 위치와 방향
+
+보정 / 검증                                  개발 자료에서 일정한 오차를 줄이는 규칙을
+                                         결정하는 일 / 규칙을 고정하고 새 장면에
+                                         적용하는 일
+
+D1 / D3 / D4 / D6                        일부 가우시안 정밀 검사 / 원래 해상도의 영역
+                                         표집 / 학습 이력 재사용 / 저해상도 전체 화면
+                                         진단
+
+GPU / CUDA / OptiX                       그래픽 처리 장치 / 엔비디아 병렬 연산 환경 /
+                                         엔비디아 광선 추적 도구
+
+CSV / JSON / MiB                         쉼표로 열을 구분한 표 / 구조화된 텍스트 데이터
+                                         / 1,048,576바이트의 메모리 단위
+     -​     12월 21일 후보 수 추정 보고서 — 전 화면 재계산의 원인과 비용
+     -​     12월 24일 후보 수와 공동제어 보고서 및 상세결과표 — D0부터 D5까지의 측정 조건과
+            비교 수치
+     -​     12월 24일 실행 코드 보존본 — core/experiments.py의 Study, core/rays.py의
+            collect와 camera, core/probes.py의 D3·D4를 재사용
+
+
+  부록. 실행 코드
+  3.1의 명령이 아래 블록을 d6.py로 추출합니다. Python 3.10 이상과 기존 PyTorch·CUDA·OptiX
+  실험 환경을 사용합니다. 코드는 기존 학습기, 장면 사진, 저장된 모델을 필요로 합니다.
+
+  검증 범위 — 코드 문법, 모의 입력의 카메라 좌표·광선 수·집계·보정·결과 저장 순서를
+  확인했습니다. 실제 그래픽카드에서의 호환성, 시간, 정확도는 3.1부터 측정해야 합니다. 핀홀
+  격자로 확인되지 않는 카메라는 중단합니다. 이 구현은 원래 카메라 격자와 사진을 읽는
+  시간까지 포함합니다. 결합 시간은 D4와 D6x4의 추가 비용을 합한 값으로, 두 스칼라를
+  보정하는 시간과 파일 저장 시간은 제외합니다.
+Python‎
+"""D6 diagnostic for the 2026-12-24 Gaussian Control kit. Python 3.10+."""
+import argparse, csv, json, random, statistics, sys
+from pathlib import Path
+from types import SimpleNamespace
+import numpy as np
+
+def check(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+def target_size(h, w, d):
+    return max(1, round(h/d)), max(1, round(w/d))
+
+def metrics(k, k0, n):
+    delta = k - k0
+    return dict(error=delta, abs_error=abs(delta),
+                abs_pct=100*abs(delta)/k0 if k0 else None,
+                signed_pct=100*delta/k0 if k0 else None,
+                abs_pp_N=100*abs(delta)/n)
+
+def linear(x, y):
+    A = np.column_stack([x, np.ones(len(x))])
+    check(np.linalg.matrix_rank(A) == 2, "constant predictor")
+    return np.linalg.lstsq(A, y, rcond=None)[0].tolist()
+
+def predict(n, k4, k6, cal):
+    y = {"D4":k4, "D6x4":k6, "mix_raw":round((k4+k6)/2)}
+    if cal:
+        for label, k in [("D4",k4), ("D6x4",k6)]:
+             a,b = cal[label]
+             y[label+"_cal"] = round(n * min(1., max(0., a*k/n+b)))
+        y["mix_cal"] = round((y["D4_cal"]+y["D6x4_cal"])/2)
+    return y
+
+def fit(paths, dest):
+    rows = [json.loads(p.read_text()) for p in paths]
+    expected = {(s,l) for s in ("room","bicycle") for l in ("normal","limited")}
+    check(len(rows)==4 and {(r["scene"],r["level"]) for r in rows}==expected,
+          "need four development states")
+    check(all(r["seed"]==777 and r["start"]==3000 and r["tau"]==0.0002
+              and r["calibration"] is None for r in rows), "development only")
+    def fractions(label):
+        return [r["K"][label]/r["N"] for r in rows]
+    out = {x:linear(fractions(x), fractions("D0")) for x in ("D4","D6x4")}
+    with dest.open("x") as f:
+        json.dump(out, f, indent=2, allow_nan=False)
+
+class Low:
+    def __init__(self, session, d):
+        self.s, self.d = session, d
+        self.source = self.draws = self.calls = 0
+        self.shapes = []
+
+    def __getattr__(self, name):
+        return getattr(self.s, name)
+
+    def full(self, v):
+        import torch
+        import torch.nn.functional as F
+        from rays import camera
+        b, (h,w), center = self.s.full(v)
+        h,w = int(h),int(w)
+        H,W = target_size(h,w,self.d)
+        check(min(H,W)>=11, "too small for SSIM")
+        cam = camera(self.s, b, (h,w), center, v)
+        check(cam is not None, "unverified pinhole grid, stop instead of falling
+back")
+        R, focal, principal = cam
+        y,x =
+torch.meshgrid(torch.arange(H,device=focal.device,dtype=focal.dtype),
+
+torch.arange(W,device=focal.device,dtype=focal.dtype),
+                              indexing="ij")
+         uv = torch.stack(((x+.5)*(w/W)-.5, (y+.5)*(h/H)-.5), dim=-1)
+         xy = (uv-principal)/focal
+         d = torch.cat((xy,torch.ones_like(xy[...,:1])), -1) @ R.T
+         d = F.normalize(d,dim=-1).reshape(1,1,-1,3).contiguous()
+         image = b.rgb_gt.reshape(1,h,w,3).permute(0,3,1,2)
+         gt = F.interpolate(image, size=(H,W), mode="area")
+         gt = gt.permute(0,2,3,1).reshape(1,1,-1,3).contiguous()
+         if self.d == 1:
+             check(float((d-b.rays_dir).abs().max()) < 1e-5, "identity rays
+failed")
+             check(float((gt-b.rgb_gt).abs().max()) < 1e-6, "identity image
+failed")
+         self.source += h*w
+         self.shapes.append([h,w,H,W])
+         self.expected = H*W
+         low =
+self.s.b.Batch(rays_ori=center.reshape(1,1,1,3).expand_as(d).contiguous(),
+                              rays_dir=d, rgb_gt=gt, T_to_world=b.T_to_world,
+intrinsics=None)
+         return low,(H,W),center
+
+    def render(self, batch, step):
+        nr = batch.rays_dir.numel()//3
+        check(nr==self.expected, "unexpected ray count")
+        self.calls += 1
+        self.draws += nr
+        return self.s.render(batch,step)
+
+def run(args):
+    j = SimpleNamespace(**json.loads(args.job.read_text()))
+    check(not j.demo and j.task=="run" and j.phase in
+("diagnose","apply","check"),
+          "select a real diagnose/apply/check job")
+    check(args.reps>=1 and args.reps%2==1 and args.pairs>=1, "use odd reps and
+positive pairs")
+    if args.src:
+        j.src = str(args.src.resolve())
+    sys.path[:0] = [j.src, str(args.core.resolve())]
+    import torch
+    from sparse_grt import training
+    from common import sha
+    from experiments import Study
+    from probes import probe
+    from rays import collect, clock
+
+check(Path(training.__file__).resolve().is_relative_to(Path(j.src).resolve()),"src
+mismatch")
+    check(sha(Path(j.ckpt))==j.fingerprint, "checkpoint mismatch")
+    cal = json.loads(args.cal.read_text()) if args.cal else None
+    check(cal is None or j.scene not in ("room","bicycle"), "development scene in
+test")
+    out = args.out
+    out.mkdir(parents=True,exist_ok=False)
+    j.out = str(out.resolve())
+    st = Study(j)
+    s, a, views = st.s, st.a, st.views
+    check(len(set(views))==8 and st.period==100, "study settings changed")
+    st.prefix(False)
+    st.prefix(True)
+    pairs = []
+    anchor = None
+    for i in range(args.pairs):
+        parts = {u:st.prefix(u) for u in ([False,True] if i%2==0 else
+[True,False])}
+        t,stat,pos = parts[True]
+        t0,_,plain = parts[False]
+        if anchor is None:
+            anchor = pos
+        gap = max(float((pos-plain).abs().max()),float((pos-anchor).abs().max()))
+        check(gap<=1e-5 and stat["samples"]==99, "history mismatch")
+        pairs.append(dict(off=t0,on=t,delta=t-t0,gap=gap,K=int(stat["K"])))
+    check(len({r["K"] for r in pairs})==1, "D4 not reproducible")
+    # Last pair may have ended with recording disabled.
+    _,stat,pos = st.prefix(True)
+    check(float((pos-anchor).abs().max())<=1e-5 and stat["K"]==pairs[0]["K"],
+          "final prefix mismatch")
+    st.freeze_prefix()
+    n = int(st.n)
+    check(s.step==j.start+100 and s.model.num_gaussians==n,"state changed")
+    for v in views:
+        Low(s,1).full(v)
+    def measure(name, rep):
+        torch.cuda.reset_peak_memory_stats()
+        start = clock(s)
+        if name=="D3":
+            result = probe(s,a,views,"D3",st.key+9000+107*max(0,rep))
+            k,draws,ratio = int(result["K"]),result["rays"],result["ratio_rays"]
+            shapes = []
+        else:
+            model = s if name=="D0" else Low(s,int(name.split("x")[1]))
+            scores,info = collect(model,views,p=1.0,loss="ssim")
+            k = int((scores>=a.tau).sum())
+            draws,base,shapes = info["draws"],info["pixels"],[]
+            if model is not s:
+                check(model.calls==8 and model.draws==draws==base, "hidden pass or
+missing rays")
+                base,shapes = model.source,model.shapes
+            ratio = draws/base
+        seconds = clock(s)-start
+        return
+dict(method=name,rep=rep,K=k,rays=int(draws),ray_ratio=float(ratio),
+
+seconds=seconds,peak_MiB=torch.cuda.max_memory_allocated()/2**20,
+                    shapes=shapes)
+    labels = ["D6x4","D3"] if args.quick else ["D6x2","D6x4","D6x8","D3"]
+    rows = []
+    for name in labels:
+        measure(name,-1)
+    for r in range(args.reps):
+        order = labels.copy()
+        random.Random(4100+r).shuffle(order)
+        rows.extend(measure(m,r) for m in order)
+    def med(label,key):
+        return statistics.median(x[key] for x in rows if x["method"]==label)
+    k4 = int(stat["K"])
+    K = predict(n,k4,int(med("D6x4","K")),cal)
+    for name in labels:
+        K[name] = float(med(name,"K"))
+    def write(name, obj):
+        with (out/name).open("x") as f:
+            json.dump(obj,f,indent=2,allow_nan=False)
+
+write("predictions.json",dict(K=K,N=n,views=views,history=pairs,probes=rows,calibr
+ation=cal))
+    # Only now render the full-resolution grading reference.
+    measure("D0",-1)
+    rows.extend(measure("D0",r) for r in range(args.reps))
+    check(len({x["K"] for x in rows if x["method"]=="D0"})==1,"unstable
+reference")
+    k0 = K["D0"] = int(med("D0","K"))
+    ref_time = med("D0","seconds")
+    for x in rows:
+        x.update(metrics(x["K"],k0,n),cost_ratio=x["seconds"]/ref_time)
+    delta = statistics.median(x["delta"] for x in pairs)
+    times = {m:med(m,"seconds") for m in labels+["D0"]}
+    times["D4"] = max(0.,delta)
+    for name in K:
+        if name.startswith("mix"):
+            times[name] = times["D4"]+times["D6x4"]
+        elif name.endswith("_cal"):
+            times[name] = times[name[:-4]]
+
+write("summary.json",dict(scene=j.scene,level=j.level,start=j.start,seed=j.seed,
+          N=n,views=views,tau=a.tau,K=K,calibration=cal,overhead_signed_s=delta,
+          seconds=times,checkpoint=j.fingerprint,job=str(args.job),src=j.src,
+
+core=str(args.core.resolve()),gpu=torch.cuda.get_device_name(),trials=rows,
+
+pytorch=str(torch.__version__),pairs=pairs,script_sha=sha(Path(__file__))))
+    table = [dict(method=m,K=k,**metrics(k,k0,n),seconds=times[m],
+                  cost_ratio=times[m]/ref_time) for m,k in K.items()]
+    with (out/"scores.csv").open("x",newline="") as f:
+        w = csv.DictWriter(f,fieldnames=table[0].keys())
+        w.writeheader()
+        w.writerows(table)
+    print(j.scene,j.level,K,"D0 seconds",ref_time)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    sub=p.add_subparsers(dest="cmd",required=True)
+    r=sub.add_parser("run")
+    for arg in ("job","core","out","cal","src"):
+        r.add_argument("--"+arg,type=Path,required=arg in ("job","core","out"))
+    r.add_argument("--reps",type=int,default=5)
+    r.add_argument("--pairs",type=int,default=3)
+    r.add_argument("--quick",action="store_true")
+    f=sub.add_parser("fit")
+f.add_argument("--dest",type=Path,required=True)
+f.add_argument("summaries",nargs=4,type=Path)
+args=p.parse_args()
+if args.cmd=="fit":
+    fit(args.summaries,args.dest)
+else:
+    run(args)
+

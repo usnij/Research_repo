@@ -1,0 +1,2447 @@
+{
+  "completion": {
+    "status": "screening_and_diagnostics_complete; downstream_gated",
+    "d4_paths": 16,
+    "d4_pass": 0,
+    "d6_dev_states": 4,
+    "d6_test_states": 8,
+    "block_repeats_per_scene": 12,
+    "block_accuracy_target_pct": 2,
+    "block_accuracy_pass": false,
+    "bicycle_nominal_correctness_pass": false,
+    "bicycle_margin4_correctness_pass": true,
+    "local_window_ssim_optimized": false,
+    "downstream_1600_training": false,
+    "controls_scope": "frozen-model only",
+    "integrity_checks": [
+      {
+        "check": "D4 room 3100 identical entry/plan/children and 1000 steps",
+        "pass_": true
+      },
+      {
+        "check": "D4 room 1100 identical entry/plan/children and 1000 steps",
+        "pass_": true
+      },
+      {
+        "check": "D4 bicycle 3100 identical entry/plan/children and 1000 steps",
+        "pass_": true
+      },
+      {
+        "check": "D4 bicycle 1100 identical entry/plan/children and 1000 steps",
+        "pass_": true
+      },
+      {
+        "check": "room controls reproduce block and reference scores in all 12 repeats",
+        "pass_": true
+      },
+      {
+        "check": "bicycle controls reproduce block and reference scores in all 12 repeats",
+        "pass_": true
+      }
+    ]
+  },
+  "d6": {
+    "complete_states": 12,
+    "D6x4_mean_error_pct": 27.74954674535951,
+    "D6x4_mean_time_ratio": 0.12314191479979406,
+    "D6x4_wins_over_D3": 2,
+    "mix_cal_mean_error_pct": 22.108980793741406,
+    "mix_cal_double_wins": 0,
+    "cost_pass": true,
+    "accuracy_pass": false,
+    "mix_pass": false,
+    "worst_D6x4_state": {
+      "split": "test",
+      "scene": "garden",
+      "level": "normal",
+      "method": "D6x4",
+      "N": 447511,
+      "K0": 45890,
+      "K": 68274.0,
+      "signed_error": 22384.0,
+      "abs_pct": 48.77751144040096,
+      "seconds": 0.11820872698444873,
+      "time_ratio": 0.13748091812025992,
+      "ray_ratio": 0.06245181187355436,
+      "peak_MiB": 803.72900390625,
+      "D4_signed_overhead_s": 0.013237357954494655
+    },
+    "scene_means": [
+      {
+        "scene": "counter",
+        "method": "D4",
+        "mean_abs_pct": 23.5955625962052,
+        "mean_time_ratio": 0.007217517542556149
+      },
+      {
+        "scene": "counter",
+        "method": "D6x4",
+        "mean_abs_pct": 21.885555615287345,
+        "mean_time_ratio": 0.10871199188126845
+      },
+      {
+        "scene": "counter",
+        "method": "D3",
+        "mean_abs_pct": 49.36551774704277,
+        "mean_time_ratio": 0.0725250145267625
+      },
+      {
+        "scene": "counter",
+        "method": "D4_cal",
+        "mean_abs_pct": 25.511390356382634,
+        "mean_time_ratio": 0.007217517542556149
+      },
+      {
+        "scene": "counter",
+        "method": "D6x4_cal",
+        "mean_abs_pct": 2.4430753669564447,
+        "mean_time_ratio": 0.10871199188126845
+      },
+      {
+        "scene": "counter",
+        "method": "mix_raw",
+        "mean_abs_pct": 22.739489998664506,
+        "mean_time_ratio": 0.11592950942382461
+      },
+      {
+        "scene": "counter",
+        "method": "mix_cal",
+        "mean_abs_pct": 11.536352220885359,
+        "mean_time_ratio": 0.11592950942382461
+      },
+      {
+        "scene": "garden",
+        "method": "D4",
+        "mean_abs_pct": 53.72048222405204,
+        "mean_time_ratio": 0.018779929151916643
+      },
+      {
+        "scene": "garden",
+        "method": "D6x4",
+        "mean_abs_pct": 44.89073848086821,
+        "mean_time_ratio": 0.13480230568065116
+      },
+      {
+        "scene": "garden",
+        "method": "D3",
+        "mean_abs_pct": 14.064596369684885,
+        "mean_time_ratio": 0.0973941067202048
+      },
+      {
+        "scene": "garden",
+        "method": "D4_cal",
+        "mean_abs_pct": 39.67449997052364,
+        "mean_time_ratio": 0.018779929151916643
+      },
+      {
+        "scene": "garden",
+        "method": "D6x4_cal",
+        "mean_abs_pct": 9.797266594167876,
+        "mean_time_ratio": 0.13480230568065116
+      },
+      {
+        "scene": "garden",
+        "method": "mix_raw",
+        "mean_abs_pct": 49.30615513345816,
+        "mean_time_ratio": 0.15358223483256778
+      },
+      {
+        "scene": "garden",
+        "method": "mix_cal",
+        "mean_abs_pct": 24.734744860429238,
+        "mean_time_ratio": 0.15358223483256778
+      },
+      {
+        "scene": "truck",
+        "method": "D4",
+        "mean_abs_pct": 64.7136039222545,
+        "mean_time_ratio": 0.013524796764781327
+      },
+      {
+        "scene": "truck",
+        "method": "D6x4",
+        "mean_abs_pct": 33.2978538227156,
+        "mean_time_ratio": 0.14895150952685554
+      },
+      {
+        "scene": "truck",
+        "method": "D3",
+        "mean_abs_pct": 9.41072756404395,
+        "mean_time_ratio": 0.1099119020809256
+      },
+      {
+        "scene": "truck",
+        "method": "D4_cal",
+        "mean_abs_pct": 55.490876148886855,
+        "mean_time_ratio": 0.013524796764781327
+      },
+      {
+        "scene": "truck",
+        "method": "D6x4_cal",
+        "mean_abs_pct": 3.9587808221836696,
+        "mean_time_ratio": 0.14895150952685554
+      },
+      {
+        "scene": "truck",
+        "method": "mix_raw",
+        "mean_abs_pct": 49.00572887248506,
+        "mean_time_ratio": 0.16247630629163684
+      },
+      {
+        "scene": "truck",
+        "method": "mix_cal",
+        "mean_abs_pct": 29.7239148430253,
+        "mean_time_ratio": 0.16247630629163684
+      },
+      {
+        "scene": "playroom",
+        "method": "D4",
+        "mean_abs_pct": 24.917385362740447,
+        "mean_time_ratio": 0.008274867798014722
+      },
+      {
+        "scene": "playroom",
+        "method": "D6x4",
+        "mean_abs_pct": 10.924039062566877,
+        "mean_time_ratio": 0.10010185211040108
+      },
+      {
+        "scene": "playroom",
+        "method": "D3",
+        "mean_abs_pct": 42.7282360991192,
+        "mean_time_ratio": 0.07801178551294932
+      },
+      {
+        "scene": "playroom",
+        "method": "D4_cal",
+        "mean_abs_pct": 28.984618637515837,
+        "mean_time_ratio": 0.008274867798014722
+      },
+      {
+        "scene": "playroom",
+        "method": "D6x4_cal",
+        "mean_abs_pct": 15.893626814086154,
+        "mean_time_ratio": 0.10010185211040108
+      },
+      {
+        "scene": "playroom",
+        "method": "mix_raw",
+        "mean_abs_pct": 6.9984616749115105,
+        "mean_time_ratio": 0.1083767199084158
+      },
+      {
+        "scene": "playroom",
+        "method": "mix_cal",
+        "mean_abs_pct": 22.440911250625724,
+        "mean_time_ratio": 0.1083767199084158
+      }
+    ]
+  },
+  "calibration": {
+    "D4": [
+      0.8458784617818795,
+      0.011961255695960946
+    ],
+    "D6x4": [
+      0.7308848736394913,
+      0.004833933064785418
+    ]
+  },
+  "matched_geometry": {
+    "summary": [
+      {
+        "scene": "bicycle",
+        "source": "legacy_sqrt",
+        "repeats": 12,
+        "median_actual_rate": 0.05000082035800423,
+        "median_comparator_C2": 1.0,
+        "median_cluster_or_OBB_C2": 0.9984595879875768
+      },
+      {
+        "scene": "bicycle",
+        "source": "projection_bicycle",
+        "repeats": 12,
+        "median_actual_rate": 0.008273310472690282,
+        "median_comparator_C2": 0.7775315224810044,
+        "median_cluster_or_OBB_C2": 0.11584554795665677
+      },
+      {
+        "scene": "room",
+        "source": "legacy_sqrt",
+        "repeats": 12,
+        "median_actual_rate": 0.050000494134622035,
+        "median_comparator_C2": 1.0,
+        "median_cluster_or_OBB_C2": 1.0
+      },
+      {
+        "scene": "room",
+        "source": "projection_room",
+        "repeats": 12,
+        "median_actual_rate": 0.019925484498996907,
+        "median_comparator_C2": 0.998889037388486,
+        "median_cluster_or_OBB_C2": 0.36294647332019114
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L16_q0.05",
+        "repeats": 12,
+        "median_actual_rate": 0.007742595392688784,
+        "median_comparator_C2": 0.9560833324052108,
+        "median_cluster_or_OBB_C2": 0.08912980628227546
+      }
+    ],
+    "script_sha": "80f77c4c2518506731679d60d6c3a4bf9457447dbbf8d39134a13bcaed8c79b2",
+    "renderer_calls": 0,
+    "notes": [
+      "Matched control samples individual Gaussians with exactly each realized cluster sample size. This is geometry-only, not a new inference design.",
+      "Legacy sqrt columns comparator/cluster mean old-sphere/new-OBB on exactly preserved IDs.",
+      "Nominal margin2 used. Bicycle numerical-guard issue remains reported separately."
+    ]
+  },
+  "oracle_posthoc": {
+    "summary": [
+      {
+        "scene": "bicycle",
+        "source": "projection_bicycle",
+        "B": 32,
+        "mean_abs_pct": 60.52763759758192,
+        "p95_abs_pct": 131.3616391781548,
+        "min_hat": 31318.0,
+        "max_hat": 170304.74285714288
+      },
+      {
+        "scene": "bicycle",
+        "source": "projection_bicycle",
+        "B": 64,
+        "mean_abs_pct": 66.30944047102305,
+        "p95_abs_pct": 133.8709449002774,
+        "min_hat": 26424.0,
+        "max_hat": 170398.9365079365
+      },
+      {
+        "scene": "room",
+        "source": "projection_room",
+        "B": 32,
+        "mean_abs_pct": 138.9413244059086,
+        "p95_abs_pct": 362.6505612117456,
+        "min_hat": -111433.54265522462,
+        "max_hat": 45223.98233215548
+      },
+      {
+        "scene": "room",
+        "source": "projection_room",
+        "B": 64,
+        "mean_abs_pct": 111.72199073186563,
+        "p95_abs_pct": 217.10942205384606,
+        "min_hat": -40429.078243311465,
+        "max_hat": 50047.840989399294
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L16_q0.05",
+        "B": 32,
+        "mean_abs_pct": 102.53223348408824,
+        "p95_abs_pct": 116.54910337290744,
+        "min_hat": 33825.19545823195,
+        "max_hat": 45084.0
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L16_q0.05",
+        "B": 64,
+        "mean_abs_pct": 94.40522109246344,
+        "p95_abs_pct": 127.17574884506482,
+        "min_hat": 31219.588807785887,
+        "max_hat": 48788.0
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L32_q0.01",
+        "B": 32,
+        "mean_abs_pct": 106.19232536983766,
+        "p95_abs_pct": 117.51353633699269,
+        "min_hat": 38352.0,
+        "max_hat": 45084.0
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L32_q0.01",
+        "B": 64,
+        "mean_abs_pct": 97.22067302602296,
+        "p95_abs_pct": 126.67881437192446,
+        "min_hat": 34793.0,
+        "max_hat": 48687.96212121212
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L32_q0.02",
+        "B": 32,
+        "mean_abs_pct": 236.19487433070958,
+        "p95_abs_pct": 852.3961414477583,
+        "min_hat": -330817.3068181818,
+        "max_hat": 44983.96212121212
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L32_q0.02",
+        "B": 64,
+        "mean_abs_pct": 226.70148312643093,
+        "p95_abs_pct": 839.1612937155558,
+        "min_hat": -320308.3787878788,
+        "max_hat": 48737.981060606064
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L64_q0.05",
+        "B": 32,
+        "mean_abs_pct": 123.82899818687598,
+        "p95_abs_pct": 258.98198901686123,
+        "min_hat": -65301.25260416667,
+        "max_hat": 45024.0009765625
+      },
+      {
+        "scene": "room",
+        "source": "projection_room_L64_q0.05",
+        "B": 64,
+        "mean_abs_pct": 141.7420577293381,
+        "p95_abs_pct": 446.5416770802283,
+        "min_hat": -132499.2294921875,
+        "max_hat": 43233.0
+      }
+    ],
+    "renderer_calls": 0,
+    "notes": [
+      "Post-hoc exact labels from saved full reference, not a prediction-before-reference experiment.",
+      "Checks count accuracy for reduced inspection fractions without claiming their partial rendering is correct or fast.",
+      "No clamping or rounding of estimates. No settings selected from this analysis."
+    ]
+  },
+  "block_room_m2_audit": {
+    "scene": "room",
+    "margin": 2,
+    "protocol_deviation": null,
+    "projection_source": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L16_q0.05",
+    "summary": [
+      {
+        "B": 32,
+        "repeats": 12,
+        "mean_abs_pct": 102.53223348408824,
+        "p95_abs_pct": 116.54910337290744,
+        "mean_signed_error": 20640.763922681803,
+        "mean_raw_abs_pct": 106.27514778202772,
+        "median_cost_ratio": 0.24414449383977854,
+        "mean_F1": 0.27386038117000316,
+        "max_gap": 7.530778134423599e-08,
+        "mismatches": 0
+      },
+      {
+        "B": 64,
+        "repeats": 12,
+        "mean_abs_pct": 94.40522109246344,
+        "p95_abs_pct": 127.17574884506482,
+        "mean_signed_error": 19004.715058123817,
+        "mean_raw_abs_pct": 97.30349543821303,
+        "median_cost_ratio": 0.24609852024683887,
+        "mean_F1": 0.23722120113258158,
+        "max_gap": 7.530778134423599e-08,
+        "mismatches": 0
+      }
+    ],
+    "geometry_prep_seconds": 11.032109257066622,
+    "geometry_cache": "fixed model transforms and clusters cached once; not a training-time speed claim",
+    "implementation": "correctness prototype: full-image buffer and full SSIM convolution included in partial timing",
+    "manifest": {
+      "scene": "room",
+      "N": 1011870,
+      "dataset_source": "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224/sparse_grt_backend/datasets/dataset_colmap.py",
+      "dataset_sha": "2bed7486f16d3ae68d3e14c4eaf0f3c10639e6cdaae6d3be7d7604200b9a83bf",
+      "command": [
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/runtime/block_audit.py",
+        "--root",
+        "/home/jinsu/Documents/Github/논문",
+        "--src",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224",
+        "--core",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/gaussian_control_lowmem/core",
+        "--job",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/diagnose_tie_order_261224/room/777/normal.job.json",
+        "--out",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_room_m2_audit",
+        "--scene",
+        "room",
+        "--margin",
+        "2",
+        "--projection",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_room_L16_q0.05"
+      ],
+      "script_sha": "603ddd199fdf570ac8ea19bbc5f83feef2266f23500bb1f388b13f5fbe642d16",
+      "checkpoint": "/home/jinsu/Documents/Github/논문/1217/room_ab_261217/training/ckpt_7000.pt",
+      "sha": "9ee1ee44918c91aac8f01a5cd0604ecdd65488fb11f7de6d5718600e70b8a2d5",
+      "source_manifest": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_runs/room/cost/manifest.json",
+      "views": [
+        134,
+        11,
+        101,
+        228,
+        14,
+        135,
+        162,
+        12
+      ],
+      "images": [
+        {
+          "view": 134,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4821.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9489960670471191,
+              0.26549598574638367,
+              0.17005395889282227
+            ],
+            [
+              -0.26271581649780273,
+              0.9640820026397705,
+              -0.03906773030757904
+            ],
+            [
+              -0.17431828379631042,
+              -0.007600738666951656,
+              0.9846600294113159
+            ]
+          ],
+          "center": [
+            0.4536779522895813,
+            2.051783323287964,
+            -4.95919942855835
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 11,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4680.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9949588179588318,
+              0.07389874756336212,
+              -0.06779372692108154
+            ],
+            [
+              -0.07174964994192123,
+              0.9968562722206116,
+              0.03360915184020996
+            ],
+            [
+              0.07006427645683289,
+              -0.02857554331421852,
+              0.9971330761909485
+            ]
+          ],
+          "center": [
+            0.48541855812072754,
+            2.17785382270813,
+            -4.134755611419678
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 101,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4783.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              -0.9148551225662231,
+              -0.19321392476558685,
+              0.3545539081096649
+            ],
+            [
+              0.16325877606868744,
+              0.626107931137085,
+              0.762453556060791
+            ],
+            [
+              -0.36930567026138306,
+              0.755418598651886,
+              -0.5412541627883911
+            ]
+          ],
+          "center": [
+            0.4750814437866211,
+            -1.8524415493011475,
+            4.000385284423828
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 228,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4928.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              -0.8409069776535034,
+              -0.38594815135002136,
+              0.3793671131134033
+            ],
+            [
+              0.2085610330104828,
+              0.4157384932041168,
+              0.8852478265762329
+            ],
+            [
+              -0.4993772804737091,
+              0.8235323429107666,
+              -0.26910367608070374
+            ]
+          ],
+          "center": [
+            -0.3530002236366272,
+            -1.0209994316101074,
+            3.1107592582702637
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 14,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4684.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9437125325202942,
+              0.16197875142097473,
+              -0.2883914113044739
+            ],
+            [
+              -0.173116534948349,
+              0.9848106503486633,
+              -0.013363183476030827
+            ],
+            [
+              0.28184640407562256,
+              0.06253632158041,
+              0.9574193954467773
+            ]
+          ],
+          "center": [
+            1.4528968334197998,
+            2.173124074935913,
+            -4.358982086181641
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 135,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4822.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9592121839523315,
+              0.2331199198961258,
+              0.1598968505859375
+            ],
+            [
+              -0.23151704668998718,
+              0.9724030494689941,
+              -0.028846995905041695
+            ],
+            [
+              -0.16220900416374207,
+              -0.009348456747829914,
+              0.9867120981216431
+            ]
+          ],
+          "center": [
+            0.5524798631668091,
+            2.1761233806610107,
+            -5.028960704803467
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 162,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4853.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.8495042324066162,
+              -0.11647035926580429,
+              0.5145650506019592
+            ],
+            [
+              0.2378985732793808,
+              0.955106794834137,
+              -0.1765650510787964
+            ],
+            [
+              -0.4708999991416931,
+              0.27240705490112305,
+              0.8390754461288452
+            ]
+          ],
+          "center": [
+            -1.039495825767517,
+            2.408820629119873,
+            -4.520024299621582
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 12,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4681.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9873211979866028,
+              0.09292762726545334,
+              -0.12869101762771606
+            ],
+            [
+              -0.0919373631477356,
+              0.9956715106964111,
+              0.013627140782773495
+            ],
+            [
+              0.1294003129005432,
+              -0.0016228536842390895,
+              0.9915910959243774
+            ]
+          ],
+          "center": [
+            0.6987199187278748,
+            2.1659955978393555,
+            -4.172210693359375
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        }
+      ],
+      "degree": 4.0,
+      "min_response": 0.0113,
+      "density_clamping": true,
+      "margin": 2,
+      "halo": 10,
+      "tile": 1,
+      "near_rule": "0.5*1e-9*minimum_camera_ray_z; ray distance lower bound from referenceOptix.cu",
+      "bounds_padding": 1.001,
+      "renderer_calls": 0,
+      "training_updates": 0
+    },
+    "script_sha": "d234fdc94e7154385a82da64cb511f938cff7c3a373d2520592e81383cbff8f5",
+    "complete_requested_repeats": true,
+    "correctness_pass": true,
+    "training_updates": 0
+  },
+  "block_bicycle_audit": {
+    "summary": [
+      {
+        "B": 32,
+        "repeats": 4,
+        "mean_abs_pct": 91.39474413321143,
+        "p95_abs_pct": 168.99671681489485,
+        "mean_signed_error": 26872.00833333334,
+        "mean_raw_abs_pct": 44.530379852048874,
+        "median_cost_ratio": 0.8555496766291337,
+        "mean_F1": 0.2747111628293575,
+        "max_gap": 3.326044861751143e-06,
+        "mismatches": 0
+      },
+      {
+        "B": 64,
+        "repeats": 4,
+        "mean_abs_pct": 95.03726088556942,
+        "p95_abs_pct": 169.79495285327718,
+        "mean_signed_error": 26061.663492063497,
+        "mean_raw_abs_pct": 49.127670185354496,
+        "median_cost_ratio": 0.8528936812104899,
+        "mean_F1": 0.238571191089685,
+        "max_gap": 3.326044861751143e-06,
+        "mismatches": 0
+      }
+    ],
+    "geometry_prep_seconds": 6.5139239999698475,
+    "geometry_cache": "fixed model transforms and clusters cached once; not a training-time speed claim",
+    "implementation": "correctness prototype: full-image buffer and full SSIM convolution included in partial timing",
+    "manifest": {
+      "scene": "bicycle",
+      "N": 487592,
+      "dataset_source": "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224/sparse_grt_backend/datasets/dataset_colmap.py",
+      "dataset_sha": "2bed7486f16d3ae68d3e14c4eaf0f3c10639e6cdaae6d3be7d7604200b9a83bf",
+      "command": [
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/runtime/block_audit.py",
+        "--root",
+        "/home/jinsu/Documents/Github/논문",
+        "--src",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224",
+        "--core",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/gaussian_control_lowmem/core",
+        "--job",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/diagnose_tie_order_261224/bicycle/777/normal.job.json",
+        "--out",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_bicycle_audit"
+      ],
+      "script_sha": "603ddd199fdf570ac8ea19bbc5f83feef2266f23500bb1f388b13f5fbe642d16",
+      "checkpoint": "/home/jinsu/Documents/Github/논문/1217/bicycle_261217/training/ckpt_7000.pt",
+      "sha": "941ad21b7f53ea2daccb55c436948fbe40956f77cea9f168e1d9da41ac40ac02",
+      "source_manifest": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_runs/bicycle/cost/manifest.json",
+      "views": [
+        82,
+        7,
+        61,
+        140,
+        8,
+        83,
+        100,
+        168
+      ],
+      "images": [
+        {
+          "view": 82,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8774.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.907473087310791,
+              -0.1358175277709961,
+              0.3975503146648407
+            ],
+            [
+              0.11660194396972656,
+              0.9905477166175842,
+              0.07224399596452713
+            ],
+            [
+              -0.40360456705093384,
+              -0.019204339012503624,
+              0.9147319197654724
+            ]
+          ],
+          "center": [
+            -0.9576187133789062,
+            0.7846914529800415,
+            -3.2503514289855957
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 7,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8688.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.3302385210990906,
+              0.39066842198371887,
+              0.859255850315094
+            ],
+            [
+              0.22031031548976898,
+              0.9170861840248108,
+              -0.332289457321167
+            ],
+            [
+              -0.9178267121315002,
+              0.07956814765930176,
+              -0.3889254927635193
+            ]
+          ],
+          "center": [
+            -3.246016502380371,
+            0.6481257677078247,
+            2.1483166217803955
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 61,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8750.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.8619096279144287,
+              0.17839451134204865,
+              -0.4746442437171936
+            ],
+            [
+              -0.078951396048069,
+              0.877436101436615,
+              0.4731517434120178
+            ],
+            [
+              0.5008776783943176,
+              0.44528788328170776,
+              -0.7421861290931702
+            ]
+          ],
+          "center": [
+            1.9180713891983032,
+            -0.7255063652992249,
+            3.5043458938598633
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 140,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8841.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5501412749290466,
+              0.1438225656747818,
+              -0.8225932121276855
+            ],
+            [
+              -0.17488081753253937,
+              0.9433717131614685,
+              0.2818979024887085
+            ],
+            [
+              0.8165544867515564,
+              0.29893943667411804,
+              -0.493835985660553
+            ]
+          ],
+          "center": [
+            3.032846689224243,
+            -1.2217161655426025,
+            1.7203984260559082
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 8,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8689.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5592310428619385,
+              0.01133861392736435,
+              0.8289343118667603
+            ],
+            [
+              0.19088302552700043,
+              0.9748007655143738,
+              0.11544319242238998
+            ],
+            [
+              -0.8067368268966675,
+              0.22278888523578644,
+              -0.5473031997680664
+            ]
+          ],
+          "center": [
+            -2.6441359519958496,
+            0.2754177451133728,
+            2.8557679653167725
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 83,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8775.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.9127824902534485,
+              0.09895401448011398,
+              0.3962779641151428
+            ],
+            [
+              0.08199150860309601,
+              0.9060683250427246,
+              -0.4151114523410797
+            ],
+            [
+              -0.40013185143470764,
+              0.41139787435531616,
+              0.81892991065979
+            ]
+          ],
+          "center": [
+            -1.0720125436782837,
+            1.579299807548523,
+            -3.408637523651123
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 100,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8795.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.9993915557861328,
+              0.015229250304400921,
+              0.031378161162137985
+            ],
+            [
+              0.02359500341117382,
+              0.9577407240867615,
+              0.2866635024547577
+            ],
+            [
+              -0.02568647265434265,
+              0.2872294485569,
+              -0.9575173258781433
+            ]
+          ],
+          "center": [
+            0.15907563269138336,
+            -0.7652809619903564,
+            3.6174070835113525
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 168,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8873.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.6037551760673523,
+              -0.5137767195701599,
+              0.609518826007843
+            ],
+            [
+              0.23819024860858917,
+              0.8459417223930359,
+              0.4771248400211334
+            ],
+            [
+              -0.7607529163360596,
+              -0.14288516342639923,
+              0.6331183314323425
+            ]
+          ],
+          "center": [
+            -1.3616364002227783,
+            -0.7419484257698059,
+            -1.5573683977127075
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        }
+      ],
+      "degree": 4.0,
+      "min_response": 0.0113,
+      "density_clamping": true,
+      "margin": 2,
+      "halo": 10,
+      "tile": 1,
+      "near_rule": "0.5*1e-9*minimum_camera_ray_z; ray distance lower bound from referenceOptix.cu",
+      "bounds_padding": 1.001,
+      "renderer_calls": 0,
+      "training_updates": 0
+    },
+    "script_sha": "bb25e3fc550977a36f3fca689b11d29db13f4fa0c54af2e429d8fdfe65b22b3d",
+    "complete_requested_repeats": false,
+    "correctness_pass": false,
+    "training_updates": 0
+  },
+  "block_bicycle_m4_audit": {
+    "scene": "bicycle",
+    "margin": 4,
+    "protocol_deviation": "extra numerical guard beyond prescribed margin2",
+    "projection_source": "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_bicycle",
+    "summary": [
+      {
+        "B": 32,
+        "repeats": 12,
+        "mean_abs_pct": 60.52763759758192,
+        "p95_abs_pct": 131.3616391781548,
+        "mean_signed_error": -9126.89484126984,
+        "mean_raw_abs_pct": 45.30518383065968,
+        "median_cost_ratio": 0.42848991857308616,
+        "mean_F1": 0.2725099049677222,
+        "max_gap": 0.0,
+        "mismatches": 0
+      },
+      {
+        "B": 64,
+        "repeats": 12,
+        "mean_abs_pct": 66.30944047102305,
+        "p95_abs_pct": 133.8709449002774,
+        "mean_signed_error": -12144.667989417989,
+        "mean_raw_abs_pct": 51.58257833929017,
+        "median_cost_ratio": 0.4208043435875216,
+        "mean_F1": 0.22631119607680159,
+        "max_gap": 0.0,
+        "mismatches": 0
+      }
+    ],
+    "geometry_prep_seconds": 6.831109712016769,
+    "geometry_cache": "fixed model transforms and clusters cached once; not a training-time speed claim",
+    "implementation": "correctness prototype: full-image buffer and full SSIM convolution included in partial timing",
+    "manifest": {
+      "scene": "bicycle",
+      "N": 487592,
+      "dataset_source": "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224/sparse_grt_backend/datasets/dataset_colmap.py",
+      "dataset_sha": "2bed7486f16d3ae68d3e14c4eaf0f3c10639e6cdaae6d3be7d7604200b9a83bf",
+      "command": [
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/runtime/block_audit.py",
+        "--root",
+        "/home/jinsu/Documents/Github/논문",
+        "--src",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224",
+        "--core",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/gaussian_control_lowmem/core",
+        "--job",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/diagnose_tie_order_261224/bicycle/777/normal.job.json",
+        "--out",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_bicycle_m4_audit",
+        "--scene",
+        "bicycle",
+        "--margin",
+        "4",
+        "--projection",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/projection_bicycle"
+      ],
+      "script_sha": "603ddd199fdf570ac8ea19bbc5f83feef2266f23500bb1f388b13f5fbe642d16",
+      "checkpoint": "/home/jinsu/Documents/Github/논문/1217/bicycle_261217/training/ckpt_7000.pt",
+      "sha": "941ad21b7f53ea2daccb55c436948fbe40956f77cea9f168e1d9da41ac40ac02",
+      "source_manifest": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_runs/bicycle/cost/manifest.json",
+      "views": [
+        82,
+        7,
+        61,
+        140,
+        8,
+        83,
+        100,
+        168
+      ],
+      "images": [
+        {
+          "view": 82,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8774.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.907473087310791,
+              -0.1358175277709961,
+              0.3975503146648407
+            ],
+            [
+              0.11660194396972656,
+              0.9905477166175842,
+              0.07224399596452713
+            ],
+            [
+              -0.40360456705093384,
+              -0.019204339012503624,
+              0.9147319197654724
+            ]
+          ],
+          "center": [
+            -0.9576187133789062,
+            0.7846914529800415,
+            -3.2503514289855957
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 7,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8688.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.3302385210990906,
+              0.39066842198371887,
+              0.859255850315094
+            ],
+            [
+              0.22031031548976898,
+              0.9170861840248108,
+              -0.332289457321167
+            ],
+            [
+              -0.9178267121315002,
+              0.07956814765930176,
+              -0.3889254927635193
+            ]
+          ],
+          "center": [
+            -3.246016502380371,
+            0.6481257677078247,
+            2.1483166217803955
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 61,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8750.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.8619096279144287,
+              0.17839451134204865,
+              -0.4746442437171936
+            ],
+            [
+              -0.078951396048069,
+              0.877436101436615,
+              0.4731517434120178
+            ],
+            [
+              0.5008776783943176,
+              0.44528788328170776,
+              -0.7421861290931702
+            ]
+          ],
+          "center": [
+            1.9180713891983032,
+            -0.7255063652992249,
+            3.5043458938598633
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 140,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8841.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5501412749290466,
+              0.1438225656747818,
+              -0.8225932121276855
+            ],
+            [
+              -0.17488081753253937,
+              0.9433717131614685,
+              0.2818979024887085
+            ],
+            [
+              0.8165544867515564,
+              0.29893943667411804,
+              -0.493835985660553
+            ]
+          ],
+          "center": [
+            3.032846689224243,
+            -1.2217161655426025,
+            1.7203984260559082
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 8,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8689.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5592310428619385,
+              0.01133861392736435,
+              0.8289343118667603
+            ],
+            [
+              0.19088302552700043,
+              0.9748007655143738,
+              0.11544319242238998
+            ],
+            [
+              -0.8067368268966675,
+              0.22278888523578644,
+              -0.5473031997680664
+            ]
+          ],
+          "center": [
+            -2.6441359519958496,
+            0.2754177451133728,
+            2.8557679653167725
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 83,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8775.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.9127824902534485,
+              0.09895401448011398,
+              0.3962779641151428
+            ],
+            [
+              0.08199150860309601,
+              0.9060683250427246,
+              -0.4151114523410797
+            ],
+            [
+              -0.40013185143470764,
+              0.41139787435531616,
+              0.81892991065979
+            ]
+          ],
+          "center": [
+            -1.0720125436782837,
+            1.579299807548523,
+            -3.408637523651123
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 100,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8795.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.9993915557861328,
+              0.015229250304400921,
+              0.031378161162137985
+            ],
+            [
+              0.02359500341117382,
+              0.9577407240867615,
+              0.2866635024547577
+            ],
+            [
+              -0.02568647265434265,
+              0.2872294485569,
+              -0.9575173258781433
+            ]
+          ],
+          "center": [
+            0.15907563269138336,
+            -0.7652809619903564,
+            3.6174070835113525
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 168,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8873.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.6037551760673523,
+              -0.5137767195701599,
+              0.609518826007843
+            ],
+            [
+              0.23819024860858917,
+              0.8459417223930359,
+              0.4771248400211334
+            ],
+            [
+              -0.7607529163360596,
+              -0.14288516342639923,
+              0.6331183314323425
+            ]
+          ],
+          "center": [
+            -1.3616364002227783,
+            -0.7419484257698059,
+            -1.5573683977127075
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        }
+      ],
+      "degree": 4.0,
+      "min_response": 0.0113,
+      "density_clamping": true,
+      "margin": 2,
+      "halo": 10,
+      "tile": 1,
+      "near_rule": "0.5*1e-9*minimum_camera_ray_z; ray distance lower bound from referenceOptix.cu",
+      "bounds_padding": 1.001,
+      "renderer_calls": 0,
+      "training_updates": 0
+    },
+    "script_sha": "d234fdc94e7154385a82da64cb511f938cff7c3a373d2520592e81383cbff8f5",
+    "complete_requested_repeats": true,
+    "correctness_pass": true,
+    "training_updates": 0
+  },
+  "block_controls_room": {
+    "summary": [
+      {
+        "method": "full",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 1.0,
+        "mean_seconds": 4.361885698531599,
+        "mean_time_ratio": 1.0,
+        "mean_ray_fraction": 1.0
+      },
+      {
+        "method": "block32",
+        "mean_abs_pct": 106.27514778202772,
+        "p95_abs_pct": 117.51353633699269,
+        "mean_F1": 0.27386038117000316,
+        "mean_seconds": 0.34835722044226713,
+        "mean_time_ratio": 0.07986390394400737,
+        "mean_ray_fraction": 0.062041591282496145
+      },
+      {
+        "method": "block64",
+        "mean_abs_pct": 97.30349543821303,
+        "p95_abs_pct": 127.17574884506482,
+        "mean_F1": 0.23722120113258158,
+        "mean_seconds": 0.34601339741493575,
+        "mean_time_ratio": 0.07932656225526931,
+        "mean_ray_fraction": 0.06181321514415392
+      },
+      {
+        "method": "proxy",
+        "mean_abs_pct": 59.224579007500864,
+        "p95_abs_pct": 59.59540012915404,
+        "mean_F1": 0.6285952014306294,
+        "mean_seconds": 0.5867171841867579,
+        "mean_time_ratio": 0.13450998598708638,
+        "mean_ray_fraction": 0.06245652648510941
+      },
+      {
+        "method": "periodic_block32",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.4541089199079364,
+        "mean_seconds": 1.3489430903379496,
+        "mean_time_ratio": 0.30925686356065285,
+        "mean_ray_fraction": 0.29637219609041804
+      },
+      {
+        "method": "periodic_block64",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.4278269004685973,
+        "mean_seconds": 1.3462492996671547,
+        "mean_time_ratio": 0.30863928876457286,
+        "mean_ray_fraction": 0.2958539879257452
+      },
+      {
+        "method": "periodic_proxy",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.7212218303445764,
+        "mean_seconds": 1.5284423454431817,
+        "mean_time_ratio": 0.35040861936334605,
+        "mean_ray_fraction": 0.2968447715663696
+      },
+      {
+        "method": "cluster_block32",
+        "mean_abs_pct": 102.53223348408824,
+        "p95_abs_pct": 116.54910337290744,
+        "mean_F1": 0.27386038117000316,
+        "mean_seconds": 1.2792405294506655,
+        "mean_time_ratio": 0.2932769489767496,
+        "mean_ray_fraction": 0.2050101714489724
+      },
+      {
+        "method": "cluster_block64",
+        "mean_abs_pct": 94.40522109246344,
+        "p95_abs_pct": 127.17574884506482,
+        "mean_F1": 0.23722120113258158,
+        "mean_seconds": 1.2766079823680532,
+        "mean_time_ratio": 0.29267341480264264,
+        "mean_ray_fraction": 0.20478179531063023
+      }
+    ],
+    "scene": "room",
+    "repeats": 12,
+    "training_updates": 0,
+    "manifest": {
+      "scene": "room",
+      "N": 1011870,
+      "dataset_source": "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224/sparse_grt_backend/datasets/dataset_colmap.py",
+      "dataset_sha": "2bed7486f16d3ae68d3e14c4eaf0f3c10639e6cdaae6d3be7d7604200b9a83bf",
+      "command": [
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/runtime/compare_block_controls.py",
+        "--root",
+        "/home/jinsu/Documents/Github/논문",
+        "--src",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224",
+        "--core",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/gaussian_control_lowmem/core",
+        "--job",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/diagnose_tie_order_261224/room/777/normal.job.json",
+        "--scene",
+        "room",
+        "--audit",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_room_m2_audit",
+        "--out",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_controls_room"
+      ],
+      "script_sha": "603ddd199fdf570ac8ea19bbc5f83feef2266f23500bb1f388b13f5fbe642d16",
+      "checkpoint": "/home/jinsu/Documents/Github/논문/1217/room_ab_261217/training/ckpt_7000.pt",
+      "sha": "9ee1ee44918c91aac8f01a5cd0604ecdd65488fb11f7de6d5718600e70b8a2d5",
+      "source_manifest": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_runs/room/cost/manifest.json",
+      "views": [
+        134,
+        11,
+        101,
+        228,
+        14,
+        135,
+        162,
+        12
+      ],
+      "images": [
+        {
+          "view": 134,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4821.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9489960670471191,
+              0.26549598574638367,
+              0.17005395889282227
+            ],
+            [
+              -0.26271581649780273,
+              0.9640820026397705,
+              -0.03906773030757904
+            ],
+            [
+              -0.17431828379631042,
+              -0.007600738666951656,
+              0.9846600294113159
+            ]
+          ],
+          "center": [
+            0.4536779522895813,
+            2.051783323287964,
+            -4.95919942855835
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 11,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4680.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9949588179588318,
+              0.07389874756336212,
+              -0.06779372692108154
+            ],
+            [
+              -0.07174964994192123,
+              0.9968562722206116,
+              0.03360915184020996
+            ],
+            [
+              0.07006427645683289,
+              -0.02857554331421852,
+              0.9971330761909485
+            ]
+          ],
+          "center": [
+            0.48541855812072754,
+            2.17785382270813,
+            -4.134755611419678
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 101,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4783.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              -0.9148551225662231,
+              -0.19321392476558685,
+              0.3545539081096649
+            ],
+            [
+              0.16325877606868744,
+              0.626107931137085,
+              0.762453556060791
+            ],
+            [
+              -0.36930567026138306,
+              0.755418598651886,
+              -0.5412541627883911
+            ]
+          ],
+          "center": [
+            0.4750814437866211,
+            -1.8524415493011475,
+            4.000385284423828
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 228,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4928.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              -0.8409069776535034,
+              -0.38594815135002136,
+              0.3793671131134033
+            ],
+            [
+              0.2085610330104828,
+              0.4157384932041168,
+              0.8852478265762329
+            ],
+            [
+              -0.4993772804737091,
+              0.8235323429107666,
+              -0.26910367608070374
+            ]
+          ],
+          "center": [
+            -0.3530002236366272,
+            -1.0209994316101074,
+            3.1107592582702637
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 14,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4684.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9437125325202942,
+              0.16197875142097473,
+              -0.2883914113044739
+            ],
+            [
+              -0.173116534948349,
+              0.9848106503486633,
+              -0.013363183476030827
+            ],
+            [
+              0.28184640407562256,
+              0.06253632158041,
+              0.9574193954467773
+            ]
+          ],
+          "center": [
+            1.4528968334197998,
+            2.173124074935913,
+            -4.358982086181641
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 135,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4822.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9592121839523315,
+              0.2331199198961258,
+              0.1598968505859375
+            ],
+            [
+              -0.23151704668998718,
+              0.9724030494689941,
+              -0.028846995905041695
+            ],
+            [
+              -0.16220900416374207,
+              -0.009348456747829914,
+              0.9867120981216431
+            ]
+          ],
+          "center": [
+            0.5524798631668091,
+            2.1761233806610107,
+            -5.028960704803467
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 162,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4853.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.8495042324066162,
+              -0.11647035926580429,
+              0.5145650506019592
+            ],
+            [
+              0.2378985732793808,
+              0.955106794834137,
+              -0.1765650510787964
+            ],
+            [
+              -0.4708999991416931,
+              0.27240705490112305,
+              0.8390754461288452
+            ]
+          ],
+          "center": [
+            -1.039495825767517,
+            2.408820629119873,
+            -4.520024299621582
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        },
+        {
+          "view": 12,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/room/images_2/DSCF4681.JPG",
+          "h": 1038,
+          "w": 1557,
+          "rotation": [
+            [
+              0.9873211979866028,
+              0.09292762726545334,
+              -0.12869101762771606
+            ],
+            [
+              -0.0919373631477356,
+              0.9956715106964111,
+              0.013627140782773495
+            ],
+            [
+              0.1294003129005432,
+              -0.0016228536842390895,
+              0.9915910959243774
+            ]
+          ],
+          "center": [
+            0.6987199187278748,
+            2.1659955978393555,
+            -4.172210693359375
+          ],
+          "focal": [
+            1586.264674256492,
+            1586.9765370107802
+          ],
+          "principal": [
+            778.0,
+            518.5
+          ],
+          "max_grid_error": 9.479179834670504e-05
+        }
+      ],
+      "degree": 4.0,
+      "min_response": 0.0113,
+      "density_clamping": true,
+      "margin": 2,
+      "halo": 10,
+      "tile": 1,
+      "near_rule": "0.5*1e-9*minimum_camera_ray_z; ray distance lower bound from referenceOptix.cu",
+      "bounds_padding": 1.001,
+      "renderer_calls": 0,
+      "training_updates": 0
+    },
+    "script_sha": "ee7428b4dcf56ab54aef25f842fc39deed7aa963bc9675da73ebab9a33c05d74",
+    "notes": [
+      "Fixed model: periodic count error may be zero because there is no drift; no training-stability claim.",
+      "Cluster partial phase timings reused from separately measured audit; sum of stage times, not simultaneous end-to-end benchmark.",
+      "Per-decision count correction and rank included; geometry construction excluded and separately reported in original audit.",
+      "This comparison does not certify production speed: local-window SSIM optimization and geometry refresh remain unimplemented after accuracy gate failure."
+    ]
+  },
+  "block_controls_bicycle": {
+    "summary": [
+      {
+        "method": "full",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 1.0,
+        "mean_seconds": 1.0730293053687394,
+        "mean_time_ratio": 1.0,
+        "mean_ray_fraction": 1.0
+      },
+      {
+        "method": "block32",
+        "mean_abs_pct": 45.30518383065968,
+        "p95_abs_pct": 48.37843903249938,
+        "mean_F1": 0.2725099049677222,
+        "mean_seconds": 0.12239607731074405,
+        "mean_time_ratio": 0.11406592224308677,
+        "mean_ray_fraction": 0.061499335588088545
+      },
+      {
+        "method": "block64",
+        "mean_abs_pct": 51.58257833929017,
+        "p95_abs_pct": 55.59986701022359,
+        "mean_F1": 0.22631119607680159,
+        "mean_seconds": 0.11745685674638177,
+        "mean_time_ratio": 0.10946286010894968,
+        "mean_ray_fraction": 0.06232557855550114
+      },
+      {
+        "method": "proxy",
+        "mean_abs_pct": 38.11833319480232,
+        "p95_abs_pct": 38.44044551575097,
+        "mean_F1": 0.7229005624359295,
+        "mean_seconds": 0.17051654876559041,
+        "mean_time_ratio": 0.15891136235742745,
+        "mean_ray_fraction": 0.06240926519828929
+      },
+      {
+        "method": "periodic_block32",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.45409359155514917,
+        "mean_seconds": 0.3603888958071669,
+        "mean_time_ratio": 0.3358611866460829,
+        "mean_ray_fraction": 0.2957850964712655
+      },
+      {
+        "method": "periodic_block64",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.4179023633391516,
+        "mean_seconds": 0.35681897759786807,
+        "mean_time_ratio": 0.33253423351308153,
+        "mean_ray_fraction": 0.2957452661778195
+      },
+      {
+        "method": "periodic_proxy",
+        "mean_abs_pct": 0.0,
+        "p95_abs_pct": 0.0,
+        "mean_F1": 0.7923475466156873,
+        "mean_seconds": 0.3971396225388162,
+        "mean_time_ratio": 0.37011069553439807,
+        "mean_ray_fraction": 0.2968090771763567
+      },
+      {
+        "method": "cluster_block32",
+        "mean_abs_pct": 60.52763759758192,
+        "p95_abs_pct": 131.3616391781548,
+        "mean_F1": 0.2725099049677222,
+        "mean_seconds": 0.663222436317786,
+        "mean_time_ratio": 0.618084178129575,
+        "mean_ray_fraction": 0.28431066301211433
+      },
+      {
+        "method": "cluster_block64",
+        "mean_abs_pct": 66.30944047102305,
+        "p95_abs_pct": 133.8709449002774,
+        "mean_F1": 0.22631119607680159,
+        "mean_seconds": 0.658284876156055,
+        "mean_time_ratio": 0.6134826633927205,
+        "mean_ray_fraction": 0.2851369059795269
+      }
+    ],
+    "scene": "bicycle",
+    "repeats": 12,
+    "training_updates": 0,
+    "manifest": {
+      "scene": "bicycle",
+      "N": 487592,
+      "dataset_source": "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224/sparse_grt_backend/datasets/dataset_colmap.py",
+      "dataset_sha": "2bed7486f16d3ae68d3e14c4eaf0f3c10639e6cdaae6d3be7d7604200b9a83bf",
+      "command": [
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/runtime/compare_block_controls.py",
+        "--root",
+        "/home/jinsu/Documents/Github/논문",
+        "--src",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/runtime_tie_order_261224",
+        "--core",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/gaussian_control_lowmem/core",
+        "--job",
+        "/home/jinsu/Documents/Github/논문/1222/mjs_gaussian_control_261222/diagnose_tie_order_261224/bicycle/777/normal.job.json",
+        "--scene",
+        "bicycle",
+        "--audit",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_bicycle_m4_audit",
+        "--out",
+        "/home/jinsu/Documents/Github/논문/1225/d4_d6_reuse_block_261225/results/block_controls_bicycle"
+      ],
+      "script_sha": "603ddd199fdf570ac8ea19bbc5f83feef2266f23500bb1f388b13f5fbe642d16",
+      "checkpoint": "/home/jinsu/Documents/Github/논문/1217/bicycle_261217/training/ckpt_7000.pt",
+      "sha": "941ad21b7f53ea2daccb55c436948fbe40956f77cea9f168e1d9da41ac40ac02",
+      "source_manifest": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_runs/bicycle/cost/manifest.json",
+      "views": [
+        82,
+        7,
+        61,
+        140,
+        8,
+        83,
+        100,
+        168
+      ],
+      "images": [
+        {
+          "view": 82,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8774.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.907473087310791,
+              -0.1358175277709961,
+              0.3975503146648407
+            ],
+            [
+              0.11660194396972656,
+              0.9905477166175842,
+              0.07224399596452713
+            ],
+            [
+              -0.40360456705093384,
+              -0.019204339012503624,
+              0.9147319197654724
+            ]
+          ],
+          "center": [
+            -0.9576187133789062,
+            0.7846914529800415,
+            -3.2503514289855957
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 7,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8688.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.3302385210990906,
+              0.39066842198371887,
+              0.859255850315094
+            ],
+            [
+              0.22031031548976898,
+              0.9170861840248108,
+              -0.332289457321167
+            ],
+            [
+              -0.9178267121315002,
+              0.07956814765930176,
+              -0.3889254927635193
+            ]
+          ],
+          "center": [
+            -3.246016502380371,
+            0.6481257677078247,
+            2.1483166217803955
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 61,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8750.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.8619096279144287,
+              0.17839451134204865,
+              -0.4746442437171936
+            ],
+            [
+              -0.078951396048069,
+              0.877436101436615,
+              0.4731517434120178
+            ],
+            [
+              0.5008776783943176,
+              0.44528788328170776,
+              -0.7421861290931702
+            ]
+          ],
+          "center": [
+            1.9180713891983032,
+            -0.7255063652992249,
+            3.5043458938598633
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 140,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8841.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5501412749290466,
+              0.1438225656747818,
+              -0.8225932121276855
+            ],
+            [
+              -0.17488081753253937,
+              0.9433717131614685,
+              0.2818979024887085
+            ],
+            [
+              0.8165544867515564,
+              0.29893943667411804,
+              -0.493835985660553
+            ]
+          ],
+          "center": [
+            3.032846689224243,
+            -1.2217161655426025,
+            1.7203984260559082
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 8,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8689.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.5592310428619385,
+              0.01133861392736435,
+              0.8289343118667603
+            ],
+            [
+              0.19088302552700043,
+              0.9748007655143738,
+              0.11544319242238998
+            ],
+            [
+              -0.8067368268966675,
+              0.22278888523578644,
+              -0.5473031997680664
+            ]
+          ],
+          "center": [
+            -2.6441359519958496,
+            0.2754177451133728,
+            2.8557679653167725
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 83,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8775.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.9127824902534485,
+              0.09895401448011398,
+              0.3962779641151428
+            ],
+            [
+              0.08199150860309601,
+              0.9060683250427246,
+              -0.4151114523410797
+            ],
+            [
+              -0.40013185143470764,
+              0.41139787435531616,
+              0.81892991065979
+            ]
+          ],
+          "center": [
+            -1.0720125436782837,
+            1.579299807548523,
+            -3.408637523651123
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 100,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8795.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              -0.9993915557861328,
+              0.015229250304400921,
+              0.031378161162137985
+            ],
+            [
+              0.02359500341117382,
+              0.9577407240867615,
+              0.2866635024547577
+            ],
+            [
+              -0.02568647265434265,
+              0.2872294485569,
+              -0.9575173258781433
+            ]
+          ],
+          "center": [
+            0.15907563269138336,
+            -0.7652809619903564,
+            3.6174070835113525
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        },
+        {
+          "view": 168,
+          "image": "/home/jinsu/Documents/Github/논문/1219/gaussian_count_inputs/MipNeRF360/bicycle/images_4/_DSC8873.JPG",
+          "h": 822,
+          "w": 1237,
+          "rotation": [
+            [
+              0.6037551760673523,
+              -0.5137767195701599,
+              0.609518826007843
+            ],
+            [
+              0.23819024860858917,
+              0.8459417223930359,
+              0.4771248400211334
+            ],
+            [
+              -0.7607529163360596,
+              -0.14288516342639923,
+              0.6331183314323425
+            ]
+          ],
+          "center": [
+            -1.3616364002227783,
+            -0.7419484257698059,
+            -1.5573683977127075
+          ],
+          "focal": [
+            1162.3765167716526,
+            1156.825098380691
+          ],
+          "principal": [
+            618.0000000000001,
+            410.5
+          ],
+          "max_grid_error": 8.340870772372e-05
+        }
+      ],
+      "degree": 4.0,
+      "min_response": 0.0113,
+      "density_clamping": true,
+      "margin": 2,
+      "halo": 10,
+      "tile": 1,
+      "near_rule": "0.5*1e-9*minimum_camera_ray_z; ray distance lower bound from referenceOptix.cu",
+      "bounds_padding": 1.001,
+      "renderer_calls": 0,
+      "training_updates": 0
+    },
+    "script_sha": "ee7428b4dcf56ab54aef25f842fc39deed7aa963bc9675da73ebab9a33c05d74",
+    "notes": [
+      "Fixed model: periodic count error may be zero because there is no drift; no training-stability claim.",
+      "Cluster partial phase timings reused from separately measured audit; sum of stage times, not simultaneous end-to-end benchmark.",
+      "Per-decision count correction and rank included; geometry construction excluded and separately reported in original audit.",
+      "This comparison does not certify production speed: local-window SSIM optimization and geometry refresh remain unimplemented after accuracy gate failure."
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "pass_": true,
+  "source_files_byte_verified": 501,
+  "checks": {
+    "D4": {
+      "paths": 16,
+      "passed_states": 0,
+      "states": [
+        {
+          "scene": "room",
+          "step": 3100,
+          "PSNR": {
+            "H": 29.603820869571837,
+            "G": 29.59762539967801,
+            "L": 29.60777263643278,
+            "S": 29.59759804597446
+          },
+          "pass_": false
+        },
+        {
+          "scene": "room",
+          "step": 1100,
+          "PSNR": {
+            "H": 27.234741132117463,
+            "G": 27.266076659880255,
+            "L": 27.264082924484043,
+            "S": 27.271720444801073
+          },
+          "pass_": false
+        },
+        {
+          "scene": "bicycle",
+          "step": 3100,
+          "PSNR": {
+            "H": 22.246684061646818,
+            "G": 22.265700139560714,
+            "L": 22.26334156645101,
+            "S": 22.260851654031235
+          },
+          "pass_": false
+        },
+        {
+          "scene": "bicycle",
+          "step": 1100,
+          "PSNR": {
+            "H": 21.095705044039367,
+            "G": 21.10058877215938,
+            "L": 21.10418394794259,
+            "S": 21.11240539537512
+          },
+          "pass_": false
+        }
+      ]
+    },
+    "D6": {
+      "test_states": 8,
+      "dev_states": 4,
+      "raw_error_pct": 27.74954674535951,
+      "calibrated_error_pct": 8.023187399348537,
+      "calibrated_wins_over_D3": 4,
+      "scenes": {
+        "counter": {
+          "D6x4": 21.885555615287345,
+          "D6x4_cal": 2.4430753669564447,
+          "D3": 49.36551774704277,
+          "D4_cal": 25.511390356382634,
+          "mix_cal": 11.536352220885359,
+          "time_ratio": 0.10871199188126845
+        },
+        "garden": {
+          "D6x4": 44.89073848086821,
+          "D6x4_cal": 9.797266594167876,
+          "D3": 14.064596369684885,
+          "D4_cal": 39.67449997052364,
+          "mix_cal": 24.734744860429238,
+          "time_ratio": 0.13480230568065116
+        },
+        "truck": {
+          "D6x4": 33.2978538227156,
+          "D6x4_cal": 3.9587808221836696,
+          "D3": 9.41072756404395,
+          "D4_cal": 55.490876148886855,
+          "mix_cal": 29.7239148430253,
+          "time_ratio": 0.14895150952685554
+        },
+        "playroom": {
+          "D6x4": 10.924039062566877,
+          "D6x4_cal": 15.893626814086154,
+          "D3": 42.7282360991192,
+          "D4_cal": 28.984618637515837,
+          "mix_cal": 22.440911250625724,
+          "time_ratio": 0.10010185211040108
+        }
+      }
+    },
+    "block": {
+      "block_bicycle_audit": {
+        "repeats": 4,
+        "correctness_pass": false,
+        "max_gap": 3.326044861751143e-06,
+        "mean_error_pct_by_B": {
+          "32": 91.39474413321143,
+          "64": 95.03726088556942
+        }
+      },
+      "block_bicycle_m4_audit": {
+        "repeats": 12,
+        "correctness_pass": true,
+        "max_gap": 0.0,
+        "mean_error_pct_by_B": {
+          "32": 60.52763759758192,
+          "64": 66.30944047102305
+        }
+      },
+      "block_room_m2_audit": {
+        "repeats": 12,
+        "correctness_pass": true,
+        "max_gap": 7.530778134423599e-08,
+        "mean_error_pct_by_B": {
+          "32": 102.53223348408824,
+          "64": 94.40522109246344
+        }
+      }
+    },
+    "periodic_scope": "Fixed model only; zero count error does not establish robustness during learning.",
+    "projection_repeats_recomputed": 144
+  },
+  "local_links_verified": 44,
+  "large_arrays_published": false
+}
