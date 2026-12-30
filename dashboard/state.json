@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "27a33685c9a99d792df2f868229ec229cb7d2951",
+  "source_commit": "71981037b9dd5ab6549712255f229d51bb7b01aa",
   "tracks": {
     "sampling": {
       "track": "sampling",
@@ -157,6 +157,7 @@
     "report/[DIGLAB][261224][모진수]Gaussian_Control_후보수와_공동제어_실험결과.md",
     "report/[DIGLAB][261224][모진수]Relocation_공통이동보정_실험결과.md",
     "report/[DIGLAB][261226][모진수]D4_D6_Block_군집_실험결과.md",
+    "report/[DIGLAB][261230][모진수]SSIM_Jensen_후보수_실험결과.md",
     "report/cvpr2027/cap_rule.md",
     "report/nerf-keras/report.md",
     "report/단일뷰_원MCMC성장_1over9_SSIM_실험결과.md"
@@ -245,6 +246,7 @@
     "report/[DIGLAB][261224][모진수]Gaussian_Control_후보수와_공동제어_실험결과.md",
     "report/[DIGLAB][261224][모진수]Relocation_공통이동보정_실험결과.md",
     "report/[DIGLAB][261226][모진수]D4_D6_Block_군집_실험결과.md",
+    "report/[DIGLAB][261230][모진수]SSIM_Jensen_후보수_실험결과.md",
     "report/cvpr2027/cap_rule.md",
     "report/nerf-keras/report.md",
     "report/단일뷰_원MCMC성장_1over9_SSIM_실험결과.md"
