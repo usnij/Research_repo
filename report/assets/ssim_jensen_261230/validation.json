@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "Published evidence; no GPU rerun",
+  "embedded_files_hash_checked": 184,
+  "pilot_rows": 18,
+  "dev_rows": 380,
+  "test_rows": 1440,
+  "overall_rows": 36,
+  "state_rows": 288,
+  "contrast_rows": 44,
+  "all_36_mean_and_worst_errors_recomputed": true,
+  "passing_methods": [
+    "wide_jack"
+  ],
+  "relative_links_checked": 44,
+  "local_arrays": 477,
+  "local_array_bytes": 2487392967
+}

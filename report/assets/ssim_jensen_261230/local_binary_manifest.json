@@ -1,0 +1,3113 @@
+{
+  "uploaded": false,
+  "deleted": false,
+  "local_root": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228",
+  "count": 477,
+  "bytes": 2487392967,
+  "files": [
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/D0.npy",
+      "bytes": 420180,
+      "sha256": "5c2275ec931bad86e36d2afe19ae5c5ae1d61cfcf3273773ddce4f0b05f25dad"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_0.npz",
+      "bytes": 717179,
+      "sha256": "e64076ba12b0a879b5928700ffc78e9c57887658f768d45223259c656f95c86d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_1.npz",
+      "bytes": 701176,
+      "sha256": "a529d6b2f39b0274dff5c3ff014a9ef43f592ce7cbce43ea8dd4810cef04d78c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_2.npz",
+      "bytes": 733309,
+      "sha256": "1a95f248c6b5652c80502102f60014dc8eeff06d28122721a5f3c0d33a3e0b14"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_3.npz",
+      "bytes": 753898,
+      "sha256": "4819a38ce018153d5bee61b24cd23eb384d4a49ccac270408861e7d1fbda5e03"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/block_4.npz",
+      "bytes": 746709,
+      "sha256": "01050555d22ed50afe8dc8e4b061fa3271da934e07f4684fb00116c3856ccdff"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_0.npz",
+      "bytes": 320572,
+      "sha256": "52a87001c985440447850c977985cadca38a9cf1a592e5372c652b7a591094e8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_1.npz",
+      "bytes": 320572,
+      "sha256": "52a87001c985440447850c977985cadca38a9cf1a592e5372c652b7a591094e8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_2.npz",
+      "bytes": 320572,
+      "sha256": "52a87001c985440447850c977985cadca38a9cf1a592e5372c652b7a591094e8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_3.npz",
+      "bytes": 320572,
+      "sha256": "52a87001c985440447850c977985cadca38a9cf1a592e5372c652b7a591094e8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/d6_4.npz",
+      "bytes": 320572,
+      "sha256": "52a87001c985440447850c977985cadca38a9cf1a592e5372c652b7a591094e8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_0.npz",
+      "bytes": 320097,
+      "sha256": "6d29df5bf2b4621ce1139d3822f152a499b8c7a10232a878142bf91d30f20216"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_1.npz",
+      "bytes": 320098,
+      "sha256": "4c007aba0fdd88d5953886e60f002a9011c9f56095624ee5f5a72c2b586a62d6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_2.npz",
+      "bytes": 319995,
+      "sha256": "a07e0cf0f49657b3b74275af37fa8c5b85802df391640fceebcbc85869861cd8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_3.npz",
+      "bytes": 319444,
+      "sha256": "cb11e5ee03bceb282a12e0cda20e5b6040cef9d335194c9a85f9ba0dc8c5c47d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native1_4.npz",
+      "bytes": 320002,
+      "sha256": "930011393b82dd662e1ff73d023f9cf3af577dc150ee903e7dbd5f356c85cec4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_0.npz",
+      "bytes": 2806127,
+      "sha256": "51bce94e6d38ce5bbd2b2befdec22d2f5898204252d9239a59e10cad6d5baf44"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_1.npz",
+      "bytes": 2787945,
+      "sha256": "6791b3745203ae0b991d13f9cea84713813b0aa20338ed530ebc82d67d0f9b62"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_2.npz",
+      "bytes": 2792615,
+      "sha256": "2769c8da4952ede29840685cb6ef5189c8d0b285cacb851474e9cae98534dd5b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_3.npz",
+      "bytes": 2808472,
+      "sha256": "5e9bb934e9b65fd5f8316464cd2bca1b9da9741c9c5fdee799fa127ae96f661b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_4.npz",
+      "bytes": 2804288,
+      "sha256": "103aa6a630911e6810f67605af4000282da3d45f0f44d9c7f0d83da6fd8bc5a4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_0.npz",
+      "bytes": 2806708,
+      "sha256": "eff18b9eaff2f6c327911b95ef17b3fcd9793fe86f538d9b0cbb11a07f6d005b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_1.npz",
+      "bytes": 2788924,
+      "sha256": "fa6ec2f47f8542fbd22f81667ef168101f5ab5d208274de8aad404ee704c07e7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_2.npz",
+      "bytes": 2792680,
+      "sha256": "8c5b0b427ed4b21a346ed69925ea0ba72772063e89c1f2923b1103d5324e081a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_3.npz",
+      "bytes": 2809556,
+      "sha256": "3925521a24feb360d986def3efdb0243ea248bc144a60ad96b9323b1c2f942e0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/native_inner_4.npz",
+      "bytes": 2805049,
+      "sha256": "cde941aa2eff35686be07bd2f680bfbf9c621ea19dd22f61243c3629595dea54"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_0.npz",
+      "bytes": 320382,
+      "sha256": "881ce8c7fba1c7a6c3a978388932ccccd3f1030fd2eb473da91c1de77ee4a891"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_1.npz",
+      "bytes": 320382,
+      "sha256": "881ce8c7fba1c7a6c3a978388932ccccd3f1030fd2eb473da91c1de77ee4a891"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_2.npz",
+      "bytes": 320382,
+      "sha256": "881ce8c7fba1c7a6c3a978388932ccccd3f1030fd2eb473da91c1de77ee4a891"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_3.npz",
+      "bytes": 320382,
+      "sha256": "881ce8c7fba1c7a6c3a978388932ccccd3f1030fd2eb473da91c1de77ee4a891"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/scaled_4.npz",
+      "bytes": 320382,
+      "sha256": "881ce8c7fba1c7a6c3a978388932ccccd3f1030fd2eb473da91c1de77ee4a891"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_0.npz",
+      "bytes": 2826694,
+      "sha256": "a24258c89bdbb91432dd30decf57d1a48dc6b445bbeaa5a7ed6bd6cbe7781e42"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_1.npz",
+      "bytes": 2809429,
+      "sha256": "1cce227bdb5cb289b37cc11f2141551a0293ac2aa2755a96f3ddb56ac2315e63"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_2.npz",
+      "bytes": 2814331,
+      "sha256": "1496f762b3d1552167aac9e4b039e0f020fdd60d2f985e3c6ab347db0e15c2ec"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_3.npz",
+      "bytes": 2831757,
+      "sha256": "4593a0b1b7010d1b9ea75162aa01ee2a2eb5f8fc90727fc53855cc12ed7fea48"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_limited/wide_4.npz",
+      "bytes": 2825781,
+      "sha256": "8cd12aac115ec452968fa96c1dd930916dbe6a70e8ca9230f22d6402c0cc8c0a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/D0.npy",
+      "bytes": 700216,
+      "sha256": "683f2a3f829a0cf97820f17947467742079e4d22cfa0b0ca5eb3b11de465c431"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_0.npz",
+      "bytes": 1095619,
+      "sha256": "1d1e842f5ac6be0f351ee5730d879e38b370c07068b2e225a4bbb3df80ca4201"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_1.npz",
+      "bytes": 1062849,
+      "sha256": "e37d0962ed922e7032a9470ea10dd6ee95f048077ccac8e97193746301242b7a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_2.npz",
+      "bytes": 1128658,
+      "sha256": "f7607885e5ee991505f1ba90bba3d9af34525450ac82616236eed2526dc19a70"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_3.npz",
+      "bytes": 1138038,
+      "sha256": "b31baa15b7f69c5b4a6c3ce10bd296b1b8598593ff5bd786c99c178ab52cfb3a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/block_4.npz",
+      "bytes": 1143683,
+      "sha256": "f743aa3c4671fc1ce0b39a3a3fb2cd0357091fd971a98428510cc4edd65a39fd"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_0.npz",
+      "bytes": 518650,
+      "sha256": "bc2700b6a275a35cba16063547469109158c96da36626857ff4af55b016a1406"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_1.npz",
+      "bytes": 518650,
+      "sha256": "bc2700b6a275a35cba16063547469109158c96da36626857ff4af55b016a1406"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_2.npz",
+      "bytes": 518650,
+      "sha256": "bc2700b6a275a35cba16063547469109158c96da36626857ff4af55b016a1406"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_3.npz",
+      "bytes": 518650,
+      "sha256": "bc2700b6a275a35cba16063547469109158c96da36626857ff4af55b016a1406"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/d6_4.npz",
+      "bytes": 518650,
+      "sha256": "bc2700b6a275a35cba16063547469109158c96da36626857ff4af55b016a1406"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_0.npz",
+      "bytes": 518302,
+      "sha256": "8164c4b94696f21a2cd1837c7ea52db5cf39ad1f15209a41b3fa2c74e38244e5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_1.npz",
+      "bytes": 518357,
+      "sha256": "210e79e0120bdb00a2a3b41c71159a8c5fa195d03fc6c368b344708ec19f4120"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_2.npz",
+      "bytes": 517787,
+      "sha256": "7f42d5bd0734bee7c77bf7f0f5a4b71756b80aa6de4d84b071557f6c9d242cfb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_3.npz",
+      "bytes": 517888,
+      "sha256": "2e2d7bfe341faedc0b19a7926cdbf16b5f383b3aed98ccbf785468a182c827a4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native1_4.npz",
+      "bytes": 518393,
+      "sha256": "f5179c1bd49cd9294c9d46ac882d7cc9a01aa5d83497d0cb80de438b66e1b6ee"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_0.npz",
+      "bytes": 4514412,
+      "sha256": "5f4c86a170d7034bac9443afb59f374cf037568575b6e7b2dca1fdd035e8682d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_1.npz",
+      "bytes": 4486581,
+      "sha256": "d5758dd17cd979cecb8af5f720b44d69af4823f08e32d67cc981ce86a5fe9968"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_2.npz",
+      "bytes": 4487004,
+      "sha256": "baaa0c2205436b5e9157c18a7f9a06bfbcce961758f4152f9932ca3d5110e49c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_3.npz",
+      "bytes": 4524378,
+      "sha256": "0f7e49cf7f1f4367cac506503c3a4f162c10a7ff60f5d2fa8f593d9343bf0014"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_4.npz",
+      "bytes": 4514845,
+      "sha256": "8c7f89f4d56988c6cd25276bd6fa50dbe4ed6ae644d63752618e49b298bb32a0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_0.npz",
+      "bytes": 4515778,
+      "sha256": "4b5d794105328b6f9f03ef417b36f53ed5ace85ebc64dc675d57584b3a2dbad5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_1.npz",
+      "bytes": 4487953,
+      "sha256": "c5b60dd964a2be31c2d0c35d326974c8128f9fe111ffc2d82855300db7472fb2"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_2.npz",
+      "bytes": 4488578,
+      "sha256": "bd08b74759c0e4689aed3531c20449fff137d6e0137b62a58bb942281715e749"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_3.npz",
+      "bytes": 4526005,
+      "sha256": "926a328b026d6116e75eb46ec440e52459f1c11290095bba9a25ef04d4c8afb1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/native_inner_4.npz",
+      "bytes": 4516004,
+      "sha256": "c1918d542114321ff0f6d2c62ad46645030382f493c3a5a221569ff5783a6405"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_0.npz",
+      "bytes": 518459,
+      "sha256": "da2e8f7dce8ee82ee87020fa25419fec9a8c48c3cd76d8cadb79e3e0a7a5e0f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_1.npz",
+      "bytes": 518459,
+      "sha256": "da2e8f7dce8ee82ee87020fa25419fec9a8c48c3cd76d8cadb79e3e0a7a5e0f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_2.npz",
+      "bytes": 518459,
+      "sha256": "da2e8f7dce8ee82ee87020fa25419fec9a8c48c3cd76d8cadb79e3e0a7a5e0f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_3.npz",
+      "bytes": 518459,
+      "sha256": "da2e8f7dce8ee82ee87020fa25419fec9a8c48c3cd76d8cadb79e3e0a7a5e0f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/scaled_4.npz",
+      "bytes": 518459,
+      "sha256": "da2e8f7dce8ee82ee87020fa25419fec9a8c48c3cd76d8cadb79e3e0a7a5e0f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_0.npz",
+      "bytes": 4545396,
+      "sha256": "2ef2ad75788bbbce8e36fbf3c72d345ea7a96f1d849d84ccefc77166346fef88"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_1.npz",
+      "bytes": 4518381,
+      "sha256": "3c74863f673907aae546bb9e70c1dc8af25d3f04887217ba24ba57e78222a8a1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_2.npz",
+      "bytes": 4519768,
+      "sha256": "ed60baf0f4ff4f19841cedf86674721aa45d86c0ef5bd22bf01497d162e751e5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_3.npz",
+      "bytes": 4558465,
+      "sha256": "346b25e032976e74ba8b2f8d092c74e6016deb124191db6cf43fd0dcfc6e576a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/bicycle_normal/wide_4.npz",
+      "bytes": 4546552,
+      "sha256": "0d540b7a066682905c545ac355b4c685bd3c28e85cb38b34740dcafde44f74aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/D0.npy",
+      "bytes": 871828,
+      "sha256": "45aa0f6847562274b9f4d32074b429adebb92a7de1625c78de64fd1cd3191bc5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_0.npz",
+      "bytes": 1731712,
+      "sha256": "0f59f3d9c1eb20707bd6a7ced6d3ac5dc0ab6e42d5f19a77cd7d04084a06c354"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_1.npz",
+      "bytes": 1710629,
+      "sha256": "d5036b7d56de07c7f8c5940458168a6812d83d54479d64a025ebfc5cf5a82039"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_2.npz",
+      "bytes": 1800065,
+      "sha256": "937501977456ab428e62683d5de55b15877c4669abc6756d3531401856ab1dc8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_3.npz",
+      "bytes": 1751384,
+      "sha256": "e44084ad436c2f86f0eacae62d0070cf86ef8db187de63f21eb648fcc27c9d71"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/block_4.npz",
+      "bytes": 1782521,
+      "sha256": "8d50a31a6123eaf6e8ac485251c4f11b079c28224d52f8756591ac5d46e41b57"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_0.npz",
+      "bytes": 632226,
+      "sha256": "9134ebe3d402959d1fe12813f61186ce152fd34e648f3cdce76dfd0403171450"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_1.npz",
+      "bytes": 632226,
+      "sha256": "9134ebe3d402959d1fe12813f61186ce152fd34e648f3cdce76dfd0403171450"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_2.npz",
+      "bytes": 632226,
+      "sha256": "9134ebe3d402959d1fe12813f61186ce152fd34e648f3cdce76dfd0403171450"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_3.npz",
+      "bytes": 632226,
+      "sha256": "9134ebe3d402959d1fe12813f61186ce152fd34e648f3cdce76dfd0403171450"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/d6_4.npz",
+      "bytes": 632226,
+      "sha256": "9134ebe3d402959d1fe12813f61186ce152fd34e648f3cdce76dfd0403171450"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_0.npz",
+      "bytes": 632235,
+      "sha256": "0256edf9018cec90f2fe7dcb2f61e576497a5d4aa58e9263e96393933001e1f0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_1.npz",
+      "bytes": 631499,
+      "sha256": "8d48eb047ac480d783214420ab259aa8b6910af7e194869f034eaabd4e32aa5c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_2.npz",
+      "bytes": 631563,
+      "sha256": "7a11e821fdb5da438b5f55843b6680514ab6ffe7662250f0be21356d56804933"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_3.npz",
+      "bytes": 632039,
+      "sha256": "70aff18d1b62504b50672c82d524aedd4a8a4f5285d17170739bda8181fda912"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native1_4.npz",
+      "bytes": 632207,
+      "sha256": "9dc11302268c274afef7efa77203dc9f5ce697c11da2c517ccbda195cfa83e4d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_0.npz",
+      "bytes": 5465669,
+      "sha256": "cf60ffd756695305bf34adaad1d08a37ab9bedfa30a1357c372d8e47a36f1bcb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_1.npz",
+      "bytes": 5568038,
+      "sha256": "40f02b435e9ff6e660f4d3d47bb3e3a7de6090f9c82cf10d0a544462f8b011a8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_2.npz",
+      "bytes": 5596669,
+      "sha256": "70656007af3136be1e6914685a48715ea1e645c6e5d9d1e4d2da2df30d35be20"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_3.npz",
+      "bytes": 5613015,
+      "sha256": "c58c144459a5bd1c5cca9c484c04cf03c32741334d142f65e4f74d7c8cab3100"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_4.npz",
+      "bytes": 5607276,
+      "sha256": "88f8aac810e0fefe0b4375b83efca9064aca5b7227ef88b71b123eace0e02183"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_0.npz",
+      "bytes": 5468957,
+      "sha256": "400177fb83afecd7909065bcb0b238ac91e83bc6827eb623d05712672b6dfae8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_1.npz",
+      "bytes": 5572611,
+      "sha256": "9a875f6f40ff46da3bb323fca56cd8c76f9f4b974f238ecc4c8cf43117526da8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_2.npz",
+      "bytes": 5601171,
+      "sha256": "41d89eee5359d0beaf9356c38b7f5da9c45dcfbc4ea3f1e6cc0204b070ba93d7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_3.npz",
+      "bytes": 5617445,
+      "sha256": "373ac40b382dea197f139260a95f4eba4da1881da1e7628aab79f6a4b9f4a631"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/native_inner_4.npz",
+      "bytes": 5612218,
+      "sha256": "c96ebe9fed1a34c120413f510d49ff3cc1599ca812439a4d2300dcf71a342f86"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_0.npz",
+      "bytes": 631773,
+      "sha256": "9ae40d3f7d4864327dbabd8ba6b67122bf9dd8de0c2bd1c4e1ecad579e19d013"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_1.npz",
+      "bytes": 631773,
+      "sha256": "9ae40d3f7d4864327dbabd8ba6b67122bf9dd8de0c2bd1c4e1ecad579e19d013"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_2.npz",
+      "bytes": 631773,
+      "sha256": "9ae40d3f7d4864327dbabd8ba6b67122bf9dd8de0c2bd1c4e1ecad579e19d013"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_3.npz",
+      "bytes": 631773,
+      "sha256": "9ae40d3f7d4864327dbabd8ba6b67122bf9dd8de0c2bd1c4e1ecad579e19d013"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/scaled_4.npz",
+      "bytes": 631773,
+      "sha256": "9ae40d3f7d4864327dbabd8ba6b67122bf9dd8de0c2bd1c4e1ecad579e19d013"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_0.npz",
+      "bytes": 5481644,
+      "sha256": "06540c8221cfdb3d765df13cac95a060079df0c0256a37f43f88824090ac39f5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_1.npz",
+      "bytes": 5585826,
+      "sha256": "478e6744a77dffc7c42626286a99a20310122903410242c2a4d8b100e5ef8eac"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_2.npz",
+      "bytes": 5615051,
+      "sha256": "f2577c6865a73876d37500fabd64e6395708e6c8c207defb7e3540662aeb7c70"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_3.npz",
+      "bytes": 5630643,
+      "sha256": "77912f355c318ddddd07a9a5e468f0b0f49fe0098335426d6328fad041992943"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_limited/wide_4.npz",
+      "bytes": 5625244,
+      "sha256": "e10e049858d2be6bce2f50f152bfa389d21d967ec0aaf4338821bd81e5a1b06d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/D0.npy",
+      "bytes": 1452964,
+      "sha256": "290af8d6f71052ef1df9f4dabd6fb08492765347394c47299ceb8a61ce364ad1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_0.npz",
+      "bytes": 2613038,
+      "sha256": "b0533d46550ab850f64bc8b1d67920604254543e9385270b71fc85dab308d0ca"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_1.npz",
+      "bytes": 2599374,
+      "sha256": "954e8ad25197a991c0f8ba47567043b70fc720c2922c7c291eef00bb5e44fc7f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_2.npz",
+      "bytes": 2717853,
+      "sha256": "ccc6f00a624ce15fa12ceb3164f67b2ec1abcc64bde2f3f8c633fedbd496bd7e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_3.npz",
+      "bytes": 2654363,
+      "sha256": "5ac2680b274651d4ff42876d1d02b1e6493b9a82f9da29ff3fa5aea3c014e2ac"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/block_4.npz",
+      "bytes": 2718353,
+      "sha256": "6e5fa2e75f3b590a3a9aa41a53b083b0ebc82aff856173af9d7f81af13be6f8a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_0.npz",
+      "bytes": 1012780,
+      "sha256": "392fb224f6ab0e8d53ca618877fba9cd57d626ec658344070efb14a1e8c789d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_1.npz",
+      "bytes": 1012780,
+      "sha256": "392fb224f6ab0e8d53ca618877fba9cd57d626ec658344070efb14a1e8c789d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_2.npz",
+      "bytes": 1012780,
+      "sha256": "392fb224f6ab0e8d53ca618877fba9cd57d626ec658344070efb14a1e8c789d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_3.npz",
+      "bytes": 1012780,
+      "sha256": "392fb224f6ab0e8d53ca618877fba9cd57d626ec658344070efb14a1e8c789d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/d6_4.npz",
+      "bytes": 1012780,
+      "sha256": "392fb224f6ab0e8d53ca618877fba9cd57d626ec658344070efb14a1e8c789d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_0.npz",
+      "bytes": 1012628,
+      "sha256": "c9fc3a782d621c914ea86e353e27af68aa574b23abf47ba093132ffa294947ba"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_1.npz",
+      "bytes": 1011884,
+      "sha256": "5dc756d6e9892971f3ece4da1624a2c67c17347903f3d4594a6d7abe76456601"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_2.npz",
+      "bytes": 1011899,
+      "sha256": "11a03af8918837d9a8db4bbf67f357d5020d18e9030bcf6c6db64a5797f0b16d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_3.npz",
+      "bytes": 1012283,
+      "sha256": "b9a95ba841101226acb22a593497b0efec4746349c649a2cb62703a8ea47af05"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native1_4.npz",
+      "bytes": 1011890,
+      "sha256": "f8416dfdd1d9ba80e5b5a08607eef492d18c3f91fec7ad1b597828b2164117e0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_0.npz",
+      "bytes": 8711273,
+      "sha256": "0e15f2c27aed39d0b1c633aee8d9fb62c6581351adb72b39cc8cc67129452c8d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_1.npz",
+      "bytes": 8888738,
+      "sha256": "a64b2d48e58afe7b4f570c014dd257275f84a08d3178572b500e37b7ea772fdb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_2.npz",
+      "bytes": 8931656,
+      "sha256": "1931f685305b788f14f682a739180e8d5540a03ff9a49a137d5c0086572a6996"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_3.npz",
+      "bytes": 8956761,
+      "sha256": "fc911bd37703f90450b983950f029c7d95ebd1ce16ed835f3b7f1fe355aa16fb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_4.npz",
+      "bytes": 8941035,
+      "sha256": "b5d94a8642da0d3ffde2ddb1b37415d6720956aa6f567af3e15608bce4ac31ca"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_0.npz",
+      "bytes": 8717049,
+      "sha256": "cee95a28a13edf748c1726fac2d92032ef6f63eb6043e6e1b232248e17f71d88"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_1.npz",
+      "bytes": 8895190,
+      "sha256": "7175069474ff0ae77f6bbf2a48a4c37aae2255f9982351235fd045bccc09c7df"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_2.npz",
+      "bytes": 8939048,
+      "sha256": "eddecdf2964afc90b9f07f43c795194a4f5708135da1d39165b703f8eb055832"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_3.npz",
+      "bytes": 8963882,
+      "sha256": "7a52d29a318abec8cbb595074a11865f5986be52a72f06a61fa0cc2cea460ca5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/native_inner_4.npz",
+      "bytes": 8947615,
+      "sha256": "a94c3d4b9209ba71dbffc14cf55c62c2cffdbd45b1d567dbd9fbda1286475188"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_0.npz",
+      "bytes": 1012582,
+      "sha256": "9a81df0e064e49fddbeed39c8ae9056c75a387036fe9cc519bbaeee2829dabd1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_1.npz",
+      "bytes": 1012582,
+      "sha256": "9a81df0e064e49fddbeed39c8ae9056c75a387036fe9cc519bbaeee2829dabd1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_2.npz",
+      "bytes": 1012582,
+      "sha256": "9a81df0e064e49fddbeed39c8ae9056c75a387036fe9cc519bbaeee2829dabd1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_3.npz",
+      "bytes": 1012582,
+      "sha256": "9a81df0e064e49fddbeed39c8ae9056c75a387036fe9cc519bbaeee2829dabd1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/scaled_4.npz",
+      "bytes": 1012582,
+      "sha256": "9a81df0e064e49fddbeed39c8ae9056c75a387036fe9cc519bbaeee2829dabd1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_0.npz",
+      "bytes": 8738354,
+      "sha256": "54c692278032dac34d3a10588ae7f1ab6fdbf7b4a8f309efb8533e78aa3eb846"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_1.npz",
+      "bytes": 8911901,
+      "sha256": "d06b6bc983ab9ca8140fc5a8f1a98fee63ad50cdeb602d356f8e274c834fa8d5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_2.npz",
+      "bytes": 8959178,
+      "sha256": "16618a6cfd27da7e45b9b7b018de854ac5e86f718472dde362091b2b065e09a8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_3.npz",
+      "bytes": 8986810,
+      "sha256": "1131677eb7a0bc4027af04f710b79caac8e33cfc58997051b9dd2cbc1d0adfe0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/dev/room_normal/wide_4.npz",
+      "bytes": 8970194,
+      "sha256": "44b67206a849d09f6470adf74e1614f9914e26bf7c0ce0d61757f3a55c518abe"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/D0.npy",
+      "bytes": 1205732,
+      "sha256": "1568bc42a6565fadc11e62919a17b517a1a1517cf5fe5906a6832183eedd82e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_0.npz",
+      "bytes": 6306033,
+      "sha256": "1fc20fb4e8ee560e67d5a15e947d17dad96783425cdbe9b886b1e432ac0afbf9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_1.npz",
+      "bytes": 5915732,
+      "sha256": "078cbbbd0ecbb58fd7e5f0b0ec44120178f27740bf6a634b3f9434881def6eb0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_2.npz",
+      "bytes": 6182447,
+      "sha256": "c84a0b500f774fb7fc2d0060c9a52eb4cf68d1d9a71b5f8aee7602e2642dd37c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_3.npz",
+      "bytes": 6112976,
+      "sha256": "39658a56c14c536af69e13fd371acba8eb86bf89c178d291c025340d2592e271"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/block_4.npz",
+      "bytes": 6230927,
+      "sha256": "682d3a511e3a44e4115aca1b3a7507a0f62ed6bc02925b88dcf420e2364285be"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_0.npz",
+      "bytes": 933863,
+      "sha256": "c80c5ccea2813d83b11775e62fc49eb24d98c2917b37b68c7594f98c5639774f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_1.npz",
+      "bytes": 933863,
+      "sha256": "c80c5ccea2813d83b11775e62fc49eb24d98c2917b37b68c7594f98c5639774f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_2.npz",
+      "bytes": 933863,
+      "sha256": "c80c5ccea2813d83b11775e62fc49eb24d98c2917b37b68c7594f98c5639774f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_3.npz",
+      "bytes": 933863,
+      "sha256": "c80c5ccea2813d83b11775e62fc49eb24d98c2917b37b68c7594f98c5639774f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/d6_4.npz",
+      "bytes": 933863,
+      "sha256": "c80c5ccea2813d83b11775e62fc49eb24d98c2917b37b68c7594f98c5639774f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_0.npz",
+      "bytes": 932834,
+      "sha256": "da0467618b2cace79bda51ca0957867c964cece92941b194df0ce6e509178c21"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_1.npz",
+      "bytes": 932655,
+      "sha256": "e141bbe60d83d95961e233f12b8948a90973142e947a2e2c4fa49d3800cff9b2"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_2.npz",
+      "bytes": 933362,
+      "sha256": "71f5d8a0bfca1738fb048e44b99136a1e6a97d63404b227d46f15ad72f6b6804"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_3.npz",
+      "bytes": 931797,
+      "sha256": "74ba3df01ae8a2276ac4be545743ee446f1611d43e55baec8ca17dc4bf9389ae"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native1_4.npz",
+      "bytes": 932405,
+      "sha256": "ddf065edf3f001f395326350832a4f4e8c851d119234b4a82dac98319117da31"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_0.npz",
+      "bytes": 16149676,
+      "sha256": "7d9056c5870a895cce9c1df739ab1414e5b611f9018a363683236f15d484bd54"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_1.npz",
+      "bytes": 16147754,
+      "sha256": "2091aeded56d5b1b34bbd79f2d2faccfcbfc6d52bc18712e569302c8be845e27"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_2.npz",
+      "bytes": 16041280,
+      "sha256": "5a092aa441bfbb636de7f5e538aa7893bf6e0033e412b13c4079da91938a66ef"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_3.npz",
+      "bytes": 16128196,
+      "sha256": "c4178f59090975029aae39d6481584eeaab6ff4b16cf7c7fabb876dc164c09ee"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_4.npz",
+      "bytes": 16142931,
+      "sha256": "c0c0fbd74b7c87be35ba9dfe3c1be7f783e0375d8aaaf7979dc13f6feb2086e1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_0.npz",
+      "bytes": 16150990,
+      "sha256": "c2acd4c254ff66b991d1e8999b7ddc0b54d151ee1343226d16790ecb95ff2b14"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_1.npz",
+      "bytes": 16148355,
+      "sha256": "f232a5b85b48d33e69dcea148c7477dc922557a9d4bc29c38bf775e166e7fbe7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_2.npz",
+      "bytes": 16041598,
+      "sha256": "ff0da45c37c2641a9829d99362e5f227240d9f8c787705d617f366ac5d3f45fb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_3.npz",
+      "bytes": 16129619,
+      "sha256": "502f2c1f40ca112c12077e3aae2579bd40b29161c497017dcf9b962276a186b7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/native_inner_4.npz",
+      "bytes": 16144862,
+      "sha256": "62e58959cc68ba3d2533edcf0ef34bb3ce7d1dc0e97b75137fdb6f078a1ba77e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_0.npz",
+      "bytes": 933694,
+      "sha256": "24b8a335e17750f22fae70a245bc40791c98bf63f6b3ab0f5956707ec35dc6aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_1.npz",
+      "bytes": 933694,
+      "sha256": "24b8a335e17750f22fae70a245bc40791c98bf63f6b3ab0f5956707ec35dc6aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_2.npz",
+      "bytes": 933694,
+      "sha256": "24b8a335e17750f22fae70a245bc40791c98bf63f6b3ab0f5956707ec35dc6aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_3.npz",
+      "bytes": 933694,
+      "sha256": "24b8a335e17750f22fae70a245bc40791c98bf63f6b3ab0f5956707ec35dc6aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/scaled_4.npz",
+      "bytes": 933694,
+      "sha256": "24b8a335e17750f22fae70a245bc40791c98bf63f6b3ab0f5956707ec35dc6aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_0.npz",
+      "bytes": 16169134,
+      "sha256": "55fb6c9a5dadb29be520d435f67ab078fda48a4e4830cab8b6f75813f7470416"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_1.npz",
+      "bytes": 16165974,
+      "sha256": "a76010d30cfe5b3d6e62757e7967531cdf58d73fd20d930f479a9d57d5f06d91"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_2.npz",
+      "bytes": 16057019,
+      "sha256": "b28cb4c4e64ba5c6769f6c0030f1c8d95830900a53fb4d220dbd15eed12fbc69"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_3.npz",
+      "bytes": 16145659,
+      "sha256": "3cc6fefc5d02a2ca415f21854f365b931efaac93d7e43ecfb434baafb15994df"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_limited/wide_4.npz",
+      "bytes": 16161967,
+      "sha256": "686a5db8ee1d7db98abb4b3f36916b76e5eb87eb4676e12d65dcfaf332e0f372"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/D0.npy",
+      "bytes": 2009468,
+      "sha256": "27eb8d3a333ea1f226cff5008d605a6b3e5d5647ed7034f77104a24f17a3710d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_0.npz",
+      "bytes": 9670558,
+      "sha256": "7b03cc034cf6a1eadf1af06ca860f9c8624e904fbe6fac477c868ba77a4524c4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_1.npz",
+      "bytes": 9044576,
+      "sha256": "c0021f84cad5e1e04e82ce6d8a6238b898adcaa383f3689f389eb9faf40261a3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_2.npz",
+      "bytes": 9523586,
+      "sha256": "e8c41a6f63da29048ef26945d6c5dcf121b19155b1a75b78db02fc93d0f61d60"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_3.npz",
+      "bytes": 9375298,
+      "sha256": "c67243f9e157e9144357f6c626adf368483183edda5c133f31a8da2675bb188e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/block_4.npz",
+      "bytes": 9603435,
+      "sha256": "f8eeacf8c4f32bf3dd7dafc67bb43ee799b22f0cb32e78aa143285b42fecbd53"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_0.npz",
+      "bytes": 1501560,
+      "sha256": "2535bdd097a99f1f3f2028ef5f0c004f914b92b8cb72cb4e740e28671c54e236"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_1.npz",
+      "bytes": 1501560,
+      "sha256": "2535bdd097a99f1f3f2028ef5f0c004f914b92b8cb72cb4e740e28671c54e236"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_2.npz",
+      "bytes": 1501560,
+      "sha256": "2535bdd097a99f1f3f2028ef5f0c004f914b92b8cb72cb4e740e28671c54e236"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_3.npz",
+      "bytes": 1501560,
+      "sha256": "2535bdd097a99f1f3f2028ef5f0c004f914b92b8cb72cb4e740e28671c54e236"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/d6_4.npz",
+      "bytes": 1501560,
+      "sha256": "2535bdd097a99f1f3f2028ef5f0c004f914b92b8cb72cb4e740e28671c54e236"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_0.npz",
+      "bytes": 1500874,
+      "sha256": "76676259b3a10e9ae69af63fb62e10266cf1a7629f0fcb2215038e36cbea82d9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_1.npz",
+      "bytes": 1500345,
+      "sha256": "b0c7f40a0ca5371296fac276952fc2841ec27077cf357879f46eccb926e1aa53"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_2.npz",
+      "bytes": 1500656,
+      "sha256": "dabcca578df611a36331db3ac82f03a1378000273ed804af1625d5d223f10cdc"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_3.npz",
+      "bytes": 1498942,
+      "sha256": "9f6ece132a5487ce56576ca477017222fae339bb739550afd5a4035b6735a812"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native1_4.npz",
+      "bytes": 1499703,
+      "sha256": "e49c5bbcaa0a42ce462a3b6a6b6d99a9db32e38d435cff26d1d03b0c72bf99f8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_0.npz",
+      "bytes": 25801990,
+      "sha256": "aa82800aaeca88d592c80edf897df57f275d9f79703c02632e91701320204e55"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_1.npz",
+      "bytes": 25795402,
+      "sha256": "e1823c43a91ccf9018a4b00d305c449e465890260539e2e089e5e093d831fd7a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_2.npz",
+      "bytes": 25610075,
+      "sha256": "36098a0d65083800cf20c894c5fde3dc9685c27a0a2a9570dbcc8aae307b9a68"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_3.npz",
+      "bytes": 25763130,
+      "sha256": "7bf93cb1126020d6fea21b36eda6997092ac3b679745d1fe23dc41fb510b3776"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_4.npz",
+      "bytes": 25802886,
+      "sha256": "c1f6ce096402a3dfed9a3e508eccbb670312d89fd762f8cf4893e62a00e0705c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_0.npz",
+      "bytes": 25803006,
+      "sha256": "5c521a93b6cb4a8884cc1630ca10854063518d73879d6769b0ffe513f2a2a44a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_1.npz",
+      "bytes": 25797207,
+      "sha256": "b75722791b024573edb79f74c8478b9bb1a1fb39d3daf2d2e48449769a9ea9e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_2.npz",
+      "bytes": 25611184,
+      "sha256": "007b04e54baa48dec08416d0299da97f231965f44641afce94b35f362970ed6d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_3.npz",
+      "bytes": 25763869,
+      "sha256": "81a693ecc067ab8cb98bd53a75cbfe9298457924b92a4c039ba735e073d4356b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/native_inner_4.npz",
+      "bytes": 25803310,
+      "sha256": "4a642fa42e4239debf3e094dfc20fdb18bf66775690b28ceb7d14d6e7e8d2944"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_0.npz",
+      "bytes": 1501256,
+      "sha256": "4569d86a66947315da0837e87e18abe79fdc53cd6551c1be577149c99e023cb7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_1.npz",
+      "bytes": 1501256,
+      "sha256": "4569d86a66947315da0837e87e18abe79fdc53cd6551c1be577149c99e023cb7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_2.npz",
+      "bytes": 1501256,
+      "sha256": "4569d86a66947315da0837e87e18abe79fdc53cd6551c1be577149c99e023cb7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_3.npz",
+      "bytes": 1501256,
+      "sha256": "4569d86a66947315da0837e87e18abe79fdc53cd6551c1be577149c99e023cb7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/scaled_4.npz",
+      "bytes": 1501256,
+      "sha256": "4569d86a66947315da0837e87e18abe79fdc53cd6551c1be577149c99e023cb7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_0.npz",
+      "bytes": 25824993,
+      "sha256": "254dd5a6b4241f124cb4efa71b60901182eebc21eecfab7bcca0489ffacb739b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_1.npz",
+      "bytes": 25813630,
+      "sha256": "190fea5433a965ff5d6264e9c2fa153cffd7fe8949a7a93966975aa840a8af34"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_2.npz",
+      "bytes": 25628768,
+      "sha256": "e633cbfd1da90a06be446d6858614f110e4d442e571a22599e5849984b045829"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_3.npz",
+      "bytes": 25779799,
+      "sha256": "5f13e2d2f316bffbfaac208ec9b80e6b1d58c0f7f3e35f51258692f67e283841"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/counter_normal/wide_4.npz",
+      "bytes": 25822219,
+      "sha256": "3eaadc2c74db5ae601800cf53a88e0a2aa9658dc10ea978376844f423d025b41"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/D0.npy",
+      "bytes": 1074156,
+      "sha256": "5b27cc336c6936d626cec7eed061f458875400edbb728607304fd47c9a14cd17"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_0.npz",
+      "bytes": 4384931,
+      "sha256": "140abf0f2c7ab1a0d9dc4d6b8ab365d50389aec4f0c1a813dc57f014a57a74c5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_1.npz",
+      "bytes": 4347037,
+      "sha256": "79613aad49e27dc7b22432e219aebd14314ffd78755b93e02f58272f617c9cc3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_2.npz",
+      "bytes": 4463932,
+      "sha256": "e492c7b1aaab70039a7c7fc9eaf3a337e3426db120e6f1fdabc142e487d55bb2"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_3.npz",
+      "bytes": 4593086,
+      "sha256": "31063e3ab2357d330488ade1b1ae6869bb114d2eaf5c0e9d8b1cfba8aaa64018"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/block_4.npz",
+      "bytes": 4382573,
+      "sha256": "ee6943935759c77033d12e3d0c89ec4a14a229d8189460b859ad726e4c164223"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_0.npz",
+      "bytes": 884760,
+      "sha256": "5a9e13ab01baa4e3ca09be155b0a9a07be806e2165f8bef7c24daa949b3fbbbb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_1.npz",
+      "bytes": 884760,
+      "sha256": "5a9e13ab01baa4e3ca09be155b0a9a07be806e2165f8bef7c24daa949b3fbbbb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_2.npz",
+      "bytes": 884760,
+      "sha256": "5a9e13ab01baa4e3ca09be155b0a9a07be806e2165f8bef7c24daa949b3fbbbb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_3.npz",
+      "bytes": 884760,
+      "sha256": "5a9e13ab01baa4e3ca09be155b0a9a07be806e2165f8bef7c24daa949b3fbbbb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/d6_4.npz",
+      "bytes": 884760,
+      "sha256": "5a9e13ab01baa4e3ca09be155b0a9a07be806e2165f8bef7c24daa949b3fbbbb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_0.npz",
+      "bytes": 884013,
+      "sha256": "fdb80fbaaa05bc1520550a0f6e3e534ac57b8ca2c39092c21dd1905ca7de2edd"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_1.npz",
+      "bytes": 883685,
+      "sha256": "d6fcf768b202c93f3bdbd726f9d63d0781b761d60426f0259b3f2523db4e820e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_2.npz",
+      "bytes": 883646,
+      "sha256": "91223b3769fe41d7cc6470b33d9cc565e233ba104c558b6ba52778e1784427bb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_3.npz",
+      "bytes": 883871,
+      "sha256": "fc2ee21ebbacf5f38a82e389b2dc7fe72c53f12d66886b7a5e09724d386e0766"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native1_4.npz",
+      "bytes": 884244,
+      "sha256": "dda2ed6e901633e3eb56a865508f7cdb80045959f4cbd24ae82213ecda52e136"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_0.npz",
+      "bytes": 15182416,
+      "sha256": "c1db961e5c21fd95d20120b6dc47e0875a71eede1fa2166f993d11b6f7d89537"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_1.npz",
+      "bytes": 15186287,
+      "sha256": "84a9f053e9250e384c46e63b1016fce9ae0b7e436c6af135db3e4b44f689df37"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_2.npz",
+      "bytes": 15126826,
+      "sha256": "088e6fb2c749014c4f3de625ee3bcbdd26746625e41c3dc5d0f99291d3671446"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_3.npz",
+      "bytes": 15182732,
+      "sha256": "85157ec214cdecb0fd42383b2aebbb270863122e1742ce58f56fa30b78f2ba9d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_4.npz",
+      "bytes": 15199903,
+      "sha256": "6d516500d9ee059e4020055467353e3226800dce42183f052789fd914842fda0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_0.npz",
+      "bytes": 15179184,
+      "sha256": "e147a52831ed7f0186cba998556c381a25610d895895821fc482b7b80beb9ff1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_1.npz",
+      "bytes": 15184932,
+      "sha256": "032b2979e2e0338ae53c19407db005c2f22ab0e3c28dba6f727f1b74c55f18b5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_2.npz",
+      "bytes": 15124414,
+      "sha256": "f7ee9046b4c386c08a58ec34fbe970127f06e2856ddbd6ef07e09566c5c28775"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_3.npz",
+      "bytes": 15181184,
+      "sha256": "ff2c870f87d20c15b6a89a01547ca4931b17ec3784ebacc03fd4ae5bb8fab354"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/native_inner_4.npz",
+      "bytes": 15197494,
+      "sha256": "b6c4079a1698e9a659b25bb51d0b1b0891084a073bd2d5fe63c82ed1f104401d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_0.npz",
+      "bytes": 884727,
+      "sha256": "48bdc6753560fc6e46d6e794d10ff54269ad78b05815b0bc0477ac29c4c5bb0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_1.npz",
+      "bytes": 884727,
+      "sha256": "48bdc6753560fc6e46d6e794d10ff54269ad78b05815b0bc0477ac29c4c5bb0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_2.npz",
+      "bytes": 884727,
+      "sha256": "48bdc6753560fc6e46d6e794d10ff54269ad78b05815b0bc0477ac29c4c5bb0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_3.npz",
+      "bytes": 884727,
+      "sha256": "48bdc6753560fc6e46d6e794d10ff54269ad78b05815b0bc0477ac29c4c5bb0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/scaled_4.npz",
+      "bytes": 884727,
+      "sha256": "48bdc6753560fc6e46d6e794d10ff54269ad78b05815b0bc0477ac29c4c5bb0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_0.npz",
+      "bytes": 15198733,
+      "sha256": "78bda287224071ded96c48fcef23f5fbdc8f4f99419fdadc7d64530305d35914"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_1.npz",
+      "bytes": 15203360,
+      "sha256": "053eccce314b09d081e5439469b7608b891e7ddfefe80272a4053dea73d0daf6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_2.npz",
+      "bytes": 15140548,
+      "sha256": "11e09395163bd3da41c215b98a3a99225de512ea95b84c14028f95aebcf4488f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_3.npz",
+      "bytes": 15199203,
+      "sha256": "77bbd3df504d97c5ec1d9d0fd82ae9aad7b55f046442d2cedadb1ec8b06e7528"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_limited/wide_4.npz",
+      "bytes": 15214703,
+      "sha256": "f41fbf9a0739787a1016186182d54e6d84a352798f5536d1a5b24e3c77e79bd0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/D0.npy",
+      "bytes": 1790172,
+      "sha256": "5a6cb8fc88d895c6ff7b9001cb94814fe088bbf7419300c737206d0d8177f653"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_0.npz",
+      "bytes": 6778004,
+      "sha256": "ca2a7fea7cbc35be7368285deb7983611bb35dcbf3e417fda6b307524406b349"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_1.npz",
+      "bytes": 6703310,
+      "sha256": "d14a37baf9ea8a387d2cf767d70fd537ac8e76ab2d06f7d2829a83bb4c804773"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_2.npz",
+      "bytes": 6881810,
+      "sha256": "de670c8a180c1f9872622cedfb3594f0eb292eb6c6392198ddf7e2c65513a3b4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_3.npz",
+      "bytes": 7168618,
+      "sha256": "8f85d3b49db5beda2fb23ec6580d6ca3df6455c04f6c7cb0c07f931a644afcf0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/block_4.npz",
+      "bytes": 6820978,
+      "sha256": "6675c95db2c2a83ece44ba26eda25fca81bf2c7daf0f0e9802d63a449d2acdef"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_0.npz",
+      "bytes": 1452649,
+      "sha256": "1488ffd3229c523fe1f4a5e5497580e6587275d5ff980f9cd3dfe391eed95314"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_1.npz",
+      "bytes": 1452649,
+      "sha256": "1488ffd3229c523fe1f4a5e5497580e6587275d5ff980f9cd3dfe391eed95314"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_2.npz",
+      "bytes": 1452649,
+      "sha256": "1488ffd3229c523fe1f4a5e5497580e6587275d5ff980f9cd3dfe391eed95314"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_3.npz",
+      "bytes": 1452649,
+      "sha256": "1488ffd3229c523fe1f4a5e5497580e6587275d5ff980f9cd3dfe391eed95314"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/d6_4.npz",
+      "bytes": 1452649,
+      "sha256": "1488ffd3229c523fe1f4a5e5497580e6587275d5ff980f9cd3dfe391eed95314"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_0.npz",
+      "bytes": 1452322,
+      "sha256": "ef290468369f0264209ec45fe6561ad230d915490ef63622ebcb7d75a010d4e7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_1.npz",
+      "bytes": 1451452,
+      "sha256": "9ad33919692c4bba9a537e6be892b81202ac134450557b46870b6d16f25f1176"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_2.npz",
+      "bytes": 1452083,
+      "sha256": "62a5a9894a95d59e9f6f5726963fe6ab2cb09ee37e7c544c5519d8095e163cc7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_3.npz",
+      "bytes": 1451526,
+      "sha256": "6c24336f0ce3cad58215c0abe96867b6b48870948f86817398eee0915d335ead"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native1_4.npz",
+      "bytes": 1451869,
+      "sha256": "fa52cd0d058bf244ef6e2671b70abeda41e9e77bd4e3735b53e758ba8cb64f54"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_0.npz",
+      "bytes": 24848832,
+      "sha256": "d638907a7134534facf76d395029f339b55b6ac5ac6b2c32e0ebade2e80c7e1a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_1.npz",
+      "bytes": 24846240,
+      "sha256": "f869b2a4091eab779462d6bce871e989bb8b8a3b451bea03603f58e8aef08dc9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_2.npz",
+      "bytes": 24737401,
+      "sha256": "37ac84f0c0a087dd58b618b240ab6d3aa131aa29511c24f1fd7b18a31f2af272"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_3.npz",
+      "bytes": 24842405,
+      "sha256": "1f46aa9a2d1b371a85b49b714e4c07799023c9dccfc4082ee6d8aeba31dddd93"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_4.npz",
+      "bytes": 24885700,
+      "sha256": "7c4d7d1b76d1df5581cf910abef7de993e2302d0105f4835539482efbfaecc2b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_0.npz",
+      "bytes": 24845387,
+      "sha256": "1e372eadfdae8e4565065b1d2bbabd5f352caddd10dda18b1b4aeaafc2228a95"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_1.npz",
+      "bytes": 24844115,
+      "sha256": "ae4a2193fedcfa046389a3e6b9d81d4d841872c2ff85f50979f40f5a0a98ae6b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_2.npz",
+      "bytes": 24733202,
+      "sha256": "90b8c26f0a767499989157689a90688a44e83ce0901495b039ad94dd32a66c2a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_3.npz",
+      "bytes": 24838510,
+      "sha256": "fd4f048df434e0fd08d256674d4d186fcddd6c0622c48a925a81b253edd569e7"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/native_inner_4.npz",
+      "bytes": 24883224,
+      "sha256": "1a35bce11bff692bede0286230af081a79567f83cb99c098b19574d5b54af266"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_0.npz",
+      "bytes": 1452755,
+      "sha256": "83554fdeea3d72c4ea27d0349a90fd35fcefe4b73373232685668c84966f3ab5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_1.npz",
+      "bytes": 1452755,
+      "sha256": "83554fdeea3d72c4ea27d0349a90fd35fcefe4b73373232685668c84966f3ab5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_2.npz",
+      "bytes": 1452755,
+      "sha256": "83554fdeea3d72c4ea27d0349a90fd35fcefe4b73373232685668c84966f3ab5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_3.npz",
+      "bytes": 1452755,
+      "sha256": "83554fdeea3d72c4ea27d0349a90fd35fcefe4b73373232685668c84966f3ab5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/scaled_4.npz",
+      "bytes": 1452755,
+      "sha256": "83554fdeea3d72c4ea27d0349a90fd35fcefe4b73373232685668c84966f3ab5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_0.npz",
+      "bytes": 24873712,
+      "sha256": "c31e7fc06cf57a6798cb25cb1b44468f61d7787e0ef47de01684985c0ce19a14"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_1.npz",
+      "bytes": 24872497,
+      "sha256": "fdd486b3d21efda5eb600856b36a79efe703b79b7aa1f093b5f2f1112315a8f8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_2.npz",
+      "bytes": 24753759,
+      "sha256": "99760516a705c28e9715159c34e7c5dcb413f53881dcbc4c94de6ef605e232c0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_3.npz",
+      "bytes": 24864037,
+      "sha256": "d76bbbcca3588ef9a261a379a9fb1d02728a4b6a3f0db690af5433459ad8bb76"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/garden_normal/wide_4.npz",
+      "bytes": 24908777,
+      "sha256": "0cf7101d4f432eddb3731a454175694bccfd9912280ea508c2ad78e9cefc7212"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/D0.npy",
+      "bytes": 286504,
+      "sha256": "d255c48ae28e7d2eb2a9ff4bb7f639147ea94260db72e4265ecfc75dec32813b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_0.npz",
+      "bytes": 1040201,
+      "sha256": "efabcd71a82e3f5a63540bc52940b92e5c5f6babcc27e5cb148334eac3e27bea"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_1.npz",
+      "bytes": 952594,
+      "sha256": "d74c37dcfd5eef3cd5d76db197ba9865c54c66af258c2d2d1d5e64145afd444a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_2.npz",
+      "bytes": 980619,
+      "sha256": "c5cf9e20c0083dd1107814bf9ee9f58d7abcf60d0c73c10104a01f53faeb4ac8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_3.npz",
+      "bytes": 1015194,
+      "sha256": "622cb106a77840d5f1aca0735fcb700f6262bbb6421b0f8199db0103f717c02c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/block_4.npz",
+      "bytes": 975022,
+      "sha256": "0d24628e7d1d707466d534bd734f571950473428492459796d55baaef92161e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_0.npz",
+      "bytes": 190782,
+      "sha256": "430a60b9142cd3a90db2f0eda9b5d55001d298615812e31970f67aee507aa0c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_1.npz",
+      "bytes": 190782,
+      "sha256": "430a60b9142cd3a90db2f0eda9b5d55001d298615812e31970f67aee507aa0c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_2.npz",
+      "bytes": 190782,
+      "sha256": "430a60b9142cd3a90db2f0eda9b5d55001d298615812e31970f67aee507aa0c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_3.npz",
+      "bytes": 190782,
+      "sha256": "430a60b9142cd3a90db2f0eda9b5d55001d298615812e31970f67aee507aa0c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/d6_4.npz",
+      "bytes": 190782,
+      "sha256": "430a60b9142cd3a90db2f0eda9b5d55001d298615812e31970f67aee507aa0c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_0.npz",
+      "bytes": 190833,
+      "sha256": "882c53fcb64c2c73ecc02d1523fc686431d48fd286f7ec9c2637b0047db2eee1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_1.npz",
+      "bytes": 191032,
+      "sha256": "185941200cbbe7b827eb1e46e73f2fe44345557f7e83f9aaaf47a7078753b65a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_2.npz",
+      "bytes": 190787,
+      "sha256": "116af02a3c9528a0eed158af9d8863b96f954291c3be62ae035a7fb6ed59142d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_3.npz",
+      "bytes": 190932,
+      "sha256": "1c04b17dbaac6efc7d67afce8c69ce8afc54d7ab232609a85bfbeb90eed6340e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native1_4.npz",
+      "bytes": 190806,
+      "sha256": "e4c15011ee223bba4910bf2fdba850d8541fa1bb2e3591d7e0b34b03d333bee3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_0.npz",
+      "bytes": 2918770,
+      "sha256": "85cdf9c7a5acbd72fdb1baf2c4a30f9fbd448e5a4694b7b1864f30743f4f78df"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_1.npz",
+      "bytes": 2920051,
+      "sha256": "d466fa9d1bfa824d3b483120370e425091b52c3a1c46b6aba53f27cb616b840c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_2.npz",
+      "bytes": 2811477,
+      "sha256": "f65a251af0e5a5e5c1de75add0a1b8e588dae3ac1511bc9ac5c3fb49f148ef9b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_3.npz",
+      "bytes": 2907513,
+      "sha256": "1b9755de064d3ff311556edb503d5a3678dd276a8a0a41d5278f7b83970a2d1d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_4.npz",
+      "bytes": 2921732,
+      "sha256": "823d5ddbfa06a72e93062ae9c08f6103c7426e34852b9e708440dbfc2b99df19"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_0.npz",
+      "bytes": 2919187,
+      "sha256": "6e7764fe4571e3eed5f6f1b19dd6b575d5e059082ed75302f792c3f40b0af052"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_1.npz",
+      "bytes": 2920468,
+      "sha256": "56434c54b2cacf34b0d3c3654effcf0208ae40f034732c1895b607b6d89adcd6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_2.npz",
+      "bytes": 2811772,
+      "sha256": "794019a1166760f54ad5f92b13f92096e704f4c8a673f922281057516e8a5786"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_3.npz",
+      "bytes": 2907872,
+      "sha256": "24500923b3fb35f0522f58a4621bafc493db5e9ff4cc62019a578f1744d48a6a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/native_inner_4.npz",
+      "bytes": 2922017,
+      "sha256": "5ec660a7e7278925921ac6b3ecceb2805448183f7dda77ef3269d487713fb97d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_0.npz",
+      "bytes": 190723,
+      "sha256": "ba94befe4d6079210ea9bbc34ec8a74f086fc5b4bcda614f0f2df7ab977d620f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_1.npz",
+      "bytes": 190723,
+      "sha256": "ba94befe4d6079210ea9bbc34ec8a74f086fc5b4bcda614f0f2df7ab977d620f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_2.npz",
+      "bytes": 190723,
+      "sha256": "ba94befe4d6079210ea9bbc34ec8a74f086fc5b4bcda614f0f2df7ab977d620f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_3.npz",
+      "bytes": 190723,
+      "sha256": "ba94befe4d6079210ea9bbc34ec8a74f086fc5b4bcda614f0f2df7ab977d620f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/scaled_4.npz",
+      "bytes": 190723,
+      "sha256": "ba94befe4d6079210ea9bbc34ec8a74f086fc5b4bcda614f0f2df7ab977d620f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_0.npz",
+      "bytes": 2921814,
+      "sha256": "1886de0e6ef14a86dfdc9dedcbf7fa22a089ac695ebac8a16af59d76e98e7750"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_1.npz",
+      "bytes": 2922794,
+      "sha256": "18b9143718a9a5445ccf3afb997816690634f97a08ce14eeaae10aea8534faa3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_2.npz",
+      "bytes": 2814696,
+      "sha256": "be785b4e23d5e04465e836eeb42e9f776c3a0edf56f15d24c1622a9494ece662"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_3.npz",
+      "bytes": 2910041,
+      "sha256": "85c0efe029f50fe69f3cd706ddf3bdf1cb6a40fd28841643faea8da6a0dda43f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_limited/wide_4.npz",
+      "bytes": 2925067,
+      "sha256": "38bca1ca49e464027edb85bfb62270e33a544d238dda5bd4390feefdb269c935"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/D0.npy",
+      "bytes": 477424,
+      "sha256": "d88e3da4300f859ed38c5e810f42617848acef275c23bb40e2eee9d5ac21d2d1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_0.npz",
+      "bytes": 1523426,
+      "sha256": "f3643a1c765779f2734a60933c30efb008d6b69698f8f34bfec43e76d997557f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_1.npz",
+      "bytes": 1393586,
+      "sha256": "bc813edad936eb9190d482355bd87d9a61920a1b54f80e37c274310939da22f4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_2.npz",
+      "bytes": 1432466,
+      "sha256": "94f036370abb4eca82229c83d270646dcb3b8f798abd0a49465ca5afa57fe181"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_3.npz",
+      "bytes": 1496745,
+      "sha256": "c2a021d511692109656747f679a830810e61f1a69417bbeb122ff657a3eef939"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/block_4.npz",
+      "bytes": 1442370,
+      "sha256": "a10966abeafc3843a2455e5684ce3d988e5bf256382a1f13c69c30e22fbcc345"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_0.npz",
+      "bytes": 299070,
+      "sha256": "0f6858ebeff9c4f74e04268a147be8154a45c51b6695926dad91d69f7614e69f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_1.npz",
+      "bytes": 299070,
+      "sha256": "0f6858ebeff9c4f74e04268a147be8154a45c51b6695926dad91d69f7614e69f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_2.npz",
+      "bytes": 299070,
+      "sha256": "0f6858ebeff9c4f74e04268a147be8154a45c51b6695926dad91d69f7614e69f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_3.npz",
+      "bytes": 299070,
+      "sha256": "0f6858ebeff9c4f74e04268a147be8154a45c51b6695926dad91d69f7614e69f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/d6_4.npz",
+      "bytes": 299070,
+      "sha256": "0f6858ebeff9c4f74e04268a147be8154a45c51b6695926dad91d69f7614e69f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_0.npz",
+      "bytes": 299305,
+      "sha256": "2d8c60f925dce516064df22a6baef3f90cab160671c02790969e9b244d75c46e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_1.npz",
+      "bytes": 299592,
+      "sha256": "dc25e0f5936309e866677e61d598cd79a6426271b035e7074449d4d5cc04354e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_2.npz",
+      "bytes": 299655,
+      "sha256": "63cecdde3e3784e83fc21b1f2db3e2285dfd2e9d4d86f5949da0e858ffc0c291"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_3.npz",
+      "bytes": 299268,
+      "sha256": "3fe080cbb6f9b97fa106d9af66b733ae462785108c63df042be598c15302951b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native1_4.npz",
+      "bytes": 298749,
+      "sha256": "6f79748d97b1076f434660bcfa456a7e119affcc95403b58c80208aaee03f1a1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_0.npz",
+      "bytes": 4561597,
+      "sha256": "69cb68873a024d21f4130c80be4ce189da4c7a910c84d875fff0d9193c250303"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_1.npz",
+      "bytes": 4564041,
+      "sha256": "5b1107d82491316998b53f81e3af7c69716da3d26ebfab4fbce93933c5cc629f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_2.npz",
+      "bytes": 4396434,
+      "sha256": "caf702c9ad1f5917ef8aad0b31cdc3dfc552d7de6c89239274533dcbbb447b5d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_3.npz",
+      "bytes": 4536357,
+      "sha256": "dd67b2cc03373189e3e7abae0d0e32e9a72d476f0f4053ecbff1e3acc10567f9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_4.npz",
+      "bytes": 4565928,
+      "sha256": "95877f1e632bbfcc152cd810db99d4de4ff9e95a408e1580dc09557332cbd9f8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_0.npz",
+      "bytes": 4562883,
+      "sha256": "c248e09e7d5057c57bceabdfc65576bf770a8e2f69dd2c4c68f109d5e72bc3c5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_1.npz",
+      "bytes": 4565269,
+      "sha256": "318ea2f86a215586e4b766d2e72e0039beefc39dea1975ccf6b6352403710f60"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_2.npz",
+      "bytes": 4397488,
+      "sha256": "b485baf5303543613b724ddd91579bf24b3578723f4aaf876bc26bb1bdc9ebe3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_3.npz",
+      "bytes": 4536623,
+      "sha256": "ecc788ac6b0a75eba69d5732e1f82d816cd2f3d5dd825df2eeea7cfc120668c8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/native_inner_4.npz",
+      "bytes": 4566987,
+      "sha256": "8a27ce3b263e44c0307e8992f83b60a7be9f7d63739402054029ea9f76fc404d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_0.npz",
+      "bytes": 299052,
+      "sha256": "ea0f519a019ca972f8412699b865b5ef34fd2080e23669883227f320ef642158"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_1.npz",
+      "bytes": 299052,
+      "sha256": "ea0f519a019ca972f8412699b865b5ef34fd2080e23669883227f320ef642158"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_2.npz",
+      "bytes": 299052,
+      "sha256": "ea0f519a019ca972f8412699b865b5ef34fd2080e23669883227f320ef642158"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_3.npz",
+      "bytes": 299052,
+      "sha256": "ea0f519a019ca972f8412699b865b5ef34fd2080e23669883227f320ef642158"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/scaled_4.npz",
+      "bytes": 299052,
+      "sha256": "ea0f519a019ca972f8412699b865b5ef34fd2080e23669883227f320ef642158"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_0.npz",
+      "bytes": 4566134,
+      "sha256": "f75afae482b7132c2b00a22ce70882161217dcf22da97121cb869594c9cb68cb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_1.npz",
+      "bytes": 4568255,
+      "sha256": "bcab18c616f0963eb2f8e0ebe55858bbfeddced002ec07f4db94536b23b50afa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_2.npz",
+      "bytes": 4399950,
+      "sha256": "32c9d9a6edd4a4cf69e0e25a097b05861c355d5afc2c2057d6ac9329f22c87ef"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_3.npz",
+      "bytes": 4539531,
+      "sha256": "701e587f9f754479c02f1c2fbb12f578b3b7a579f9be61bce1f57a23365179fd"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/playroom_normal/wide_4.npz",
+      "bytes": 4569643,
+      "sha256": "544f48ba6a5b59a9d986029758c736efdaa4208d70cff65529567d7689632a79"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/D0.npy",
+      "bytes": 1052980,
+      "sha256": "71d18e77deabe15e97afe4195a7994ffa7e74a90bfbe549b23613a20364af365"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_0.npz",
+      "bytes": 3053965,
+      "sha256": "1228ab9e49501de0946e35d3c2dc7f78d1dca8a900238824971dc0b907ab1ea4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_1.npz",
+      "bytes": 3033544,
+      "sha256": "17133dbab464a66eed792117bb11109dce4fdbce8734ad843115001579e4f648"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_2.npz",
+      "bytes": 3081398,
+      "sha256": "9b2b226788f29494c47c220f5b5dde74e37c7f50f7d7bf0da08f8e97301f000a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_3.npz",
+      "bytes": 3507118,
+      "sha256": "e255487dfae6a03e88d1660ed676f737c068aaeb15ee16ca1921baf9fd42e4bb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/block_4.npz",
+      "bytes": 3278203,
+      "sha256": "524acae02ade6f9363899ce3260b0ac594586a8a30b77f09dca38090efbda1ff"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_0.npz",
+      "bytes": 673739,
+      "sha256": "43692d91acc63e36c67dd23b324215760b6fb130c057c91a673f885ac520ed02"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_1.npz",
+      "bytes": 673739,
+      "sha256": "43692d91acc63e36c67dd23b324215760b6fb130c057c91a673f885ac520ed02"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_2.npz",
+      "bytes": 673739,
+      "sha256": "43692d91acc63e36c67dd23b324215760b6fb130c057c91a673f885ac520ed02"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_3.npz",
+      "bytes": 673739,
+      "sha256": "43692d91acc63e36c67dd23b324215760b6fb130c057c91a673f885ac520ed02"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/d6_4.npz",
+      "bytes": 673739,
+      "sha256": "43692d91acc63e36c67dd23b324215760b6fb130c057c91a673f885ac520ed02"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_0.npz",
+      "bytes": 674338,
+      "sha256": "2f6f9ea38f0b2de4f8c72df80eac33af2b1eda57ae540e852527c5edf84b9b83"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_1.npz",
+      "bytes": 674106,
+      "sha256": "17e97c719b9676d0eb9226ae94418fea9bebd6b8c5f5dc8f69f0afb93ee37d08"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_2.npz",
+      "bytes": 675011,
+      "sha256": "6dcbe65e553de6446e4571ef478f973f5010dd853133cfebff8e84a3510944ce"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_3.npz",
+      "bytes": 673573,
+      "sha256": "02054f9880044c0ce99fb7847a46a667f86b4049ffbb7d593a26f509a8427b56"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native1_4.npz",
+      "bytes": 673733,
+      "sha256": "ca7e3544b54e35354e384969dbc91f1901d06249d37d76940f584080ac8eeb08"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_0.npz",
+      "bytes": 11336435,
+      "sha256": "f2d1d3baddb86ab5a14076dd9b178b3ef6aa2dd686fdd7f5ccdd3a8b994d8677"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_1.npz",
+      "bytes": 11339960,
+      "sha256": "f8373a267236b2ba8c6513c5facefbb880f9cc931f13c7411ed6fc687220b22e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_2.npz",
+      "bytes": 11250665,
+      "sha256": "2df41837a97240322afba91fdfcbfe56e939dbc5ffb37135a93ecf460612f950"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_3.npz",
+      "bytes": 11313276,
+      "sha256": "aea4bd3436b6a28a51f0442ee5738f32f578f4b9be80efd5e6541ed1bb500ffc"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_4.npz",
+      "bytes": 11359182,
+      "sha256": "73f35135480c2fb40476b51fe41389b20909facfbbf795489e88133d8df1ddcb"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_0.npz",
+      "bytes": 11338878,
+      "sha256": "e559b0d46722d27ffd12ecd634ed1755649e6c4f9553dbbd0be44f827c7d048c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_1.npz",
+      "bytes": 11341104,
+      "sha256": "58f658e1bb7fb7ec57ca4cf5d53da69fa151ab1c90a3cc5e5fa3de0c35bcd5b6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_2.npz",
+      "bytes": 11251336,
+      "sha256": "d243d39aaa7ea6d1181776448af4302afdc80b1f1d7c4baaf660075e4ecb3782"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_3.npz",
+      "bytes": 11314594,
+      "sha256": "2fbbe064691dded99316221a7c7102dc79cfa714c5b7296662686af16961e194"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/native_inner_4.npz",
+      "bytes": 11358660,
+      "sha256": "205248de7b283d34367be6315661724f890d30d8d391360670fcb12278e7c826"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_0.npz",
+      "bytes": 673579,
+      "sha256": "2aa7f9e13ff715943689e0fc0320f2d9004943859b7b3158550109fba35a03e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_1.npz",
+      "bytes": 673579,
+      "sha256": "2aa7f9e13ff715943689e0fc0320f2d9004943859b7b3158550109fba35a03e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_2.npz",
+      "bytes": 673579,
+      "sha256": "2aa7f9e13ff715943689e0fc0320f2d9004943859b7b3158550109fba35a03e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_3.npz",
+      "bytes": 673579,
+      "sha256": "2aa7f9e13ff715943689e0fc0320f2d9004943859b7b3158550109fba35a03e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/scaled_4.npz",
+      "bytes": 673579,
+      "sha256": "2aa7f9e13ff715943689e0fc0320f2d9004943859b7b3158550109fba35a03e4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_0.npz",
+      "bytes": 11341791,
+      "sha256": "92fd55c3fc091b9c32f8c44eae6e9f6dcdc3f9ebb3721760bc0483ae19ccdeb4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_1.npz",
+      "bytes": 11342812,
+      "sha256": "e1e975f15a4535c0cf521e3735a7e3cd8064f263a3fdc46805cadb777719e272"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_2.npz",
+      "bytes": 11253803,
+      "sha256": "f54a7c587398fe207db37816c49d1125bb1ecc29743301b11b8d31d2968b83aa"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_3.npz",
+      "bytes": 11317228,
+      "sha256": "82a244a92d31d5c65cb734437ca2dffcd893d41c263a7d9abf9145565470c7b5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_limited/wide_4.npz",
+      "bytes": 11362194,
+      "sha256": "b0b6ac08ba37615ef392fd5b6d49da70af0abc63f16793ee3df0a42a1e9a7ec3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/D0.npy",
+      "bytes": 1754880,
+      "sha256": "dbb53e006694ea0ebc74a97df12f0468e98074a633e3cfaded98500834749084"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_0.npz",
+      "bytes": 4816522,
+      "sha256": "78287a495c214fb7dd63d255eba89b93ed7a45bdcb8afff70631f4443def8920"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_1.npz",
+      "bytes": 4780542,
+      "sha256": "4f46ab77c1759beaa8dca7d25ba4ec4c488eec9288e2bc35e090fc60a85f5648"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_2.npz",
+      "bytes": 4860759,
+      "sha256": "2328fdcd7ca62ef3fcd9f7bf2e9cc1b28eed3a44a3d3948c8502d1a71c45ed03"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_3.npz",
+      "bytes": 5533181,
+      "sha256": "374edf7e8a530bb660b483f6da30bce0898b331069eaa8894c3ab15c3135fc9a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/block_4.npz",
+      "bytes": 5176482,
+      "sha256": "7ba1d2df250d70907350e4e4794551d76e59f7b9c4a596701b9223d46ecbf6d9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_0.npz",
+      "bytes": 1098986,
+      "sha256": "ce990313cf8a71369a258b7e097e4ea54cf5a78d7750446f736a62ddf8cc364c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_1.npz",
+      "bytes": 1098986,
+      "sha256": "ce990313cf8a71369a258b7e097e4ea54cf5a78d7750446f736a62ddf8cc364c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_2.npz",
+      "bytes": 1098986,
+      "sha256": "ce990313cf8a71369a258b7e097e4ea54cf5a78d7750446f736a62ddf8cc364c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_3.npz",
+      "bytes": 1098986,
+      "sha256": "ce990313cf8a71369a258b7e097e4ea54cf5a78d7750446f736a62ddf8cc364c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/d6_4.npz",
+      "bytes": 1098986,
+      "sha256": "ce990313cf8a71369a258b7e097e4ea54cf5a78d7750446f736a62ddf8cc364c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_0.npz",
+      "bytes": 1099621,
+      "sha256": "1a396a96e24ef441cfb6828f0495e65793c45f2461149414705699dbb2da3f12"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_1.npz",
+      "bytes": 1099542,
+      "sha256": "6a0bbdb4fa90d9efe497fe1f5c496884ea5ff025175790bbfac6dc3ce51be9c6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_2.npz",
+      "bytes": 1099581,
+      "sha256": "0e64dd2767d6013d9f0a1c693b487dbc8e640a2caef99ec8c134e156d9655a08"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_3.npz",
+      "bytes": 1098901,
+      "sha256": "e6f8c2d0ffc828f7265d79d166b3c64d6dbbb0723b32b73f7063946f26bccea8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native1_4.npz",
+      "bytes": 1099786,
+      "sha256": "e66d019912a8f6bee37703b501c431c651c76f794c7c42d8d487120ba7a4be8b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_0.npz",
+      "bytes": 18394606,
+      "sha256": "f93dae98ae98c486ebbcdf5f0aa7a126d2d3e5c6010e5a373760bc6da8be347d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_1.npz",
+      "bytes": 18387618,
+      "sha256": "0add899c323440cc9021816e90f268ae719ef3c7eef333561e8e30a02eff5ca2"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_2.npz",
+      "bytes": 18240655,
+      "sha256": "b63b1eed35207ac248e01044b1560f775a7e4102833fd9df72be6418efea51ca"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_3.npz",
+      "bytes": 18364602,
+      "sha256": "4a676ce4021f3410026463114d721deb34b8a263e6ad05a6eeb48fa0fb841ec1"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_4.npz",
+      "bytes": 18437262,
+      "sha256": "7218edf8b9173df2f869cf31365fbde9d0c26d9081a9a682329536c0545f5432"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_0.npz",
+      "bytes": 18395295,
+      "sha256": "5fe5ada80ed8f4602699003d2e25ffd72aacb5b455c9c7de0534427866b67985"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_1.npz",
+      "bytes": 18388553,
+      "sha256": "63831f0d6be2ba733a7825b214e7a3021117b520149de405f41867f352f81ab4"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_2.npz",
+      "bytes": 18241631,
+      "sha256": "35e3fb358dc7a61a87760d5dba982e7e338572491c6fba72f2d434a9e413595b"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_3.npz",
+      "bytes": 18363888,
+      "sha256": "ffa018bbd5ac10b148b22a84fb6d18ba27858f0090c4779d669b913a41cdf837"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/native_inner_4.npz",
+      "bytes": 18437271,
+      "sha256": "00c303f69cf3391847ee3ed976782f96d9a145bf7d1cc19ead425c3d23da4930"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_0.npz",
+      "bytes": 1098843,
+      "sha256": "7b01e12ab03399ee05628eb360d6cfaa34d7f1b7f5e3687640118d9c9b30841e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_1.npz",
+      "bytes": 1098843,
+      "sha256": "7b01e12ab03399ee05628eb360d6cfaa34d7f1b7f5e3687640118d9c9b30841e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_2.npz",
+      "bytes": 1098843,
+      "sha256": "7b01e12ab03399ee05628eb360d6cfaa34d7f1b7f5e3687640118d9c9b30841e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_3.npz",
+      "bytes": 1098843,
+      "sha256": "7b01e12ab03399ee05628eb360d6cfaa34d7f1b7f5e3687640118d9c9b30841e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/scaled_4.npz",
+      "bytes": 1098843,
+      "sha256": "7b01e12ab03399ee05628eb360d6cfaa34d7f1b7f5e3687640118d9c9b30841e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_0.npz",
+      "bytes": 18401200,
+      "sha256": "3b517e3a7d6296a572fbda98a6a2d0ff29a04fc840cf3f4927fa71a1865016f8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_1.npz",
+      "bytes": 18392405,
+      "sha256": "66312e31d5a57e55fab0045b32f34e56cb3c63511a8df3e57c64db402683a3bf"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_2.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_2.npz",
+      "bytes": 18243907,
+      "sha256": "e10df863b48ee04257dbe8cd83c709b66fe697f3443ddfd1982c289e7ae2bf43"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_3.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_3.npz",
+      "bytes": 18366678,
+      "sha256": "4a72616ef8b746a31c4acb921baaef22c81a45b39e20f938674eff9d205c1cb6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_4.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/test/truck_normal/wide_4.npz",
+      "bytes": 18443358,
+      "sha256": "31e669c160c4e2a4ed715b844ab97c29aaa14d1931139e879560637c2074a2d2"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/D0.npy",
+      "bytes": 304,
+      "sha256": "03e92bf8ca5acf0ceba4829f16d338d784bb13c00fd4f72b92baa3ef5636cea8"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/block_0.npz",
+      "bytes": 1944,
+      "sha256": "2cdaa0d56c7bef34d9784b4a3b40e8e4f320158fd20105af97f9c8b104f9dfc9"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/block_1.npz",
+      "bytes": 2343,
+      "sha256": "ad9b7bc30b5166c12c44d86e6b7005ce617e0277dc9657db742146a2c9c99e31"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/d6_0.npz",
+      "bytes": 388,
+      "sha256": "72e0cf610a10260c20b37b1a57c5def58d74cc144bdc015b39a898b2b9c04fc6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/d6_1.npz",
+      "bytes": 388,
+      "sha256": "72e0cf610a10260c20b37b1a57c5def58d74cc144bdc015b39a898b2b9c04fc6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native1_0.npz",
+      "bytes": 388,
+      "sha256": "69413d25a0da4612eb2dccb09819964f37a71f4d42fa97654670ff5fd2695a07"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native1_1.npz",
+      "bytes": 388,
+      "sha256": "b4fa6e21ca1740daf70eb81163b264046f68e7e6b0416b8d3044e305357c1c4f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_0.npz",
+      "bytes": 3272,
+      "sha256": "35bbf79b3bd14fd358aef5d39688c9a6f9dace76fdcc34b6f2bcd6b73d7f57ef"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_1.npz",
+      "bytes": 3271,
+      "sha256": "cdd03c10edbb3c695010f212de4df71aea92eb7caebe0710c6930b41c9156a4e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_inner_0.npz",
+      "bytes": 3280,
+      "sha256": "65a3476da1afcc50156fc0ac5db2fabdea9480a935fa335c3bc7c13de7695577"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/native_inner_1.npz",
+      "bytes": 3274,
+      "sha256": "93d50539de904791ccf83e01006344695c178603e1a887fa9cc34610fb0da64d"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/scaled_0.npz",
+      "bytes": 389,
+      "sha256": "63ee968180027d5a685254d48284ac25e5b32e2c462950f4f83895e35f564486"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/scaled_1.npz",
+      "bytes": 389,
+      "sha256": "63ee968180027d5a685254d48284ac25e5b32e2c462950f4f83895e35f564486"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/wide_0.npz",
+      "bytes": 3281,
+      "sha256": "a4a19e6850e3f07147a41d3ccf91bbbf191c72d13b09503a2ed4f3da614ee6b0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_0/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_0/wide_1.npz",
+      "bytes": 3278,
+      "sha256": "3cdfa3b1f1df08a81613e694e81b63488f4b695089d81ada8837ef9f8d51f10a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/D0.npy",
+      "bytes": 304,
+      "sha256": "0f4815828712b4b0905338f54e37678e22e19c78ab59f930ce39fb8fbe20e957"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/block_0.npz",
+      "bytes": 1996,
+      "sha256": "935223f5fd676704ef8ead6aa28d8d035fb48e9389272bef2e80762cfa011485"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/block_1.npz",
+      "bytes": 2248,
+      "sha256": "2c019e7e7537814f1cb150470b3a322b63f5c64dfd434072c62db227f60f8734"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/d6_0.npz",
+      "bytes": 387,
+      "sha256": "a6b809e5fcc853bd8b115724727c346572fbf332617e993c0b4e6c91382666d0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/d6_1.npz",
+      "bytes": 387,
+      "sha256": "a6b809e5fcc853bd8b115724727c346572fbf332617e993c0b4e6c91382666d0"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native1_0.npz",
+      "bytes": 387,
+      "sha256": "f44b7bd980fd25177667d01b55e49f467af45ba58cd0280d987fb11803602c70"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native1_1.npz",
+      "bytes": 387,
+      "sha256": "c71f8418b50b05ecf37439876fb18aed1ce59f93afa91302e33aa85e83013123"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_0.npz",
+      "bytes": 3244,
+      "sha256": "7c54cf4fb6ef13d0f3b3a5264c73fc3ed2eb3c77f804dce2e12c0b859b8af21a"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_1.npz",
+      "bytes": 3247,
+      "sha256": "3010f6321cf07dbe8bf968dc78b0ddbda3f36bc66df55434456e3f17c4e33c5f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_inner_0.npz",
+      "bytes": 3254,
+      "sha256": "8fd29062f3430c7bc9d42cd99c710d6b8475b8af1ef05cb5eb9f05292d54fc87"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/native_inner_1.npz",
+      "bytes": 3256,
+      "sha256": "7e9211d8252e5f4dbc2b357099f12397f84fde44b5ed3692cd35b959d87b2044"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/scaled_0.npz",
+      "bytes": 388,
+      "sha256": "8f079b24a8ae9bb55e629b7272ed31194c6c82a6ecd8e26b1bf81b0fb8377a47"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/scaled_1.npz",
+      "bytes": 388,
+      "sha256": "8f079b24a8ae9bb55e629b7272ed31194c6c82a6ecd8e26b1bf81b0fb8377a47"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/wide_0.npz",
+      "bytes": 3238,
+      "sha256": "42daa9f731fc587ca93610b6a5bbeaf6a312a6414675c663431cd69041c17246"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_1/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_1/wide_1.npz",
+      "bytes": 3240,
+      "sha256": "91d375666088c41c27bee1f7a1b7778306f40e8b135d6051afd2203f935eed0f"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/D0.npy",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/D0.npy",
+      "bytes": 304,
+      "sha256": "5f7ff824c9717ec9be4ba44ab31f184dde4519f525f6d85983d493a928ecc92e"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/block_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/block_0.npz",
+      "bytes": 3967,
+      "sha256": "71fa99b8a1379b955a83a6adcd59bdeb0898225de7861bbbc11b991f22e9e604"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/block_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/block_1.npz",
+      "bytes": 4231,
+      "sha256": "b8e0775720b24304322ae0b837dd0d4605c474fcecb8b66c1f1ba1fb0c7a7e22"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/d6_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/d6_0.npz",
+      "bytes": 388,
+      "sha256": "0d7801cde4de8f4467a2171af65c82a0592b020e5d78389eedf541a7d18fc01c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/d6_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/d6_1.npz",
+      "bytes": 388,
+      "sha256": "0d7801cde4de8f4467a2171af65c82a0592b020e5d78389eedf541a7d18fc01c"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native1_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native1_0.npz",
+      "bytes": 389,
+      "sha256": "0d5060eecee2e2d4480db3ad0c68598aa6547784e37c345fd0223884701c3057"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native1_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native1_1.npz",
+      "bytes": 389,
+      "sha256": "ec38127963e8d733650cd5329080cc4a69588ce16fdba71b6eaf09d4c2e67cc3"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_0.npz",
+      "bytes": 4474,
+      "sha256": "1e2568e3ceb4ee8c89b49b9a9cfd7e563ffb66837e596577d0702e938470b6cc"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_1.npz",
+      "bytes": 4468,
+      "sha256": "63a2f2494885ad4623c32af1162a9214fa18a72ac3cbdf4f60a89ab8a0f514a5"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_inner_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_inner_0.npz",
+      "bytes": 5343,
+      "sha256": "f497ed7aaa48170fc189f6ee16610234c60625bf69d25280327ebcc8217f0818"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_inner_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/native_inner_1.npz",
+      "bytes": 5315,
+      "sha256": "f25bd10601fdda5ef6a653b31b31c378809e349b9c67e85334fca5c2a0a61fb6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/scaled_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/scaled_0.npz",
+      "bytes": 388,
+      "sha256": "cc27e57a4ca0bf975f9b931ae3f38c66b07fcdd9bee4158568c9252634a30a79"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/scaled_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/scaled_1.npz",
+      "bytes": 388,
+      "sha256": "cc27e57a4ca0bf975f9b931ae3f38c66b07fcdd9bee4158568c9252634a30a79"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/wide_0.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/wide_0.npz",
+      "bytes": 4812,
+      "sha256": "55b2c450246ca8cfe374c9542d0b27183b31f9e9ab377c66ea12fb5a64d9dce6"
+    },
+    {
+      "path": "/home/jinsu/Documents/Github/논문/1228/ssim_jensen_261228/MJS_SSIM_Jensen/sj_runs/toy/toy_eval/wide_1.npz",
+      "relative_path": "MJS_SSIM_Jensen/sj_runs/toy/toy_eval/wide_1.npz",
+      "bytes": 4808,
+      "sha256": "b775f455ec47b940994b3c453b7390c7898603a8ece80970da951c1ef73efc37"
+    }
+  ],
+  "checkpoint_locations_and_hashes": {
+    "bicycle_limited": {
+      "scene": "bicycle",
+      "level": "limited",
+      "seed": 777,
+      "start": 3000,
+      "N": 105013,
+      "views": [
+        82,
+        7,
+        61,
+        140,
+        8,
+        83,
+        100,
+        168
+      ],
+      "checkpoint": "83e1b00864d134ad1ccfdb5ae8cafc92540df41b1a35219954a47cfa46dfe7a6",
+      "split": "dev",
+      "job": "diagnose_tie_order_261224/bicycle/777/limited.job.json"
+    },
+    "bicycle_normal": {
+      "scene": "bicycle",
+      "level": "normal",
+      "seed": 777,
+      "start": 3000,
+      "N": 175022,
+      "views": [
+        82,
+        7,
+        61,
+        140,
+        8,
+        83,
+        100,
+        168
+      ],
+      "checkpoint": "409c1e30e21110cd99553903c355043731b210ceb4f454d59a8bd21a0b6130e5",
+      "split": "dev",
+      "job": "diagnose_tie_order_261224/bicycle/777/normal.job.json"
+    },
+    "room_limited": {
+      "scene": "room",
+      "level": "limited",
+      "seed": 777,
+      "start": 3000,
+      "N": 217925,
+      "views": [
+        134,
+        11,
+        101,
+        228,
+        14,
+        135,
+        162,
+        12
+      ],
+      "checkpoint": "41af9850b469bb738140bbc21fde43ba0ca8f3a64fb766e3393108c18928678e",
+      "split": "dev",
+      "job": "diagnose_tie_order_261224/room/777/limited.job.json"
+    },
+    "room_normal": {
+      "scene": "room",
+      "level": "normal",
+      "seed": 777,
+      "start": 3000,
+      "N": 363209,
+      "views": [
+        134,
+        11,
+        101,
+        228,
+        14,
+        135,
+        162,
+        12
+      ],
+      "checkpoint": "9b245dbb50bc82b386c2c29f4d148645b85f0037031364bd25f08557c04291b0",
+      "split": "dev",
+      "job": "diagnose_tie_order_261224/room/777/normal.job.json"
+    },
+    "counter_limited": {
+      "scene": "counter",
+      "level": "limited",
+      "seed": 778,
+      "start": 3000,
+      "N": 301401,
+      "views": [
+        103,
+        8,
+        77,
+        175,
+        10,
+        104,
+        125,
+        9
+      ],
+      "checkpoint": "096ac39af8459282015ee5dd23cf6b3cb8fe3d94949bd6f0eb5cdae113b85187",
+      "split": "test",
+      "job": "remaining_pdf/counter_garden_apply778/counter/778/limited.job.json"
+    },
+    "counter_normal": {
+      "scene": "counter",
+      "level": "normal",
+      "seed": 778,
+      "start": 3000,
+      "N": 502335,
+      "views": [
+        103,
+        8,
+        77,
+        175,
+        10,
+        104,
+        125,
+        9
+      ],
+      "checkpoint": "ab31da7c5da6a3450c3dfdef14d7a5c100be215bb85609b82da2e351092f57f1",
+      "split": "test",
+      "job": "remaining_pdf/counter_garden_apply778/counter/778/normal.job.json"
+    },
+    "garden_limited": {
+      "scene": "garden",
+      "level": "limited",
+      "seed": 778,
+      "start": 3000,
+      "N": 268507,
+      "views": [
+        78,
+        6,
+        58,
+        133,
+        8,
+        79,
+        95,
+        7
+      ],
+      "checkpoint": "1d69aec6135b936bffc4eea7d84a1f871040b3cee272af589f6eb6e7aabf0d39",
+      "split": "test",
+      "job": "remaining_pdf/counter_garden_apply778/garden/778/limited.job.json"
+    },
+    "garden_normal": {
+      "scene": "garden",
+      "level": "normal",
+      "seed": 778,
+      "start": 3000,
+      "N": 447511,
+      "views": [
+        78,
+        6,
+        58,
+        133,
+        8,
+        79,
+        95,
+        7
+      ],
+      "checkpoint": "07e1c04645e8f10feff8181009dbcab93349e3d16b30d03db8c8c2714049fd20",
+      "split": "test",
+      "job": "remaining_pdf/counter_garden_apply778/garden/778/normal.job.json"
+    },
+    "playroom_limited": {
+      "scene": "playroom",
+      "level": "limited",
+      "seed": 778,
+      "start": 3000,
+      "N": 71594,
+      "views": [
+        96,
+        8,
+        72,
+        163,
+        10,
+        97,
+        116,
+        9
+      ],
+      "checkpoint": "906a2cd6b9f86457c3999d1b6e9ed701791d8d8ada91b30512e519dc0ead49bd",
+      "split": "test",
+      "job": "remaining_pdf/truck_playroom_apply778/playroom/778/limited.job.json"
+    },
+    "playroom_normal": {
+      "scene": "playroom",
+      "level": "normal",
+      "seed": 778,
+      "start": 3000,
+      "N": 119324,
+      "views": [
+        96,
+        8,
+        72,
+        163,
+        10,
+        97,
+        116,
+        9
+      ],
+      "checkpoint": "6e21ffb298fbc989c1d34f55eab1f4fbb2b7a14b45f2c6a8ac99bd04baba9595",
+      "split": "test",
+      "job": "remaining_pdf/truck_playroom_apply778/playroom/778/normal.job.json"
+    },
+    "truck_limited": {
+      "scene": "truck",
+      "level": "limited",
+      "seed": 778,
+      "start": 3000,
+      "N": 263213,
+      "views": [
+        107,
+        9,
+        80,
+        183,
+        11,
+        108,
+        130,
+        10
+      ],
+      "checkpoint": "9c5ae027ae088130effd730178817f079dc7c996a00d72d5c4824f7bac194a1f",
+      "split": "test",
+      "job": "remaining_pdf/truck_playroom_apply778/truck/778/limited.job.json"
+    },
+    "truck_normal": {
+      "scene": "truck",
+      "level": "normal",
+      "seed": 778,
+      "start": 3000,
+      "N": 438688,
+      "views": [
+        107,
+        9,
+        80,
+        183,
+        11,
+        108,
+        130,
+        10
+      ],
+      "checkpoint": "885201cb84dce82cef813896a659a84684565f4589d65ba2a0097975ba7f600d",
+      "split": "test",
+      "job": "remaining_pdf/truck_playroom_apply778/truck/778/normal.job.json"
+    }
+  }
+}
